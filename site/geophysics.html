@@ -28,7 +28,7 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">The geophysics behind the project</p>
   <h1>What can a seismic background add?</h1>
-  <p class="lede">Seismic imaging sees inside what you cannot open, using waves. Spatial AI builds 3D scenes from a few views and must fill in the rest. This page explains the main seismic methods with pictures you can play with, then asks where they might help.</p>
+  <p class="lede">Seismic imaging sees inside what you cannot open, using waves. A visual world model builds surfaces from cameras and does not record those waves. This page explains the seismic methods with pictures you can play with. The <a href="compare.html">comparison with world models</a> says which habits still apply.</p>
   <p class="purpose"><b>Purpose.</b> To brainstorm how seismic imaging experience (migration, tomography, imaging with multiples, full-waveform inversion, resolution and uncertainty analysis) could contribute to spatial intelligence and physical AI, and to be honest about what already exists. It starts from open problems World Labs describes on its own public pages, uses public information only, and is not an evaluation of anyone's product.</p>
   <nav class="primer-toc" aria-label="On this page"><a href="#documented">Open problems</a><a href="#methods-in-pictures">Methods in pictures</a><a href="#toolkit">Your toolkit, mapped</a><a href="#glossary">Plain-language glossary</a><a href="#lessons">What the experiments taught</a><a href="#niches">Open niches</a></nav>
 </section>
@@ -82,9 +82,9 @@
     <li>Identifiability and experimental-design analysis for real-to-sim parameters.</li>
     <li>Wave-based acoustics on measured geometry using public room datasets.</li>
     <li>Feedback and corrections from anyone, including World Labs, via GitHub issues.</li></ul></div>
-  <div class="card"><h3>Needs credits and written permission</h3><ul class="small" style="padding-left:1.1em;margin:0">
-    <li>Ensembles of real Marble generations from one photo (an estimated $8–13 for a measured-room study plus about $4–6 more for an ensemble, from the earlier study's estimates).</li>
-    <li>Any use of Marble itself, including its public API: read World Labs' current terms of service in full and obtain their agreement first.</li>
+  <div class="card"><h3>Needs a current product and written permission</h3><ul class="small" style="padding-left:1.1em;margin:0">
+    <li>Marble credit purchases end 8 December 2026 and the Marble API stops 8 January 2027. A new study should not start there.</li>
+    <li>Any use of Atlas, including a calibration of its published depth confidence on a room you measured: read the current terms first. Report the calibration, not a product ranking.</li>
     <li>Any work that needs access to unreleased models.</li></ul></div>
 </div>
 <footer><p><a href="index.html">← Overview</a> · See the <a href="literature.html">verified literature map</a> and the <a href="method.html">method and limits</a>.</p></footer>
@@ -115,27 +115,27 @@ const SKILLS = [
    hyp: "For sensors that do record time or phase (transient light, radar, sonar, ultrasound), iterative migration and velocity-model building could help when data are sparse or noisy. Relevance to RGB world models is indirect.", ev: "Low" },
  { name: "Imaging with multiples", rows: ["multiples"], link: "#w-multiples",
    seismic: "A multiple is a wave that bounces more than once. Multiples are usually removed as noise, but they also travel paths that primary reflections do not, so some methods use them to light up areas the primaries miss.",
-   tested: `Shadows experiment: a cast shadow acts like a second viewpoint. Without it the depth–size direction is exactly unobservable (smallest-to-largest eigenvalue ratio ${f.sci(D.wp3.S1.ratio)}). With it, depth is locally identifiable (std of log depth about ${f.n(D.wp3.S2.std_logd, 3)}), but only if the shadow falls in frame. Idealised simulation only.`,
-   hyp: "An illumination and aperture framework for deciding when a second light path, such as a shadow, adds a real constraint.", ev: "Low–medium (simulation)", page: "shadows.html" },
+   tested: `Shadows experiment: a cast shadow is a second optical viewpoint, not a recorded multiple. Without it the depth–size direction is exactly unobservable (smallest-to-largest eigenvalue ratio ${f.sci(D.wp3.S1.ratio)}). With it, depth is locally identifiable (std of log depth about ${f.n(D.wp3.S2.std_logd, 3)}), but only if the shadow falls in frame. Idealised simulation only.`,
+   hyp: "Keep multiples for recordings that contain them. For cameras, ask when a second light path adds a constraint.", ev: "Low–medium (simulation)", page: "shadows.html" },
  { name: "Full-waveform inversion and the adjoint", rows: ["adjoint_rendering", "second_order", "b1a", "b1b"], link: "#w-fwi",
    seismic: "Adjust a model until simulated waveforms match the recorded ones, using an adjoint calculation to learn which way to change the model.",
    tested: "A synthetic beam-inversion study recovers stiffness and damping from vibration data and predicts held-out responses. It does not use World Labs and is not full 3D elastic FWI.",
-   hyp: "Identifiability, experimental design and model-discrepancy handling for real-to-sim parameters. Estimation itself is heavily covered.", ev: "Low–medium" },
+   hyp: "Identifiability and survey design for contact parameters. Acoustic full-waveform inversion starts only when a wave is recorded. Estimation from video is heavily covered.", ev: "Low–medium" },
  { name: "Illumination and resolution analysis", rows: ["illumination_fisher"], link: "#w-tomo",
    seismic: "Report, with every image, how strongly the data constrain each point (illumination) and how a single point would look after imaging (resolution, or the point-spread function).",
    tested: `Illumination experiment: the per-splat illumination score is practically equal to plain visibility, differing by about 0.003 (pooled AUROC ${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}), and it clearly beats an in-frame test (${f.n(D.wp0.pooled.frustum, 3)}).`,
    hyp: "Resolution matrices and point-spread functions as deliverables rather than diagonal scores; target-oriented Hessians for a task region.", ev: "Medium (synthetic)", page: "illumination.html" },
  { name: "Velocity–depth ambiguity and null spaces", rows: ["ambiguity"], link: "#w-moveout",
    seismic: "A reflection time gives only depth divided by velocity: a shallower reflector in slower rock looks like a deeper one in faster rock. Recording at wider offsets resolves it.",
-   tested: "The shadows experiment shows the monocular analogue: near-and-small versus far-and-large is an exact null direction of the Fisher information for one view.",
+   tested: "The shadows experiment shows a camera null space: near-and-small versus far-and-large. That trade-off is perspective. Velocity–depth ambiguity is the traveltime trade-off, and it needs a recorded wave.",
    hyp: "Trade-off and resolution-curve practice for multi-parameter ambiguity. In bundle adjustment the same idea appears as gauge freedom.", ev: "Medium (simulation)", page: "shadows.html" },
  { name: "Misfit design and cycle skipping", rows: ["cycle_skipping_ot"], link: "#w-fwi",
    seismic: "If the first guess is too far off, matching waveforms can lock onto the wrong wiggle (cycle skipping). Misfits built on envelopes, optimal transport or multiple scales are used to avoid it.",
    tested: sens ? `Alignment experiment: the first run made one point-cloud optimal-transport formulation look far worse than ICP (clean-check basin ${f.n(D.wp2.C.basins.strict.ot, 3)} against ${f.n(D.wp2.C.basins.strict.icp, 3)}), but optimal transport had a tenth of ICP's update budget. At matched compute (100 updates each) the basins are ${f.n(sens.basins.ot100, 3)} against ${f.n(sens.basins.icp, 3)}, a difference of ${f.signed(sens.vs_icp.ot100.diff, 3)} with a 95% interval from ${f.signed(sens.vs_icp.ot100.diff_lo, 3)} to ${f.signed(sens.vs_icp.ot100.diff_hi, 3)}: inconclusive. Optimal-transport registration already exists in vision, so this is one formulation, not a verdict.` : `WP2: a point-cloud optimal-transport formulation had a narrower convergence basin than ICP in the first run (clean check ${f.n(D.wp2 ? D.wp2.C.basins.strict.ot : NaN, 3)} against ${f.n(D.wp2 ? D.wp2.C.basins.strict.icp : NaN, 3)}), at a smaller compute budget; a matched-compute rerun is pending. Optimal-transport registration already exists in vision, so this is one formulation, not a verdict.`,
-   hyp: "Basin-width diagnostics and trace-wise or per-ray one-dimensional misfits (untried).", ev: "Inconclusive at matched compute", page: "alignment.html" },
+   hyp: "Trace-wise waveform misfits remain untried, because the alignment experiment had no traces. Basin width for point clouds is a registration question.", ev: "Inconclusive at matched compute", page: "alignment.html" },
  { name: "Uncertainty quantification", rows: ["uq", "b4", "b3"],
    seismic: "Estimate not only one answer but how many other answers would also fit the data, through sampling, ensembles or approximations.",
-   tested: "The robot experiment (does a trust map keep a robot safe?) is inconclusive: underpowered, with post-hoc fixes. Ensembles of real Marble generations were not run, pending credits and permission.",
+   tested: "The robot experiment is inconclusive: underpowered, with post-hoc fixes. Ensembles of a commercial generator were not run. Marble's API is shutting down; any later Atlas study needs the current terms first.",
    hyp: "External ensembles of a black-box generator with shared-error accounting; calibration discipline.", ev: "Low (not run)", page: "robots.html" },
  { name: "Survey and experimental design", rows: ["survey_design", "b1h"],
    seismic: "Choose where to put sources and receivers before acquiring data, so the survey learns as much as possible about a target.",

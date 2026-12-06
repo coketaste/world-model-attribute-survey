@@ -21,10 +21,10 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Experiment 4 of 4 · alignment</p>
   <h1>Getting stuck in the wrong answer</h1>
-  <p class="lede">To train a robot on a generated world, the world must be lined up with what the robot sees. ICP slides downhill and stops in the first valley, which can be the wrong one. Full-waveform inversion calls this <em>cycle skipping</em>, and optimal-transport misfits were introduced to avoid it. <span id="status"></span></p>
+  <p class="lede">To train a robot on a generated world, the world must be lined up with what the robot sees. ICP slides downhill and can stop in the wrong valley. That is a registration local minimum. Cycle skipping is a different failure: a band-limited waveform locking onto the wrong lobe. This experiment recorded no waveforms. It asked whether one optimal-transport point-cloud step has a wider basin than ICP. <span id="status"></span></p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">What you will learn</div><p>Why aligning generated and real geometry can get stuck (cycle skipping), and whether optimal transport helps.</p></div>
+  <div><div class="glance-label">What you will learn</div><p>Why geometric alignment can stop in the wrong place, and whether one optimal-transport formulation helps. Cycle skipping is named only to keep it separate from this test.</p></div>
   <div><div class="glance-label">Key takeaway</div><p>One optimal-transport formulation looked far worse than ICP, but it had a tenth of the update budget; at matched compute the two are about level (inconclusive). Point-to-plane ICP did better, a classical result.</p></div>
 </aside>
 
@@ -123,7 +123,7 @@ document.getElementById("status").append(D.wp2 ? V.badge("mixed", "Inconclusive 
 /* ---------- misfit toy ---------- */
 const st = { width: 0.2 };
 const ctl = document.getElementById("controls");
-ctl.append(V.slider("Feature width (narrower = more cycle skipping)", () => st.width, (v) => (st.width = v), 0.12, 0.7, 0.02, "", draw, (v) => v.toFixed(2)));
+ctl.append(V.slider("Feature width (narrower = more local minima)", () => st.width, (v) => (st.width = v), 0.12, 0.7, 0.02, "", draw, (v) => v.toFixed(2)));
 const charts = document.getElementById("charts"), minima = document.getElementById("minima");
 const S = [{ key: "l2", label: "L2 misfit", color: "var(--s1)" }, { key: "w2", label: "Optimal-transport (Wasserstein-2) misfit", color: "var(--s2)" }];
 function draw() {

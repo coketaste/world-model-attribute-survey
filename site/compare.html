@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World models and seismic imaging · world-model-trust</title>
+<meta name="description" content="What World Labs' public pages say a world model is, and how that differs from seismic imaging and full-waveform inversion.">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="World models, spatial intelligence, physical AI, and seismic imaging">
+<meta property="og:description" content="A comparison of published world-model methods with seismic imaging and full-waveform inversion, and where a geophysics background can contribute.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/figures.css">
+<script src="assets/viz.js"></script>
+</head>
+<body data-autotoc>
+<div id="nav"></div>
+<main class="wrap">
+<noscript><div class="callout warn"><strong>JavaScript is off</strong>The navigation on these pages needs JavaScript. The text and tables on this page still work.</div></noscript>
+<section class="hero" style="padding-bottom:8px">
+  <p class="eyebrow">Introduction · public sources only · not an evaluation of any product</p>
+  <h1>World models and seismic imaging recover different attributes</h1>
+  <p class="lede">Seismic imaging and full-waveform inversion start from a recorded wave. A designed survey, and the acoustic or elastic wave equation, turn that recording into physical fields: wave speed, reflectivity, and a statement of what the survey illuminated. A visual world model starts from cameras. It recovers surfaces and appearance. A robot simulator then adds contact. Those are three different experiments.</p>
+  <p class="narrow">This page introduces world models as World Labs describes them on its own public pages, then compares that work with spatial intelligence, physical AI, seismic imaging, and full-waveform inversion. It does not test Marble, Atlas, or any other system. Dates below were checked on 6 December 2026.</p>
+</section>
+
+<aside class="glance" aria-label="At a glance">
+  <div><div class="glance-label">The distinction</div><p>A photograph has no source, no receiver gather, and no time axis. Solving the acoustic equation on a splat or a video does not produce a velocity model, because the wave was never recorded.</p></div>
+  <div><div class="glance-label">Where geophysics still fits</div><p>Use resolution analysis on the cameras that exist. Use survey design on the simulator parameters a camera cannot see. Use the wave equation only when a wave is recorded.</p></div>
+</aside>
+
+<h2>What a world model is</h2>
+<p class="narrow">On its Atlas post, World Labs describes world models as models that generate, reconstruct, and simulate a world: how it appears, how it behaves, and how it evolves. The same company's taxonomy post separates two contracts. A renderer owes a visual result. A simulator owes geometry that holds up under inspection, and physics consistent with Newton's laws. Spatial intelligence, in their public writing, is the broader aim: models that deal with 3D space. Physical AI is the case in which an agent acts, so the scene has to be more than a picture.</p>
+<p>Three layers get mixed together in conversation. They answer different questions.</p>
+<div class="card tablewrap">
+<table>
+<thead><tr><th>Layer</th><th>Question</th><th>Typical observation</th><th>Typical output</th></tr></thead>
+<tbody>
+<tr><td>Spatial intelligence</td><td>Where are the surfaces, and what would another viewpoint show?</td><td>Images, video, sometimes depth</td><td>Depth, a point cloud, a splat, a mesh, a novel view</td></tr>
+<tr><td>Physical AI</td><td>If an agent pushes, drops, or walks, does the outcome match the real object?</td><td>The above, plus contact, force, or task success</td><td>A policy, and parameters such as shape, mass, and friction</td></tr>
+<tr><td>World model, in World Labs' usage</td><td>Can one model generate the unseen view, the explicit 3D scene, and a simulated future?</td><td>Text, images, video, and 3D, as published for Atlas</td><td>Video, splats or meshes, and a simulation for robotics</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Methods World Labs has published</h2>
+<p class="narrow">The rows below are limited to what the linked pages describe. Marble's internal training recipe is not stated on those pages, so it is not guessed here. Atlas is the system the company now points to for new work. Marble and its API are on a published shutdown schedule.</p>
+<div class="card tablewrap">
+<table>
+<thead><tr><th>Published piece</th><th>Method, as the page describes it</th><th>Physics in that description</th></tr></thead>
+<tbody>
+<tr>
+  <td><a href="https://worldlabs.ai/blog/atlas">Atlas</a> (1 Sep 2026) and the <a href="https://docs.atlas.worldlabs.ai">Atlas API</a></td>
+  <td>An omni model pretrained from scratch on text, images, video, and 3D. The post calls it a multimodal autoregressive diffusion transformer: inputs share a spatial context, and the model generates what comes next, including novel views and explicit 3D (point clouds and Gaussian splats). The current API task <code>images2PosedRGBD</code> returns an image, an estimated camera, a linear depth map, and a depth confidence asset.</td>
+  <td>Learned image and geometry generation. The post also describes generating the RGB and depth a simulated robot would see, and aiding real-to-sim for rigid, articulated, and deformable interaction. It does not describe solving an acoustic wave equation.</td>
+</tr>
+<tr>
+  <td><a href="https://worldlabs.ai/blog/real-to-sim-to-real">Real-to-sim-to-real</a> (28 Jul 2026)</td>
+  <td>Reconstruct a real robot task as an interactive simulation, then vary appearance, object layout, clutter, physics, robot state, and camera. The post describes combining worlds from a world model with a task-aligned robotic simulator.</td>
+  <td>Contact and task dynamics in a simulator. The same post says object shape, weight, and friction may be uncertain. Those are mechanical attributes, not wave speed.</td>
+</tr>
+<tr>
+  <td><a href="https://worldlabs.ai/blog/taxonomy-of-world-models">Taxonomy</a> (3 Jun 2026)</td>
+  <td>A functional split among renderers, simulators, and planners. The post names scarce 3D data with materials and physical annotations, the sim-to-real gap, and the cost of multi-physics simulation as open problems.</td>
+  <td>The geometry failure it names is visual geometry that contains self-intersections or the wrong scale. That is a kinematic and mesh-quality failure, not a missing shot gather.</td>
+</tr>
+<tr>
+  <td><a href="https://worldlabs.ai/blog/marble-world-model">Marble</a> and <a href="https://docs.worldlabs.ai/discontinuation">its discontinuation notice</a></td>
+  <td>Worlds from text, images, video, or a coarse layout, exported as Gaussian splats, collider meshes, and higher-quality meshes. <a href="https://docs.worldlabs.ai/api/rendering-spz">Scale metadata</a> converts asset units to meters. A scale factor of 1.0 means scale was not inferred. New accounts are already closed. Credit purchases end 8 Dec 2026. The API stops on 8 Jan 2027.</td>
+  <td>Appearance, surfaces, and a coarse collider for simple physics. Unseen rooms are described as generated plausibly so the world stays explorable, not as a record of those rooms.</td>
+</tr>
+<tr>
+  <td><a href="https://worldlabs.ai/blog/rtfm">RTFM</a>, <a href="https://worldlabs.ai/blog/atlas-realtime">Frameboy</a> (5 Nov 2026), <a href="https://worldlabs.ai/blog/spark-2.0">Spark</a></td>
+  <td>RTFM is a learned real-time frame model. Frameboy streams an optimized Atlas to a browser at up to 15 frames per second while the user moves the camera. Spark streams Gaussian splats.</td>
+  <td>Rendering and interaction with a view. No wavefield is recorded or inverted.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="small muted">Company statements are company-reported. This project has not reproduced them. <a href="https://worldlabs.ai/blog/amd-announcement">A 28 Sep 2026 post</a> says World Labs has signed an agreement to join AMD, expected to close by the end of 2026 subject to approvals. That changes the organization. It does not change the physics in the table.</p>
+
+<h2>Seismic imaging and full-waveform inversion</h2>
+<p>A seismic experiment has a source, a set of receivers, and a clock. The acoustic wave equation (or an elastic or viscoelastic extension) says how pressure or displacement travels, reflects, and converts. Two uses of that equation are easy to conflate with each other, and with a world model.</p>
+<div class="grid g2">
+  <div class="card"><h3>Imaging, including migration</h3><p class="small">Given a velocity model, recorded energy is moved back to the reflectors that produced it. The product is a reflectivity image. Illumination says which reflectors the survey actually lit. A multiple is a longer path of the same wave: another bounce, still a solution of the wave equation. Because the path is different, it can light a part of the Earth the primary reflection missed. Using that energy requires the recording, and a forward model that includes the extra bounce.</p></div>
+  <div class="card"><h3>Full-waveform inversion</h3><p class="small">The velocity itself is unknown. A simulated shot is compared with the recorded shot, and the model is updated so the waveforms agree. The product is a physical field, most often wave speed, and with a suitable survey a second parameter such as density or impedance. The survey — offsets, azimuths, and frequencies — decides which of those parameters are constrained. A small waveform error can still sit on the wrong parameter when the physics in the simulator is wrong. That is model discrepancy, and it is ordinary in this field.</p></div>
+</div>
+
+<h2>Side-by-side comparison</h2>
+<p class="narrow">Read across a row. The columns are practices, not competing products.</p>
+<div class="card tablewrap">
+<table>
+<thead>
+<tr><th></th><th>Seismic imaging</th><th>Full-waveform inversion</th><th>Visual world model</th><th>Physical AI / simulator</th></tr>
+</thead>
+<tbody>
+<tr><td>Data</td><td>Time series after a controlled source</td><td>The same traces, used as a misfit</td><td>Photographs or video, sometimes depth</td><td>Those views, plus contact, force, or task outcome</td></tr>
+<tr><td>Forward physics</td><td>Wave equation, used to place reflectors</td><td>Wave equation, used to update a physical field</td><td>Which surfaces project into which pixels. Atlas is a learned generator, not a wave solver</td><td>Newton's laws for contact, in a simulator kept separate from the renderer</td></tr>
+<tr><td>What a survey is</td><td>Source and receiver positions, offsets, azimuths, frequencies</td><td>The same layout, chosen for the target parameter</td><td>Camera count and baseline</td><td>Which interaction is run: drop, slide, push, and from where</td></tr>
+<tr><td>A second path</td><td>A multiple: more travel of the same wave</td><td>The same arrival, if the forward model includes it</td><td>A shadow or an interreflection. An RGB frame has no time axis to separate paths</td><td>A second contact or a second sensor</td></tr>
+<tr><td>Attribute recovered</td><td>Reflectivity, plus illumination and resolution</td><td>Wave speed, and sometimes a second mechanical or elastic parameter</td><td>Color, depth, a splat or mesh. Metric scale is a separate estimate and can be left unset</td><td>Shape, mass, friction, and whether an action succeeds</td></tr>
+<tr><td>A fit that is still wrong</td><td>A bright reflector in a zone the survey never illuminated</td><td>Traces match, and the velocity is still biased because the equation or the starting model is wrong</td><td>The photo is explained, and the unseen room, the scale, or a self-intersection is still wrong</td><td>The motion matches, and the intrinsic mass or friction is still wrong</td></tr>
+<tr><td>Uncertainty worth reporting</td><td>Point-spread function of a reflector</td><td>Which parameter directions the survey leaves free</td><td>Which geometric modes the cameras leave free, and whether a published confidence map tracks those errors</td><td>Cross-talk among shape, mass, and friction for a chosen set of interactions</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>What this difference implies</h2>
+<div class="grid g2">
+  <div class="card"><h3>The acoustic equation does not slot into a camera model</h3><p class="small">Reflection, multiples, and survey illumination are properties of a wavefield. World Labs' published systems take vision in and, for robots, hand geometry to a simulator. They do not publish a shot record. Adding a finite-difference acoustic solver on top of a splat would be simulating a wave through an assumed mesh. It would not be inverting one, and it would not create the velocity, reflectivity, or illumination attributes that a seismic survey produces.</p></div>
+  <div class="card"><h3>The survey habit does transfer, to a different attribute list</h3><p class="small">Geophysics is careful about which experiment constrains which parameter. A camera constrains visible surfaces and, weakly, scale. It does not constrain mass or friction. A drop, a slide, and a push are the acquisition for those parameters, in the same way that long offsets are the acquisition for velocity. The open problems World Labs states — wrong scale, self-intersections, uncertain shape, weight, and friction — sit on that list.</p></div>
+  <div class="card"><h3>Multiples are not shadows</h3><p class="small">The shadows experiment on this site shows that one in-frame shadow can make depth locally identifiable in an idealised renderer. That is an optical constraint. A seismic multiple is a recorded arrival with a travel time. Treating the shadow result as imaging with multiples borrows the name and drops the wave.</p></div>
+  <div class="card"><h3>Cycle skipping is not a failed point-cloud alignment</h3><p class="small">Cycle skipping is a band-limited waveform locking onto the wrong lobe when the kinematic error is about half a period or more. The alignment experiment tested a point-cloud optimal-transport step against ICP. At matched compute the comparison was inconclusive. That result is about registration. It is not a test of waveform misfits, because no waveform was involved.</p></div>
+</div>
+
+<h2>Feasible work from a geophysics background</h2>
+<p class="narrow">Each line below uses one piece of seismic practice on the observation that actually supports it. None of them requires a Marble account, and none of them ranks a company's product.</p>
+<div class="grid g3">
+  <div class="card"><h3>1. A resolution card for cameras</h3><p class="small">On a synthetic room with known truth, spike-test four modes: global scale, a wall behind an occluder, depth versus size, and a penetration. Publish the smear of each mode. This is a point-spread function for the kinematic quantities the taxonomy post flags. It replaces another visibility score. The illumination experiment already showed that a color-Hessian diagonal ties plain visibility.</p>
+    <p class="small">Later, and only after reading the current Atlas terms: on a room you measured, ask whether the published depth confidence asset grows where those geometric errors grow. Report the calibration. Do not publish a leaderboard.</p></div>
+  <div class="card"><h3>2. A survey for mass and friction</h3><p class="small">In a public rigid-body simulator, run a drop, a slide, and a push. Report the cross-talk matrix of shape, mass, and friction: which experiment moves which parameter. Include one wrong contact model, so the trajectory error stays small while the intrinsic parameter is wrong. The beam figure already sketches this (about 2% held-out waveform error, about 25% stiffness error under a wrong support). Put a reproducible version in the repository.</p>
+    <p class="small">This is the acquisition-design contribution, aimed at the sentence in the real-to-sim-to-real post. It is multi-parameter experimental design. It is not acoustic inversion of a photograph.</p></div>
+  <div class="card"><h3>3. A wave inversion where a wave exists</h3><p class="small">Pick a public recording that really is a wave: a room impulse response, an impact-sound set, or a ground-penetrating-radar line. Use a measured mesh as the background geometry. Design source and receiver positions. Invert one attribute the cameras cannot see, and publish the resolution of that attribute.</p>
+    <p class="small">Generated geometry can be the background model only after its metric scale is tied. Radar and sonar rendering are already crowded, so the distinctive piece is the survey plus the resolution, not a new splat renderer.</p></div>
+</div>
+<div class="callout"><strong>A practical order.</strong> Do the resolution card and the mass-friction survey in the open, with a known answer and a simple baseline, which is the standard already used on this site. Read the Atlas terms before any API call. Marble credit purchases end on 8 December 2026, and that API is the wrong place to start a new study. The Atlas post says the company hires in research and engineering. A note that keeps wave attributes, visual attributes, and contact attributes in separate columns is a concrete thing to show. There is no public geophysics program to apply to.</div>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li><a href="https://worldlabs.ai/blog/atlas">Atlas: A World Model for Spatial Intelligence</a>, World Labs, 1 September 2026.</li>
+  <li><a href="https://worldlabs.ai/blog/real-to-sim-to-real">Building Worlds That Train Robots</a>, World Labs, 28 July 2026.</li>
+  <li><a href="https://worldlabs.ai/blog/taxonomy-of-world-models">A Functional Taxonomy of World Models</a>, World Labs, 3 June 2026.</li>
+  <li><a href="https://worldlabs.ai/blog/marble-world-model">Marble: A Multimodal World Model</a>, World Labs, 12 November 2025.</li>
+  <li><a href="https://docs.worldlabs.ai/discontinuation">Marble discontinuation</a>, World Labs documentation, read 6 December 2026.</li>
+  <li><a href="https://docs.worldlabs.ai/api/rendering-spz">Rendering Marble SPZ files</a>, including the statement that a metric scale factor of 1.0 means scale was not inferred.</li>
+  <li><a href="https://docs.atlas.worldlabs.ai">Atlas quickstart</a>, including <code>images2PosedRGBD</code> and its depth confidence asset.</li>
+  <li><a href="https://worldlabs.ai/blog/atlas-realtime">Frameboy: Atlas in Real-time</a>, World Labs, 5 November 2026.</li>
+  <li><a href="https://worldlabs.ai/blog/rtfm">RTFM: A Real-Time Frame Model</a>, World Labs, 16 October 2025.</li>
+  <li><a href="https://worldlabs.ai/blog/spark-2.0">Spark 2.0</a>, World Labs, 14 April 2026.</li>
+  <li><a href="https://worldlabs.ai/blog/amd-announcement">World Labs is Joining AMD</a>, World Labs, 28 September 2026.</li>
+  <li>Virieux and Operto, 2009, An overview of full-waveform inversion in exploration geophysics, doi:10.1190/1.3238367. Rickett, 2003, illumination-based normalization, doi:10.1190/1.1598130. Fichtner and Trampert, 2011, resolution analysis in full waveform inversion, doi:10.1111/j.1365-246x.2011.05218.x.</li>
+</ul>
+<footer><p><a href="index.html">← Overview</a> · Next, the <a href="ideas.html">ideas board</a> and the <a href="geophysics.html">geophysics primer</a>.</p></footer>
+</main>
+<script>V.nav("compare.html");</script>
+</body>
+</html>

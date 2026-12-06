@@ -1,10 +1,12 @@
 # world-model-trust
 
-An independent brainstorm and proof-of-concept project on how methods from seismic imaging (illumination and resolution analysis, tomography, migration, imaging with multiples, full-waveform inversion, uncertainty quantification) could contribute to **spatial intelligence and physical AI**: generating 3D worlds that people and robots can trust. Ideas are tried on small experiments where the right answer is known, and each is checked against verified prior work.
+An independent brainstorm and proof-of-concept project on which habits from seismic imaging still help **spatial intelligence and physical AI** once the physics is kept separate. A visual world model recovers surfaces from cameras. Full-waveform inversion recovers wave speed from a recorded wave and a designed survey. The site states that difference, tries the ideas that survive it on small experiments where the right answer is known, and checks each idea against verified prior work.
 
-This project starts from open problems that World Labs describes on its own public pages (for example, as its taxonomy post puts it, that "AI-generated geometry can look correct while containing self-intersections or wrong scale that produce nonsensical physics", or that "object shape, weight, and friction may be uncertain") and asks whether ideas from geophysics (seismic imaging, tomography, migration, imaging with multiples, full-waveform inversion, uncertainty analysis) could complement that work. It uses public information and small stand-in experiments only; it does not evaluate or compare any company's products. Much of the relevant prior work comes from the vision and robotics communities, which the literature page credits. The ideas are hypotheses to examine, and comments or corrections from World Labs or anyone else are welcome.
+The comparison of world models, spatial intelligence, physical AI, seismic imaging, and full-waveform inversion is [`site/compare.html`](site/compare.html).
 
-Not affiliated with World Labs. Nothing here tests World Labs' Marble itself (see *Limits and provenance*).
+This project starts from open problems that World Labs describes on its own public pages (for example, as its taxonomy post puts it, that "AI-generated geometry can look correct while containing self-intersections or wrong scale that produce nonsensical physics", or that "object shape, weight, and friction may be uncertain") and asks whether geophysical practice could complement that work. It uses public information and small stand-in experiments only; it does not evaluate or compare any company's products. Much of the relevant prior work comes from the vision and robotics communities, which the literature page credits. The ideas are hypotheses to examine, and comments or corrections from World Labs or anyone else are welcome.
+
+Not affiliated with World Labs. Nothing here tests Marble or Atlas (see *Limits and provenance*). Marble's public API is on a published shutdown schedule.
 
 **Status:** the planned proof-of-concept experiments are done and reviewed. See [`site/index.html`](site/index.html) for the readable version, [`results/`](results/) for write-ups, and [`prereg/`](prereg/) for the specifications written before each run.
 
@@ -22,7 +24,7 @@ Almost every idea has verified prior work in vision, graphics or robotics ([`doc
 ## Repository layout
 
 ```
-site/          static web pages (no build step): overview, ideas, geophysics primer, experiments, literature, method;
+site/          static web pages (no build step): overview, world-model comparison, ideas, geophysics primer, experiments, literature, method;
                assets/ holds the shared JS/CSS, SVG figure toolkit and rendered figures (assets/figs/)
 src/wmt/       library: SPZ reader, tile rasterizer (illumination, Fisher), ICP, stand-in generator, benchmark, per-experiment code
 experiments/   one folder per experiment: runners and analysis scripts

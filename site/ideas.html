@@ -30,7 +30,7 @@ details.more summary { font-size: 0.86rem; }
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">The brainstorm</p>
   <h1>Nine ways seismic ideas could help</h1>
-  <p class="lede">Each card pairs an open problem that World Labs or the wider field describes with a seismic-imaging idea, offered as a complement (nothing here evaluates anyone's products). These are hypotheses, not claims of new methods. New to the methods? Start with the <a href="geophysics.html#methods-in-pictures">illustrated primer</a>.</p>
+  <p class="lede">Each card pairs an open problem that World Labs or the wider field describes with a seismic habit that still applies after the physics is kept straight. A camera is not a shot gather, so acoustic inversion is not proposed for a photograph. The <a href="compare.html">comparison page</a> sets out that difference. New to the seismic methods? Start with the <a href="geophysics.html#methods-in-pictures">illustrated primer</a>.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
@@ -68,19 +68,19 @@ const IDEAS = [
    next: "Ask for permission; then generate 3–5 worlds from one photo of a measured room and map where they disagree.", link: ["method.html", "Limits and permissions"], lit: "belief" },
  { title: "Shadows as a second view for depth", themes: ["spatial"], ev: "partly", needs: "data",
    need: "A single photo cannot separate near-and-small from far-and-large; generators must choose a scale.",
-   seismic: "Imaging with multiples: energy on a different path illuminates what primary arrivals miss.",
+   seismic: "A second optical constraint. A seismic multiple is a longer path of a recorded wave, so it is a different experiment from a cast shadow.",
    exists: "Shape-from-shadow and two-bounce lidar methods (ShadowNeuS, PlatoNeRF); their exact capture requirements were not re-verified here.",
    tested: `Shadows experiment (idealised simulation): without a shadow the depth–size direction is exactly unobservable; with one, depth is locally identifiable (std of log depth about ${f.n(D.wp3.S2.std_logd, 3)}), if the shadow falls in frame.`,
    next: "Test on real sunlit photographs with a measured scene.", link: ["shadows.html", "Shadows experiment"], lit: "shadow" },
  { title: "Which measurements pin down a robot's physical parameters?", themes: ["physical"], ev: "partly", needs: "data",
    need: "World Labs' real-to-sim-to-real post: \"Object shape, weight, and friction may be uncertain\".",
-   seismic: "Full-waveform-style inversion with resolution and null-space analysis, and experimental design: which experiment constrains which parameter.",
+   seismic: "Survey design and a cross-talk matrix for parameters a camera does not contain. Acoustic full-waveform inversion applies when a wave is recorded.",
    exists: "Parameter estimation from video and differentiable simulation is heavily covered (PAC-NeRF, PhysDreamer, gradSim). Formal identifiability and measurement design are less covered.",
    tested: "A synthetic beam study recovers stiffness and damping from vibration data. With an incorrect support model the held-out waveform error stays near 2% while the intrinsic stiffness is off by about 25%: a fitted effective parameter can predict well and still be the wrong property.",
    next: "Real cantilever measurements; compare against standard modal identification.", link: ["geophysics.html", "Geophysics page"], lit: "physical-parameter" },
  { title: "Wave sensors on generated geometry", themes: ["physical"], ev: "untested", needs: "none",
-   need: "World Labs' pages focus on visual outputs (splats, meshes, panoramas, video). Robots also sense with sound, radar and ultrasound, an area where wave-physics experience could complement visual world models.",
-   seismic: "Finite-difference wave modelling, diffraction and low-frequency behaviour; velocity analysis.",
+   need: "Published world models take cameras in and, for robots, hand geometry to a contact simulator. Wave speed, reflectivity, and cavity detection are not in that list. They require a recorded wave.",
+   seismic: "Finite-difference modelling and inversion on a real recording, with the visual mesh only as background geometry, plus a designed source–receiver layout.",
    exists: "Acoustic simulation for embodied AI (SoundSpaces 2.0, GWA) and radar, sonar and ultrasound splatting (RadarSplat, SonarSplat, PAGS) are active areas. Wave acoustics on generated geometry with propagated uncertainty was not found.",
    tested: "Not run.", next: "Validate a finite-difference solver on a measured-room benchmark, then try generated geometry.", link: ["literature.html?q=acoustic", "Related work"], lit: "acoustic" },
  { title: "Robots that inspect hidden structure", themes: ["physical"], ev: "untested", needs: "none",
@@ -90,7 +90,7 @@ const IDEAS = [
    tested: "Not run.", next: "A synthetic study with one buried feature and a fair comparison against fixed-grid surveys.", link: ["literature.html?q=inspection", "Related work"], lit: "inspection" },
  { title: "Robust alignment of generated worlds to real data", themes: ["physical", "spatial"], ev: "tested", needs: "none",
    need: "Real-to-sim-to-real needs the generated world aligned with what the robot sees.",
-   seismic: "Misfit design to avoid local minima (cycle skipping), including optimal-transport misfits.",
+   seismic: "Registration of geometry. Cycle skipping is a waveform lock of about half a period; the alignment test did not record a waveform.",
    exists: "Optimal-transport registration and point-to-plane ICP already exist in vision.",
    tested: `Alignment experiment: at its original, smaller budget one optimal-transport formulation had a much narrower basin than ICP (clean check ${f.n(D.wp2 ? D.wp2.C.basins.strict.ot : NaN, 3)} against ${f.n(D.wp2 ? D.wp2.C.basins.strict.icp : NaN, 3)}). At matched compute (100 updates) the two are about level and the comparison is inconclusive.`,
    next: "Other formulations and per-ray one-dimensional misfits; note that optimal transport followed by ICP beat plain ICP at matched compute (hybrid, exploratory).", link: ["alignment.html", "Alignment experiment"], lit: "optimal transport" },

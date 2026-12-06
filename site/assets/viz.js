@@ -100,11 +100,11 @@
   }
   applyTheme();
 
-  const PAGES = [["index.html", "Overview"], ["ideas.html", "Ideas"], ["geophysics.html", "Geophysics"], ["experiments.html", "Experiments"], ["literature.html", "Literature"], ["method.html", "Method"]];
+  const PAGES = [["index.html", "Overview"], ["compare.html", "World models"], ["ideas.html", "Ideas"], ["geophysics.html", "Geophysics"], ["experiments.html", "Experiments"], ["literature.html", "Literature"], ["method.html", "Method"]];
   const EXPERIMENTS = [["experiments.html", "All experiments"], ["illumination.html", "Illumination"], ["robots.html", "Robots"], ["shadows.html", "Shadows"], ["alignment.html", "Alignment"]];
   const GEOPHYSICS = [["geophysics.html", "Methods & primer"], ["salt.html", "3D salt model"]];
-  const ORDER = ["index.html", "ideas.html", "geophysics.html", "salt.html", "experiments.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "literature.html", "method.html"];
-  const TITLES = { "index.html": "Overview", "ideas.html": "Ideas: what could be contributed", "geophysics.html": "Geophysics methods, explained", "salt.html": "Explore the 3D salt model", "experiments.html": "The experiments", "illumination.html": "Experiment: illumination", "robots.html": "Experiment: robots", "shadows.html": "Experiment: shadows", "alignment.html": "Experiment: alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
+  const ORDER = ["index.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "experiments.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "literature.html", "method.html"];
+  const TITLES = { "index.html": "Overview", "compare.html": "World models and seismic imaging", "ideas.html": "Ideas: what could be contributed", "geophysics.html": "Geophysics methods, explained", "salt.html": "Explore the 3D salt model", "experiments.html": "The experiments", "illumination.html": "Experiment: illumination", "robots.html": "Experiment: robots", "shadows.html": "Experiment: shadows", "alignment.html": "Experiment: alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
 
   function nav(current) {
     const mount = document.getElementById("nav");
