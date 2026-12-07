@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Survey · world-model-attribute-survey</title>
+<meta name="description" content="A survey design for mass and friction: a weight, a slide, and one push do not determine the same parameters.">
+<meta property="og:title" content="Survey · world-model-attribute-survey">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/figures.css">
+<script src="assets/viz.js"></script>
+<script src="assets/icons.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+<section class="hero" style="padding-bottom:8px">
+  <p class="eyebrow">Example · survey design</p>
+  <h1>Which experiment sees mass, and which sees friction?</h1>
+  <p class="lede">The same question as choosing offsets for a velocity. One measurement can leave a parameter free. A second measurement of a different kind can close it.</p>
+</section>
+<aside class="glance" aria-label="At a glance">
+  <div><div class="glance-label">Result</div><p>Weight sees mass. Slide sees friction. One push mixes them. Weight and slide together leave nothing free.</p></div>
+  <div><div class="glance-label">Why it is here</div><p>Physical AI needs both attributes. A camera survey does not supply them.</p></div>
+</aside>
+<div id="matrix"></div>
+<div id="chart"></div>
+<p class="small muted">Mass 2 kg, friction 0.4. Sensitivities from <code>results/attribute_poc.json</code>: weight depends on mass only (9.81), slide on friction only (1.27), push on both (2.50 and 9.81).</p>
+<footer><p><a href="experiments.html">← Examples</a></p></footer>
+</main>
+<script>
+V.nav("survey.html");
+const E = V.el;
+(function () {
+  const cells = [
+    ["Weight", 1, 0],
+    ["Slide", 0, 1],
+    ["One push", 1, 1],
+    ["Weight and slide", 1, 1],
+  ];
+  const kids = [E("text", { x: 280, y: 36, class: "t-strong", "text-anchor": "middle" }, "Mass"), E("text", { x: 460, y: 36, class: "t-strong", "text-anchor": "middle" }, "Friction")];
+  cells.forEach((row, i) => {
+    const y = 58 + i * 64;
+    kids.push(E("text", { x: 24, y: y + 36, class: "t" }, row[0]));
+    [row[1], row[2]].forEach((on, j) => {
+      const x = 190 + j * 180;
+      kids.push(E("rect", { x, y, width: 160, height: 48, rx: 10, class: on ? "f-s3" : "f-o1" }));
+      kids.push(E("text", { x: x + 80, y: y + 30, class: "t-strong", "text-anchor": "middle" }, on ? "determined" : "free"));
+    });
+  });
+  document.getElementById("matrix").append(V.figure(V.diagram(760, 330, kids),
+    E("span", {}, E("b", {}, "The survey. "), "Green means that experiment determines the attribute. A weight and a slide do not overlap. One push colours both, and still leaves a trade-off between them.")));
+})();
+(function () {
+  const card = V.card(document.getElementById("chart"), { title: "Parameters left free", sub: "Two parameters. One measurement leaves one direction free." });
+  const items = [
+    { label: "Weight", value: 1, color: "var(--s2)" },
+    { label: "Slide", value: 1, color: "var(--s2)" },
+    { label: "One push", value: 1, color: "var(--s4)" },
+    { label: "Weight and slide", value: 0, color: "var(--s3)" },
+  ];
+  V.hbars(card, { items, max: 1, valueFmt: (v) => v ? "1 free" : "none free", labelW: 180 });
+  V.addTable(card, ["Experiment", "Directions left free"], items.map((it) => [it.label, it.value ? "1" : "0"]));
+})();
+</script>
+</body>
+</html>

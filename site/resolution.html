@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolution · world-model-attribute-survey</title>
+<meta name="description" content="A spike test: which geometric changes leave a silhouette unchanged, and which a second camera can see.">
+<meta property="og:title" content="Resolution · world-model-attribute-survey">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/figures.css">
+<script src="assets/viz.js"></script>
+<script src="assets/icons.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+<section class="hero" style="padding-bottom:8px">
+  <p class="eyebrow">Example · resolution</p>
+  <h1>What one picture leaves free</h1>
+  <p class="lede">A spike test, as in seismic resolution analysis. Nudge the model. If the silhouette does not move, that direction is free.</p>
+</section>
+<aside class="glance" aria-label="At a glance">
+  <div><div class="glance-label">Result</div><p>Distance and size scaled together: no change. A hidden surface: no change. A second camera: scale becomes visible.</p></div>
+  <div><div class="glance-label">Why it is here</div><p>Spatial AI needs to know which geometry a camera survey cannot determine.</p></div>
+</aside>
+<div id="scene"></div>
+<div id="chart"></div>
+<p class="small muted">Proof of concept: <code>experiments/attribute_poc/run.py</code>, recorded in <code>results/attribute_poc.json</code>. Every free direction has sensitivity 0.</p>
+<footer><p><a href="experiments.html">← Examples</a></p></footer>
+</main>
+<script>
+V.nav("resolution.html");
+const E = V.el;
+(function () {
+  const kids = [];
+  const ray = (x1, y1, x2, y2) => E("line", { x1, y1, x2, y2, class: "s-s1 thin dash" });
+  kids.push(E("text", { x: 200, y: 28, class: "t-strong", "text-anchor": "middle" }, "One camera"));
+  kids.push(E("text", { x: 580, y: 28, class: "t-strong", "text-anchor": "middle" }, "Second camera"));
+  [[80, 160], [460, 160]].forEach(([x]) => {
+    kids.push(E("circle", { cx: x, cy: 170, r: 8, class: "f-ink" }));
+    kids.push(ray(x, 170, x + 90, 70), ray(x, 170, x + 90, 250));
+    kids.push(E("rect", { x: x + 150, y: 110, width: 70, height: 90, rx: 6, class: "f-o3" }));
+  });
+  kids.push(E("circle", { cx: 430, cy: 200, r: 8, class: "f-s3" }));
+  kids.push(ray(430, 200, 610, 80), ray(430, 200, 610, 240));
+  kids.push(E("text", { x: 200, y: 300, class: "t-muted", "text-anchor": "middle" }, "Near-small and far-large share the same angles"));
+  kids.push(E("text", { x: 580, y: 300, class: "t-muted", "text-anchor": "middle" }, "A baseline moves the same point"));
+  document.getElementById("scene").append(V.figure(V.diagram(780, 320, kids),
+    E("span", {}, E("b", {}, "The spike. "), "The orange box can grow as it moves away and the first camera still sees the same wedge. The green camera, set to the side, does not.")));
+})();
+(function () {
+  const card = V.card(document.getElementById("chart"), { title: "Does the picture move?", sub: "From the proof of concept. Free means sensitivity is exactly zero." });
+  const items = [
+    { label: "Scale distance and size", value: 0, color: "var(--s2)" },
+    { label: "Depth and size together", value: 0, color: "var(--s2)" },
+    { label: "Hidden surface", value: 0, color: "var(--s2)" },
+    { label: "Depth alone", value: 1, color: "var(--s1)" },
+    { label: "Size alone", value: 1, color: "var(--s1)" },
+    { label: "Surface that sticks out", value: 1, color: "var(--s1)" },
+    { label: "Second camera, scale", value: 1, color: "var(--s3)" },
+  ];
+  V.hbars(card, { items, max: 1, valueFmt: (v) => v ? "moves" : "free", labelW: 220 });
+  V.addTable(card, ["Direction", "Picture"], items.map((it) => [it.label, it.value ? "moves" : "free"]));
+})();
+</script>
+</body>
+</html>

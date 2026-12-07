@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discrepancy · world-model-attribute-survey</title>
+<meta name="description" content="A push can be matched exactly while the mass is wrong, if friction is left out of the explanation.">
+<meta property="og:title" content="Discrepancy · world-model-attribute-survey">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/figures.css">
+<script src="assets/viz.js"></script>
+<script src="assets/icons.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+<section class="hero" style="padding-bottom:8px">
+  <p class="eyebrow">Example · model discrepancy</p>
+  <h1>A perfect fit, and the wrong mass</h1>
+  <p class="lede">Waveform inversion can match the traces and still return a biased velocity, when the equation leaves something out. The same thing happens here if friction is omitted.</p>
+</section>
+<aside class="glance" aria-label="At a glance">
+  <div><div class="glance-label">Result</div><p>One push is matched exactly. The mass that explains it is 9.29 kg. The true mass is 2 kg. Both pushes, with friction allowed, recover 2 kg and 0.4.</p></div>
+  <div><div class="glance-label">Why it is here</div><p>Physical AI should not accept a parameter only because one motion matched.</p></div>
+</aside>
+<div id="lines"></div>
+<div id="chart"></div>
+<p class="small muted">Proof of concept in <code>results/attribute_poc.json</code>. The held-out push at 20 N is off by 65% when friction was ignored.</p>
+<footer><p><a href="experiments.html">← Examples</a></p></footer>
+</main>
+<script>
+V.nav("discrepancy.html");
+const E = V.el;
+(function () {
+  const forces = [10, 15, 20, 30];
+  const truth = [1.076, 3.576, 6.076, 11.076];
+  const wrong = [1.076, 1.614, 2.152, 3.228];
+  const W = 760, H = 320, L = 64, R = 24, T = 28, B = 46;
+  const sx = V.scale(8, 32, L, W - R), sy = V.scale(0, 12, H - B, T);
+  const path = (ys) => ys.map((y, i) => `${i ? "L" : "M"}${sx(forces[i]).toFixed(1)} ${sy(y).toFixed(1)}`).join(" ");
+  const kids = [];
+  [0, 3, 6, 9, 12].forEach((a) => kids.push(E("line", { x1: L, x2: W - R, y1: sy(a), y2: sy(a), class: "s-grid thin" }), E("text", { x: L - 8, y: sy(a) + 4, class: "t-muted", "text-anchor": "end" }, String(a))));
+  kids.push(E("line", { x1: L, x2: L, y1: T, y2: H - B, class: "s-axis thin" }), E("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, class: "s-axis thin" }));
+  forces.forEach((f) => kids.push(E("text", { x: sx(f), y: H - 22, class: "t-muted", "text-anchor": "middle" }, String(f))));
+  kids.push(E("path", { d: path(truth), class: "s-s3 thick round nofill" }));
+  kids.push(E("path", { d: path(wrong), class: "s-s2 thick round nofill dash" }));
+  truth.forEach((y, i) => kids.push(E("circle", { cx: sx(forces[i]), cy: sy(y), r: 5, class: "f-s3" })));
+  wrong.forEach((y, i) => kids.push(E("circle", { cx: sx(forces[i]), cy: sy(y), r: 5, class: "f-s2" })));
+  kids.push(E("text", { x: sx(10), y: sy(1.076) - 12, class: "t", "text-anchor": "middle" }, "fit here"));
+  kids.push(E("text", { x: W - R, y: 18, class: "t-muted", "text-anchor": "end" }, "green: truth, with friction"));
+  kids.push(E("text", { x: W - R, y: 34, class: "t-muted", "text-anchor": "end" }, "orange: friction left out"));
+  document.getElementById("lines").append(V.figure(V.diagram(W, H, kids),
+    E("span", {}, E("b", {}, "Acceleration against force. "), "The two explanations meet at 10 N, the only push used in the fit. They separate as soon as the force changes.")));
+})();
+(function () {
+  const card = V.card(document.getElementById("chart"), { title: "Mass", sub: "Kilograms. The single-push explanation is exact and still wrong." });
+  const items = [
+    { label: "True mass", value: 2, color: "var(--s3)" },
+    { label: "Fits the 10 N push", value: 9.29, color: "var(--s2)" },
+    { label: "Both pushes, friction kept", value: 2, color: "var(--s1)" },
+  ];
+  V.hbars(card, { items, max: 10, valueFmt: (v) => v.toFixed(2), unit: " kg", labelW: 230 });
+  V.addTable(card, ["Estimate", "kg"], items.map((it) => [it.label, it.value.toFixed(2)]));
+})();
+</script>
+</body>
+</html>

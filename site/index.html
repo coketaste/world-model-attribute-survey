@@ -13,7 +13,6 @@
 <link rel="stylesheet" href="assets/figures.css">
 <script src="assets/viz.js"></script>
 <script src="assets/icons.js"></script>
-<script src="assets/data.js"></script>
 </head>
 <body>
 <div id="nav"></div>
@@ -35,18 +34,17 @@
   <div class="card tablewrap bridge"><table>
     <thead><tr><th>Question</th><th>Habit borrowed</th><th>Example</th></tr></thead>
     <tbody>
-      <tr><td>Which changes in geometry can a picture not see?</td><td>A spike test, as in resolution analysis.</td><td><a href="examples.html#picture">One picture</a></td></tr>
-      <tr><td>A surface can sit behind another and never appear.</td><td>The same test: a hidden surface is a null direction.</td><td><a href="examples.html#picture">One picture</a></td></tr>
-      <tr><td>Mass and friction are not in the photograph.</td><td>Survey design: one experiment for each parameter.</td><td><a href="examples.html#survey">Three experiments</a></td></tr>
-      <tr><td>A motion can match while the mass is wrong.</td><td>Model discrepancy: do not stop at a small misfit.</td><td><a href="examples.html#fit">A perfect fit</a></td></tr>
+      <tr><td>Which changes in geometry can a picture not see?</td><td>A spike test, as in resolution analysis.</td><td><a href="resolution.html">Resolution</a></td></tr>
+      <tr><td>A surface can sit behind another and never appear.</td><td>The same test: a hidden surface is a null direction.</td><td><a href="resolution.html">Resolution</a></td></tr>
+      <tr><td>Mass and friction are not in the photograph.</td><td>Survey design: one experiment for each parameter.</td><td><a href="survey.html">Survey</a></td></tr>
+      <tr><td>A motion can match while the mass is wrong.</td><td>Model discrepancy: do not stop at a small misfit.</td><td><a href="discrepancy.html">Discrepancy</a></td></tr>
       <tr><td>A sensor records a real wave.</td><td>Then seismic imaging and full-waveform inversion apply directly.</td><td><a href="chances.html#wave">Only with a recording</a></td></tr>
     </tbody>
   </table></div>
 </section>
 
-<section id="found">
-  <h2>Earlier examples, in the same list</h2>
-  <p class="narrow">These four came first. They tested looser analogies. They are kept so the path is visible: an illumination score tied a simple visibility check, a robot test was inconclusive, an alignment test had no waveform to invert, and a shadow helped only in an idealised picture.</p>
+<section id="examples">
+  <h2>Examples</h2>
   <div class="grid g2" id="cards"></div>
 </section>
 
@@ -82,17 +80,23 @@ V.nav("index.html");
     E("span", {}, E("b", {}, "Three acquisitions. "), "A generative world model and spatial AI work from vision. Physical AI for a robot needs contact and motion if mass and friction are to be determined. Seismic imaging, velocity building, and full-waveform inversion work from acoustic and elastic waveforms, recorded on a survey that was designed for those parameters."),
     "Three columns. World models and spatial AI use cameras and video and can determine visible surfaces. Physical AI uses contact and motion and can determine mass and friction when the experiment is chosen for that parameter. Geophysics uses acoustic and elastic waves and can determine reflectivity and wave speed."));
 })();
-const E = V.el, D = window.WMT, f = V.fmt;
-const wp1 = D.wp1.amended;
+const E = V.el;
 
 const cards = document.getElementById("cards");
 [
- ["Illumination", "mixed", "Matches a simple baseline", `A seismic-style "illumination score" ranks which parts of a rebuilt 3D world are unreliable about as well as a simple "can a ray reach it?" check (${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}, where 1.0 is perfect and 0.5 is chance), and clearly better than "is it inside the photo's frame?" (${f.n(D.wp0.pooled.frustum, 3)}).`, "illumination.html"],
- ["Robots", "mixed", "Inconclusive", `In a simulated test, no way of using the map beat the standard rule "treat the unknown as an obstacle" (${f.pct(wp1.policies.ours.fail_rate, 1)} against ${f.pct(wp1.policies.unknown_obstacle.fail_rate, 1)} failures in an exploratory run). The test was too small to settle the question.`, "robots.html"],
- ["Alignment", D.wp2 ? "mixed" : "run", D.wp2 ? "Inconclusive at matched compute" : "Running", D.wp2 && D.wp2.sensitivity ? `Lining up a generated 3D shape with a real one: a newer matching method looked far worse than the standard one at first, but with equal computing effort the two are about level (${f.n(D.wp2.sensitivity.strict.basins.ot100, 3)} against ${f.n(D.wp2.sensitivity.strict.basins.icp, 3)}).` : "Pending.", "alignment.html"],
- ["Shadows", "mixed", "Simulation only", `In an idealised simulation, a cast shadow lets you work out an object's distance from a single photo, if the shadow is in view. Without a shadow the distance cannot be determined at all (the measurement carries no information about it).`, "shadows.html"]
-].forEach(([t, k, b, x, h]) => cards.append(E("a", { class: "card link", href: h },
-  E("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px" }, E("b", {}, t), V.badge(k, b)), E("p", { class: "muted small", style: "margin:0" }, x))));
+  ["photo", "Resolution", "pass", "Known answer", "Which geometry one picture leaves free.", "resolution.html"],
+  ["params", "Survey", "pass", "Known answer", "Which experiment determines mass, and which determines friction.", "survey.html"],
+  ["grade", "Discrepancy", "pass", "Known answer", "One push matches exactly. The mass is still wrong.", "discrepancy.html"],
+  ["trustmap", "Illumination", "mixed", "Ties visibility", "A sensitivity score matched a simple visibility check.", "illumination.html"],
+  ["robot", "Robots", "mixed", "Inconclusive", "No mask beat treating the unknown as an obstacle.", "robots.html"],
+  ["shadow", "Shadows", "mixed", "Simulation", "A shadow can separate near-small from far-large, in an ideal picture.", "shadows.html"],
+  ["align", "Alignment", "mixed", "Inconclusive", "Point-cloud transport was not a wider basin than ICP.", "alignment.html"],
+].forEach(([icon, title, kind, badge, text, href]) => cards.append(E("a", { class: "card link", href },
+  E("div", { style: "display:flex;gap:14px;align-items:center" },
+    E("span", { style: "width:72px;flex:none" }, Icons[icon](title)),
+    E("div", {},
+      E("div", { style: "display:flex;justify-content:space-between;gap:8px;align-items:center" }, E("b", {}, title), V.badge(kind, badge)),
+      E("p", { class: "small muted", style: "margin:6px 0 0" }, text))))));
 </script>
 </body>
 </html>
