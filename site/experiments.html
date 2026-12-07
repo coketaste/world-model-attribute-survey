@@ -23,14 +23,14 @@
 <main class="wrap">
 <noscript><div class="callout warn"><strong>JavaScript is off</strong>The charts, filters and demos on these pages need JavaScript. The text, tables and links still work, but some sections will be empty.</div></noscript>
 <section class="hero" style="padding-bottom:8px">
-  <p class="eyebrow">The evidence</p>
-  <h1>Four small experiments</h1>
-  <p class="lede">These four tests came before the <a href="examples.html">three examples</a>. They tried looser analogies on a stand-in generator. They are kept so that path stays visible. They do not replace the examples.</p>
+  <p class="eyebrow">Examples</p>
+  <h1>All examples</h1>
+  <p class="lede">One list. The first three use a spike test, a survey design, and a model-discrepancy check. The other four are the earlier tests of looser analogies. Each card uses the same layout.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
   <div><div class="glance-label">What you will find</div><p>One card per experiment: the question in plain words, how it was tested, and what came out, with a link to the full page.</p></div>
-  <div><div class="glance-label">Key takeaway</div><p>One idea was practically a tie with a simple baseline, two were inconclusive, and one worked only in an idealised simulation. That is useful: it shows where to look next.</p></div>
+  <div><div class="glance-label">Key takeaway</div><p>Seven examples, one list. The first three have known answers and use a spike test, a survey design, and a model-discrepancy check. The other four record where a looser analogy stopped.</p></div>
 </aside>
 
 <div class="grid g2" id="cards"></div>
@@ -49,6 +49,12 @@ V.nav("experiments.html");
 const E = V.el, D = window.WMT, f = V.fmt;
 const wp1 = D.wp1.amended;
 const items = [
+ { id: "Resolution", q: "Which changes in geometry can one picture not see?", how: "A silhouette of a box. Scale, depth, size, a hidden surface, and a second camera are each nudged.",
+   res: "Scaling distance and size together does not move the silhouette. A hidden surface does not either. Depth alone, size alone, and a surface that sticks out do. A second camera makes scale visible.", badge: ["pass", "Known answer"], href: "examples.html#picture", means: "A spike test, as in seismic resolution analysis. It is not a wave-equation inversion." },
+ { id: "Survey", q: "Which experiment determines mass, and which determines friction?", how: "A rigid body. A weight, a slide after release, and a push with a known force.",
+   res: "Weight sees mass only. Slide sees friction only. One push sees both and leaves a trade-off. Weight and slide together determine both, with no trade-off.", badge: ["pass", "Known answer"], href: "examples.html#survey", means: "Survey design. The measurement is chosen for the attribute, the way offsets are chosen for velocity." },
+ { id: "Discrepancy", q: "Can a motion match exactly while the mass is wrong?", how: "A push that truly includes friction, explained by a model that leaves friction out.",
+   res: "The one acceleration used in the fit is matched exactly. The mass that explains it is more than twice the true mass. A stronger push, held out of the fit, is then badly predicted. Using both pushes and allowing friction recovers both parameters.", badge: ["pass", "Known answer"], href: "examples.html#fit", means: "Model discrepancy, the full-waveform-inversion habit of not trusting a small misfit by itself." },
  { id: "Illumination", q: "Can we tell which parts of a generated 3D world the photo actually constrains?", how: "A public example 3D world plays the truth. A stand-in generator rebuilds it from one rendered photo, and every splat is graded against the truth.",
    res: `The seismic-style illumination score is practically equal to plain visibility (AUROC ${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}) and beats an in-frame test (${f.n(D.wp0.pooled.frustum, 3)}) in 12 of 12 cases.`, badge: ["mixed", "Matches a simple baseline"], href: "illumination.html", means: "The value is the framing (shadow zones, tiers), not a better score." },
  { id: "Robots", q: "Does a trust map keep a simulated robot safer?", how: "A 2D robot plans inside the generated world, then drives the same path in the true world; collisions and falls are counted.",
@@ -116,7 +122,13 @@ function thumbAlignment() {
     gen.map((g, i) => U.arrow(g[0], g[1] + 3, truth[i][0], truth[i][1] - 4, "s-ink2 thin", "f-ink2", 3.5)), truth.map((p) => U.circ(p[0], p[1], 3.6, "f-s1")), gen.map((p) => U.circ(p[0], p[1], 3.6, "f-s2")),
     legendItem(24, 96, (x, y) => U.circ(x + 5, y + 5, 4, "f-s1"), "truth"), legendItem(86, 96, (x, y) => U.circ(x + 5, y + 5, 4, "f-s2"), "generated"));
 }
-const THUMBS = { Illumination: thumbIllumination, Robots: thumbRobots, Shadows: thumbShadows, Alignment: thumbAlignment };
+const THUMBS = { Illumination: thumbIllumination, Robots: thumbRobots, Shadows: thumbShadows, Alignment: thumbAlignment,
+  Resolution: () => thumb("A box seen by one camera. Scaling its distance and its size together leaves the silhouette unchanged.",
+    U.rect(70, 28, 50, 40, "f-o3", 4), U.circ(40, 48, 6, "f-ink"), U.line(46, 48, 70, 36, "s-ink2 thin dash"), U.line(46, 48, 70, 64, "s-ink2 thin dash")),
+  Survey: () => thumb("Three measurements: a weight, a slide, and a push.",
+    U.rect(30, 50, 36, 10, "f-ink2", 2), U.rect(36, 30, 24, 20, "f-o3", 3), U.rect(110, 58, 40, 6, "f-s1", 2), U.arrow(160, 40, 160, 58, "s-ink2 mid round", "f-ink2", 4), U.rect(148, 58, 24, 16, "f-o3", 3)),
+  Discrepancy: () => thumb("One fitted acceleration matches, and a second force does not.",
+    U.pl("30,70 70,40 120,40", "s-s3 thick round nofill"), U.pl("30,70 90,55 160,20", "s-s2 thick round nofill dash")) };
 
 const cards = document.getElementById("cards");
 items.forEach((i) => cards.append(E("a", { class: "card link idea", href: i.href },

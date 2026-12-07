@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/figures.css">
 <script src="assets/viz.js"></script>
+<script src="assets/icons.js"></script>
 </head>
 <body data-autotoc>
 <div id="nav"></div>
@@ -36,6 +37,7 @@
 
 <h2 id="picture">One picture leaves some geometry free</h2>
 <p>Seismic resolution analysis asks what happens to the data if one piece of the model is changed. Here the data are a silhouette. Scaling an object's distance and its size by the same factor does not change any angle, so that direction is invisible. A surface hidden behind another surface can move without changing the picture. A surface that sticks out into the view cannot. A second camera, placed a known distance to the side, makes absolute scale visible, because the same point falls in a different place.</p>
+<div id="picture-chart"></div>
 <p>Depth alone, or size alone, does change the silhouette. What one picture cannot separate is the combination of the two. That is the same kind of statement a seismic survey makes about velocity and depth: each may be visible, and a particular trade between them may not be.</p>
 <p class="small muted">Code: <code>src/wmt/resolution.py</code>. The checks are in <code>tests/test_attribute_examples.py</code>.</p>
 
@@ -47,11 +49,13 @@
 <li>The acceleration while a known force is still pushing depends on both. One such number leaves a trade: a heavier object with less friction can accelerate the same way.</li>
 </ul>
 <p>Weight and slide together determine both parameters, and they do not trade off. One push does not. Choosing the experiment is the contribution. Estimating both numbers from whichever video happens to be available is a different, and already crowded, problem.</p>
+<div id="survey-chart"></div>
 <p class="small muted">Code: <code>src/wmt/attribute_survey.py</code>, function <code>survey</code>.</p>
 
 <h2 id="fit">A motion can match and the mass can still be wrong</h2>
 <p>A common lesson in waveform inversion is that the traces can fit while the velocity is biased, because the equation that was inverted left something out. Here the true push includes friction. If the explanation ignores friction, one measured acceleration can be matched exactly by adjusting the mass alone. The residual on that measurement is zero. The mass is more than twice the true mass. A second, stronger push, which was not used in the fit, is then badly predicted. Using both pushes, and allowing friction, recovers the mass and the friction.</p>
 <p>The earlier beam note on the primer page is the same shape of result for stiffness. This example puts it on mass and friction, which are the attributes a physical-AI simulator has to get right.</p>
+<div id="fit-chart"></div>
 <p class="small muted">Code: <code>src/wmt/attribute_survey.py</code>, function <code>wrong_friction_model</code>.</p>
 
 <h2>What these examples are not</h2>
@@ -59,6 +63,36 @@
 <p>The <a href="experiments.html">earlier experiments</a> stay in the notebook. They tried looser analogies, an illumination score, a robot mask, a point-cloud alignment, and a shadow, and several of those did not carry the geophysics method through. They are kept so that path stays visible.</p>
 <footer><p><a href="index.html">← Note</a> · <a href="chances.html">Map</a> · <a href="experiments.html">Earlier experiments</a></p></footer>
 </main>
-<script>V.nav("examples.html");</script>
+<script>
+V.nav("examples.html");
+(function () {
+  const mount = (id, title, sub, items, max, fmt) => {
+    const node = document.getElementById(id);
+    const card = V.card(node, { title, sub });
+    V.hbars(card, { items, max, valueFmt: fmt, labelW: 210 });
+    V.addTable(card, ["Direction", "Value"], items.map((it) => [it.label, fmt(it.value)]));
+  };
+  mount("picture-chart", "Does the silhouette move?", "1 means the picture changes. 0 means that direction is free.", [
+    { label: "Scale distance and size", value: 0, color: "var(--s2)" },
+    { label: "Depth and size together", value: 0, color: "var(--s2)" },
+    { label: "Hidden surface", value: 0, color: "var(--s2)" },
+    { label: "Depth alone", value: 1, color: "var(--s1)" },
+    { label: "Size alone", value: 1, color: "var(--s1)" },
+    { label: "Surface that sticks out", value: 1, color: "var(--s1)" },
+    { label: "Second camera, scale", value: 1, color: "var(--s3)" },
+  ], 1, (v) => v === 0 ? "free" : "seen");
+  mount("survey-chart", "How many parameters each experiment leaves free", "One observation and two parameters leaves one direction free. Two different experiments can leave none.", [
+    { label: "Weight", value: 1, color: "var(--s2)", tipLabel: "mass only" },
+    { label: "Slide", value: 1, color: "var(--s2)", tipLabel: "friction only" },
+    { label: "One push", value: 1, color: "var(--s4)", tipLabel: "mass and friction trade" },
+    { label: "Weight and slide", value: 0, color: "var(--s3)", tipLabel: "both determined" },
+  ], 1, (v) => v === 0 ? "none free" : "one free");
+  mount("fit-chart", "Mass, in kilograms", "The frictionless explanation matches the one push and misses the true mass. Two pushes, with friction allowed, recover it.", [
+    { label: "True mass", value: 2, color: "var(--s3)" },
+    { label: "Mass that fits one push", value: 9.29, color: "var(--s2)" },
+    { label: "Mass from both pushes", value: 2, color: "var(--s1)" },
+  ], 10, (v) => v.toFixed(2) + " kg");
+})();
+</script>
 </body>
 </html>

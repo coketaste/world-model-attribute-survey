@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/figures.css">
 <script src="assets/viz.js"></script>
+<script src="assets/icons.js"></script>
 <script src="assets/data.js"></script>
 </head>
 <body>
@@ -23,8 +24,10 @@
   <h1>Which measurement can determine which attribute?</h1>
   <p class="workname">world-model-attribute-survey</p>
   <p class="lede">World models are asked to support spatial AI and physical AI together: where surfaces are, and how an object moves when it is pushed. A photograph and a contact experiment do not determine the same things. Seismic imaging and full-waveform inversion are careful about this, because a survey is chosen for the parameter it can see. These notes bring that care to generated worlds. They do not invert a wave equation on a picture, because a picture is not a recording of a wave.</p>
-  <p class="narrow">Start with the <a href="examples.html">three examples</a>. They are small, the right answer is known, and each one borrows one habit: a spike test, a survey design, and a check that a perfect fit can still be the wrong parameter. The <a href="chances.html">map</a> puts those habits next to the questions. The <a href="experiments.html">earlier experiments</a> stay, because they show where a looser analogy ran out.</p>
+  <p class="narrow">The <a href="examples.html">worked examples</a> use a spike test, a survey design, and a check that a perfect fit can still be the wrong parameter. Every example, including the earlier illumination, robot, shadow, and alignment tests, is in one list under <a href="experiments.html">Examples</a>. The <a href="chances.html">map</a> says which habit each one borrows.</p>
 </section>
+
+<div id="compare-fig"></div>
 
 <section id="bridge">
   <h2>Why the examples are these three</h2>
@@ -42,7 +45,7 @@
 </section>
 
 <section id="found">
-  <h2>Earlier experiments</h2>
+  <h2>Earlier examples, in the same list</h2>
   <p class="narrow">These four came first. They tested looser analogies. They are kept so the path is visible: an illumination score tied a simple visibility check, a robot test was inconclusive, an alignment test had no waveform to invert, and a shadow helped only in an idealised picture.</p>
   <div class="grid g2" id="cards"></div>
 </section>
@@ -53,6 +56,32 @@
 </main>
 <script>
 V.nav("index.html");
+(function () {
+  const E = V.el;
+  const box = (x, y, w, h, cls) => E("rect", { x, y, width: w, height: h, rx: 12, class: cls });
+  const label = (x, y, s, cls, anchor) => E("text", { x, y, class: cls || "t", "text-anchor": anchor || "middle" }, s);
+  const cols = [
+    [24, "s1", "World model", "Spatial AI", "Cameras and video", "Visible surfaces"],
+    [276, "s3", "Physical AI", "A robot that acts", "Contact and motion", "Mass and friction"],
+    [528, "s2", "Geophysics", "Imaging and inversion", "Acoustic and elastic waves", "Reflectivity and speed"],
+  ];
+  const kids = [label(390, 22, "What the measurement is", "t-strong")];
+  cols.forEach(([x, tone, title, sub, data, gets]) => {
+    kids.push(box(x, 40, 228, 168, "f-surface s-" + tone + " mid"));
+    kids.push(label(x + 114, 68, title, "t-strong"));
+    kids.push(label(x + 114, 88, sub, "t-muted"));
+    kids.push(label(x + 114, 118, data, "t"));
+    kids.push(label(x + 114, 142, "Can determine", "t-muted"));
+    kids.push(label(x + 114, 162, gets, "t-strong"));
+  });
+  kids.push(box(24, 228, 732, 64, "f-wash s-ink2 thin"));
+  kids.push(label(390, 254, "The goal is the correct attribute, not a picture that merely looks right.", "t-strong"));
+  kids.push(label(390, 274, "A camera survey and a waveform survey are different acquisitions.", "t-muted"));
+  const svg = V.diagram(780, 310, kids);
+  document.getElementById("compare-fig").append(V.figure(svg,
+    E("span", {}, E("b", {}, "Three acquisitions. "), "A generative world model and spatial AI work from vision. Physical AI for a robot needs contact and motion if mass and friction are to be determined. Seismic imaging, velocity building, and full-waveform inversion work from acoustic and elastic waveforms, recorded on a survey that was designed for those parameters."),
+    "Three columns. World models and spatial AI use cameras and video and can determine visible surfaces. Physical AI uses contact and motion and can determine mass and friction when the experiment is chosen for that parameter. Geophysics uses acoustic and elastic waves and can determine reflectivity and wave speed."));
+})();
 const E = V.el, D = window.WMT, f = V.fmt;
 const wp1 = D.wp1.amended;
 

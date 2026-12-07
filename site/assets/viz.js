@@ -100,12 +100,12 @@
   }
   applyTheme();
 
-  const PAGES = [["index.html", "Note"], ["chances.html", "Map"], ["experiments.html", "Experiments"], ["compare.html", "Background"]];
-  const EXPERIMENTS = [["experiments.html", "Earlier tests"], ["examples.html", "Three examples"], ["illumination.html", "Illumination"], ["robots.html", "Robots"], ["shadows.html", "Shadows"], ["alignment.html", "Alignment"]];
+  const PAGES = [["index.html", "Note"], ["experiments.html", "Examples"], ["chances.html", "Map"], ["compare.html", "Background"]];
+  const EXPERIMENTS = [["experiments.html", "All"], ["examples.html#picture", "Resolution"], ["examples.html#survey", "Mass and friction"], ["examples.html#fit", "A perfect fit"], ["illumination.html", "Illumination"], ["robots.html", "Robots"], ["shadows.html", "Shadows"], ["alignment.html", "Alignment"]];
   const GEOPHYSICS = [["geophysics.html", "Methods & primer"], ["salt.html", "3D salt model"]];
   const BACKGROUND = [["compare.html", "Comparison"], ["ideas.html", "Working notes"], ["geophysics.html", "Primer"], ["literature.html", "Literature"], ["method.html", "Method"]];
   const ORDER = ["index.html", "chances.html", "examples.html", "experiments.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "literature.html", "method.html"];
-  const TITLES = { "index.html": "The note", "chances.html": "The map", "examples.html": "Three examples", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "experiments.html": "Earlier experiments", "illumination.html": "Experiment: illumination", "robots.html": "Experiment: robots", "shadows.html": "Experiment: shadows", "alignment.html": "Experiment: alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
+  const TITLES = { "index.html": "The note", "chances.html": "The map", "examples.html": "Worked examples", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "experiments.html": "Examples", "illumination.html": "Illumination", "robots.html": "Robots", "shadows.html": "Shadows", "alignment.html": "Alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
 
   function nav(current) {
     const mount = document.getElementById("nav");
@@ -115,13 +115,15 @@
     btn.addEventListener("click", () => { themeOverride = dark() ? "light" : "dark"; store.set(themeOverride); applyTheme(); btn.textContent = dark() ? "Light" : "Dark"; window.dispatchEvent(new Event("themechange")); });
     const main = document.querySelector("main"); if (main && !main.id) main.id = "main";
     document.body.prepend(el("a", { class: "sr skip", href: "#main" }, "Skip to content"));
-    const inExp = EXPERIMENTS.some(([h]) => h === current);
+    const expPages = new Set(EXPERIMENTS.map(([h]) => h.split("#")[0]));
+    const inExp = expPages.has(current);
     const inGeo = GEOPHYSICS.some(([h]) => h === current);
     const inBg = BACKGROUND.some(([h]) => h === current) && !inGeo;
+    const here = current + (location.hash || "");
     mount.className = "nav";
     mount.append(el("div", { class: "wrap" }, el("a", { class: "brand", href: "index.html" }, "world-model-attribute-survey"),
       ...PAGES.map(([h, l]) => el("a", { class: "link", href: h, "aria-current": h === current ? "page" : ((h === "experiments.html" && inExp) || (h === "compare.html" && inBg) ? "true" : null) }, l)), el("span", { class: "spacer" }), btn));
-    if (inExp) mount.append(el("nav", { class: "subnav", "aria-label": "Experiments" }, el("div", { class: "wrap" }, ...EXPERIMENTS.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
+    if (inExp) mount.append(el("nav", { class: "subnav", "aria-label": "Examples" }, el("div", { class: "wrap" }, ...EXPERIMENTS.map(([h, l]) => el("a", { href: h, "aria-current": h === here || h === current ? "page" : null }, l)))));
     if (inGeo) mount.append(el("nav", { class: "subnav", "aria-label": "Geophysics" }, el("div", { class: "wrap" }, ...GEOPHYSICS.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
     if (inBg) mount.append(el("nav", { class: "subnav", "aria-label": "Background" }, el("div", { class: "wrap" }, ...BACKGROUND.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
     // Anchor targets must clear both navigation rows, including touch layouts.
