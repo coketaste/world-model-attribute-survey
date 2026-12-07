@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The experiments · world-model-trust</title>
+<title>The experiments · world-model-attribute-survey</title>
 <meta name="description" content="Four small pre-specified experiments testing seismic-imaging ideas on generated 3D worlds, with plain-language results and honest limits.">
 <meta name="twitter:card" content="summary">
-<meta property="og:title" content="The experiments: testing seismic ideas on generated 3D worlds">
+<meta property="og:title" content="The experiments · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/figures.css">
@@ -25,7 +25,7 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">The evidence</p>
   <h1>Four small experiments</h1>
-  <p class="lede">The ideas on the previous pages are cheap to state and easy to over-believe. So four of them were tried on small, controlled tests where the right answer is known. They are proofs of concept on a stand-in generator, not tests of Marble, and each result is reported whichever way it went.</p>
+  <p class="lede">These four tests sit behind the <a href="index.html">note</a>. They use a stand-in generator, so the right answer is known. They do not test Marble or Atlas. Each result is reported whichever way it went.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
@@ -54,7 +54,7 @@ const items = [
  { id: "Robots", q: "Does a trust map keep a simulated robot safer?", how: "A 2D robot plans inside the generated world, then drives the same path in the true world; collisions and falls are counted.",
    res: "Inconclusive. As specified, the conservative policies completed nothing because of design artifacts. After post-hoc fixes they matched the standard \"unknown = obstacle\" rule but did not beat it.", badge: ["mixed", "Inconclusive"], href: "robots.html", means: "A trust map has to change outcomes to matter; this benchmark could not show that." },
  { id: "Shadows", q: "Can a cast shadow tell you how far away an object is?", how: "Fisher-information analysis of an occluder with and without a shadow, over 1,080 lighting setups.",
-   res: `In an idealised simulation, yes: without a shadow depth is exactly unobservable; with one it is locally identifiable (std of log depth about ${f.n(D.wp3.S2.std_logd, 3)}), if the shadow falls in frame. It weakens on textured floors.`, badge: ["mixed", "Simulation only"], href: "shadows.html", means: "A multiples-style argument, shown only in simulation." },
+   res: `In an idealised simulation, yes: without a shadow depth is exactly unobservable; with one it is locally identifiable (std of log depth about ${f.n(D.wp3.S2.std_logd, 3)}), if the shadow falls in frame. It weakens on textured floors.`, badge: ["mixed", "Simulation only"], href: "shadows.html", means: "An optical second view, shown only in simulation. It is not a seismic multiple." },
  { id: "Alignment", q: "Does an optimal-transport misfit line up generated and real geometry better than ICP?", how: "Eight held-out cases, perturbations up to ±40% scale, 30° and one unit, five methods compared.",
    res: D.wp2 && D.wp2.sensitivity ? `Not as a firm result. At its original, smaller compute budget one formulation was far narrower than ICP (clean check ${f.n(D.wp2.C.basins.strict.ot, 3)} against ${f.n(D.wp2.C.basins.strict.icp, 3)}); with equal compute the two are about level (${f.n(D.wp2.sensitivity.strict.basins.ot100, 3)} against ${f.n(D.wp2.sensitivity.strict.basins.icp, 3)}, inconclusive).` : "Pending.", badge: ["mixed", "Inconclusive at matched compute"], href: "alignment.html", means: "The first negative result was largely a compute artefact. Optimal-transport registration exists elsewhere; this is one formulation, not a verdict." }
 ];

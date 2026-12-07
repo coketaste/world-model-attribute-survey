@@ -1,6 +1,6 @@
 # docs/literature/
 
-Verified literature maps used by this project.
+Verified literature maps for world-model-attribute-survey. They record what already exists so a seismic habit is not presented as a new method for world models.
 
 | File | What it is |
 |---|---|

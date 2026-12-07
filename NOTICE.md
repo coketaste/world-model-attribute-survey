@@ -1,6 +1,6 @@
 # NOTICE
 
-world-model-trust is an independent research project. Copyright (c) 2026 the world-model-trust authors.
+world-model-attribute-survey is an independent research project. Copyright (c) 2026 the world-model-attribute-survey authors.
 
 ## Independence and sources
 
@@ -92,4 +92,4 @@ Licences were read from package metadata; check each project for the current ter
 
 ## Contact and removal requests
 
-If you own material referenced here and want it changed or removed, please open an issue at https://github.com/coketaste/world-model-trust/issues and it will be handled promptly.
+If you own material referenced here and want it changed or removed, please open an issue at https://github.com/coketaste/world-model-attribute-survey/issues and it will be handled promptly.

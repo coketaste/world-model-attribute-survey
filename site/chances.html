@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What can be borrowed · world-model-attribute-survey</title>
+<meta name="description" content="A note on which geophysics methods can meet World Labs' published challenges without solving the acoustic wave equation.">
+<meta name="twitter:card" content="summary">
+<meta property="og:title" content="What can be borrowed · world-model-attribute-survey">
+<meta property="og:description" content="Velocity-model building, survey design, resolution, and model discrepancy, applied to challenges World Labs has described. Not a wave-equation inversion of a photograph.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/figures.css">
+<script src="assets/viz.js"></script>
+</head>
+<body data-autotoc>
+<div id="nav"></div>
+<main class="wrap">
+<noscript><div class="callout warn"><strong>JavaScript is off</strong>The navigation on these pages needs JavaScript. The text and tables on this page still work.</div></noscript>
+<section class="hero" style="padding-bottom:8px">
+  <p class="eyebrow">The map · read this after the note</p>
+  <h1>What can be borrowed, and what cannot</h1>
+  <p class="lede">The <a href="index.html">first page</a> is the short version. This page is the same argument with the sources and the limits. World Labs cannot image a scene the way a seismic crew does, because seismic imaging and full-waveform inversion solve a wave equation against a recorded shot. Their published systems do not include that recording.</p>
+  <p class="narrow">Some of the working methods around that equation still apply, because they are about which measurement determines which physical attribute. This note maps those methods onto challenges World Labs has described on its own pages. Dates were checked on 6 December 2026. Nothing here tests Marble or Atlas.</p>
+</section>
+
+<aside class="glance" aria-label="At a glance">
+  <div><div class="glance-label">Does not transfer</div><p>The acoustic or elastic solver, migration of a photograph, and calling a shadow or a bad alignment a seismic multiple or cycle skip.</p></div>
+  <div><div class="glance-label">Can transfer</div><p>Velocity-model building, survey design, resolution and null spaces, multi-parameter cross-talk, and the habit of tying a model to a measurement the data fit does not replace.</p></div>
+</aside>
+
+<h2>Two layers in their own writing</h2>
+<p>Spatial intelligence, in World Labs' public pages, is about 3D appearance and geometry: where surfaces are, and what another view would show. Physical AI is the case in which an agent acts, so shape, mass, friction, and contact have to be right. A world model, in the <a href="https://worldlabs.ai/blog/atlas">Atlas post</a>, is asked to do both: generate the unseen view, emit explicit 3D, and support a simulation. The <a href="https://worldlabs.ai/blog/taxonomy-of-world-models">taxonomy post</a> already separates a visual contract from a simulator contract. The geophysics split that matches this is an old one. Build the smooth kinematic model first. Interpret the detailed image only after that model is tied down.</p>
+
+<h2 id="cannot">Why the wave equation does not move over</h2>
+<div class="grid g2">
+  <div class="card"><h3>What FWI actually consumes</h3><p class="small">A source, receivers, a clock, and a wave equation. Offsets, azimuths, and frequencies decide whether the survey can resolve wave speed, a second parameter such as density, or only a reflector position. Virieux and Operto (2009) describe the practical order: long-wavelength kinematics before amplitudes. A small waveform misfit is not enough when the equation or the boundary is wrong.</p></div>
+  <div class="card"><h3>What the published systems consume</h3><p class="small"><a href="https://worldlabs.ai/blog/atlas">Atlas</a> is described as a multimodal autoregressive diffusion transformer over text, images, video, and 3D. It generates later views and explicit 3D (point clouds and Gaussian splats), and it fills regions no camera saw. The real-to-sim post combines that kind of world with a robotic simulator. Neither description includes a shot gather. A finite-difference wave solver placed on top of a mesh would be a new simulation, not an inversion of data the system recorded.</p></div>
+</div>
+
+<h2>Methods that are about the survey, not the PDE</h2>
+<p class="narrow">These are standard in velocity-model building and full-waveform inversion. Each one is a way of deciding what an experiment can determine. None of them requires World Labs to propagate an acoustic wave through a photograph.</p>
+<div class="card tablewrap">
+<table>
+<thead><tr><th>Method</th><th>What it does in geophysics</th><th>The same question on a world-model task</th></tr></thead>
+<tbody>
+<tr><td>Velocity-model building</td><td>Estimate the smooth model that controls travel times before migrating reflectors. A wrong background puts the image in the wrong place.</td><td>Estimate metric scale, room layout, and a collider before trusting splat color. Wrong scale and self-intersections are failures of this layer. Appearance can still look fine.</td></tr>
+<tr><td>Survey design</td><td>Choose sources, receivers, and frequencies for the parameter you care about (Curtis 2004; Maurer 2010). A zero-offset trace does not resolve velocity and depth.</td><td>Choose the measurement for the attribute. Cameras for visible surfaces. A drop, a slide, or a push for mass and friction. More cameras do not replace that second survey.</td></tr>
+<tr><td>Resolution and null space</td><td>A point-spread function says how a point smears. The diagonal of a sensitivity matrix is not that function (Fichtner and Trampert 2011; Lecomte 2008).</td><td>Ask which geometric modes one or a few images leave free: global scale, a wall behind an occluder, depth versus size, a penetration. A visibility score does not answer this. This notebook already found that an illumination diagonal ties plain visibility.</td></tr>
+<tr><td>Multi-parameter cross-talk</td><td>Two parameters can trade off. Some angles update one and not the other. The survey has to break the trade.</td><td>Shape, mass, and friction trade off the way velocity and depth do. One interaction rarely pins all three. Report the cross-talk, not three separate point estimates.</td></tr>
+<tr><td>Model discrepancy</td><td>Traces can match while the intrinsic parameter is wrong, because the forward physics omitted something (anisotropy, a wrong boundary, attenuation).</td><td>A simulator can match a motion and still have the wrong mass or friction, because contact or support was modeled wrong. The beam note on the geophysics page is this effect: about 2% held-out waveform error and about 25% stiffness error.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Their challenges, and the method that fits</h2>
+<p class="narrow">The left column is paraphrased from the linked page. Check the page before reusing a sentence. This project has not reproduced the company claims.</p>
+
+<h3 id="scale">Wrong scale and self-intersections</h3>
+<p>The <a href="https://worldlabs.ai/blog/taxonomy-of-world-models">taxonomy post</a> (3 June 2026) says AI-generated geometry can look correct while containing self-intersections or the wrong scale, and then the physics is nonsense. Marble's scale metadata uses a factor that converts asset units to meters. A factor of 1.0 means scale was not inferred (<a href="https://docs.worldlabs.ai/api/rendering-spz">rendering notes</a>). That is a kinematic-model failure. The method to borrow is velocity-model building: tie scale and topology with an independent measurement (a known object, a baseline, gravity) before the appearance is treated as evidence. The next note in this project is a spike test on four modes: global scale, an occluded wall, depth versus size, and a penetration.</p>
+
+<h3 id="resolution">Regions no camera saw</h3>
+<p>Marble's multi-image guide says unseen areas are generated plausibly so the world stays explorable, and will not match a real floor plan of those areas. The <a href="https://worldlabs.ai/blog/atlas">Atlas post</a> (1 September 2026) says the model fills gaps from what it has learned. Atlas's posed-depth task also returns a depth confidence asset (<a href="https://docs.atlas.worldlabs.ai">Atlas quickstart</a>). Filling a gap is a prior. A surface inside the camera frame can still be invented if it explains the pixels. The method to borrow is resolution analysis: report the null space, and calibrate any confidence map against known geometric error. The illumination experiment is evidence that a sensitivity diagonal is the wrong tool. It matched visibility. It did not measure hallucination inside the frame, because the stand-in generator defines unseen geometry as a box.</p>
+
+<h3 id="survey">Shape, weight, and friction</h3>
+<p>The <a href="https://worldlabs.ai/blog/real-to-sim-to-real">real-to-sim-to-real post</a> (28 July 2026) says object shape, weight, and friction may be uncertain, and that the world has to preserve how it acts. Those attributes are not in a photograph, just as density is not fixed by a single zero-offset time. The method to borrow is survey design plus cross-talk: a drop, a slide, and a push, and a matrix of which experiment moves which parameter. Estimation from video is already crowded (PAC-NeRF, PhysDreamer, and others). The open piece is the design of the measurement and the trade-off, not another estimator.</p>
+
+<h3 id="discrepancy">A simulation that fits and is still the wrong physics</h3>
+<p>The same real-to-sim post, and the taxonomy post, care about sim-to-real and about physics that respects Newton's laws. In FWI, a common failure is a small data residual on a biased parameter. The synthetic beam study shows the same shape of failure under a wrong support: the held-out waveform error stays near 2%, and the intrinsic stiffness is off by about 25%. The method to borrow is an independent tie. Hold out a different interaction. Do not accept the parameter because the trajectory matched.</p>
+
+<h3 id="wave">A recorded wave, if a robot has one</h3>
+<p>World Labs' pages do not describe radar, ultrasound, or impact-echo as part of the product. If a later robot task records a wave, then migration, velocity-model building, and full-waveform inversion apply in the ordinary sense, with the visual mesh as background geometry after scale is tied. Until there is a recording, those solvers are the wrong tool. f-k migration for non-line-of-sight imaging already exists (Lindell et al., 2019). It is not a new claim, and it does not apply to an ordinary RGB frame.</p>
+
+<h2>What this notebook should stop leading with</h2>
+<ul>
+<li>An illumination score as a trust map. It tied visibility. The deliverable that matches the taxonomy sentence is a resolution test of scale and penetration.</li>
+<li>Point-cloud optimal transport as a cure for cycle skipping. Cycle skipping is a waveform locking onto the wrong lobe. The alignment experiment had no waveforms, and at matched compute it was inconclusive.</li>
+<li>A cast shadow as a seismic multiple. A multiple is another recorded arrival. A shadow is an optical constraint. The shadows experiment is still a useful note about a depth–size null space. It is not imaging with multiples.</li>
+<li>A new Marble ensemble. New accounts are closed, credit purchases end 8 December 2026, and the API stops on 8 January 2027 (<a href="https://docs.worldlabs.ai/discontinuation">discontinuation</a>). Any later check of a published confidence asset belongs on Atlas, after the current terms are read, and it is a calibration, not a ranking.</li>
+</ul>
+
+<h2>A short plan for the notes</h2>
+<ol>
+<li>Keep this site as notes. This page is the map from their challenges to the methods.</li>
+<li>The <a href="compare.html">comparison</a> stays the longer account of world models, spatial intelligence, physical AI, and the wave equation.</li>
+<li>The <a href="ideas.html">idea cards</a> and the <a href="experiments.html">experiments</a> stay as evidence, including the negative results.</li>
+<li>The next note to write, with a known answer, is the spike test for scale and penetration, then the drop–slide–push cross-talk matrix. Both can be done without their API.</li>
+</ol>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li><a href="https://worldlabs.ai/blog/taxonomy-of-world-models">A Functional Taxonomy of World Models</a>, World Labs, 3 June 2026.</li>
+  <li><a href="https://worldlabs.ai/blog/real-to-sim-to-real">Building Worlds That Train Robots</a>, World Labs, 28 July 2026.</li>
+  <li><a href="https://worldlabs.ai/blog/atlas">Atlas: A World Model for Spatial Intelligence</a>, World Labs, 1 September 2026.</li>
+  <li><a href="https://docs.atlas.worldlabs.ai">Atlas quickstart</a>, including depth and a confidence asset.</li>
+  <li><a href="https://docs.worldlabs.ai/api/rendering-spz">Rendering Marble SPZ files</a>, including scale factor 1.0 when scale was not inferred.</li>
+  <li><a href="https://docs.worldlabs.ai/discontinuation">Marble discontinuation</a>.</li>
+  <li>Virieux and Operto, 2009, doi:10.1190/1.3238367. Curtis, 2004, doi:10.1190/1.1825931. Maurer, 2010, doi:10.1190/1.3484194. Fichtner and Trampert, 2011, doi:10.1111/j.1365-246x.2011.05218.x. Lecomte, 2008, doi:10.1190/1.2919584.</li>
+</ul>
+<footer><p><a href="index.html">← Overview</a> · <a href="compare.html">The longer comparison</a> · <a href="ideas.html">Idea cards</a></p></footer>
+</main>
+<script>V.nav("chances.html");</script>
+</body>
+</html>

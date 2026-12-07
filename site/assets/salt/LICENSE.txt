@@ -4,7 +4,7 @@ Copyright 1997 Society of Exploration Geophysicists.
 Model created by the SEG/EAGE 3-D Modeling committee.
 Reference: Aminzadeh, F., Brac, J., and Kunz, T. (1997), SEG/EAGE 3-D Salt and Overthrust Models.
 Published derivative: Dieter Werthmüller / EMsig.
-Changes by world-model-trust: retain the reversible interior, recover velocities,
+Changes by world-model-attribute-survey: retain the reversible interior, recover velocities,
 subsample and quantize, extract the salt surface, and render preview figures.
 See README.md and metadata.json alongside this licence for exact provenance.
 

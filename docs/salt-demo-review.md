@@ -1,5 +1,7 @@
 # SEG/EAGE salt demonstration review
 
+Project: world-model-attribute-survey. The viewer shows model geometry and schematic measurement positions. It is not an attribute-survey result.
+
 Prepared 2026-10-07. Entry point: `site/salt.html`, linked from the geophysics primer and reading-order navigation. Serve `site/` over HTTP; the viewer needs no build step or external CDN at runtime.
 
 ## Implemented

@@ -1,5 +1,7 @@
 # Pre-registration: [RQ ID and title]
 
+Project: world-model-attribute-survey.
+
 Commit and tag this file **before** running the experiment (a commit or tag is what makes the timestamp independently verifiable) (`git tag prereg-RQx`). Later changes go in an "Amendments" section with date and reason.
 
 - **Date / author:**

@@ -1,6 +1,6 @@
 # results/
 
-Write-ups, raw outputs and plots for each experiment. The web pages read these files through `scripts/build_site_data.py`.
+Write-ups, raw outputs and plots for each world-model-attribute-survey experiment. The web pages read these files through `scripts/build_site_data.py`.
 
 | File(s) | What it is |
 |---|---|

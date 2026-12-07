@@ -2,7 +2,7 @@
 
 > A literature map. It is not an assessment of any company's products.
 
-Prepared 2026-10-03 for the world-model-trust project. Purpose: to avoid misrepresenting what already exists, and to locate where a seismic-imaging background could plausibly contribute. It is not a claim of priority by anyone, and it takes no position against any group's work.
+Prepared 2026-10-03 for the world-model-attribute-survey project. Purpose: to avoid misrepresenting what already exists, and to locate where a seismic-imaging background could plausibly contribute. It is not a claim of priority by anyone, and it takes no position against any group's work.
 
 ## 1. How to read this
 - Rows pair a seismic concept with its closest existing counterparts. **Relationship** says whether the link is the same mathematics, an analogy, or a documented direct adaptation. **Status** says whether the transfer looks done, partly done or open (in this search only).

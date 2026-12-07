@@ -100,11 +100,12 @@
   }
   applyTheme();
 
-  const PAGES = [["index.html", "Overview"], ["compare.html", "World models"], ["ideas.html", "Ideas"], ["geophysics.html", "Geophysics"], ["experiments.html", "Experiments"], ["literature.html", "Literature"], ["method.html", "Method"]];
+  const PAGES = [["index.html", "Note"], ["chances.html", "Map"], ["experiments.html", "Experiments"], ["compare.html", "Background"]];
   const EXPERIMENTS = [["experiments.html", "All experiments"], ["illumination.html", "Illumination"], ["robots.html", "Robots"], ["shadows.html", "Shadows"], ["alignment.html", "Alignment"]];
   const GEOPHYSICS = [["geophysics.html", "Methods & primer"], ["salt.html", "3D salt model"]];
-  const ORDER = ["index.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "experiments.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "literature.html", "method.html"];
-  const TITLES = { "index.html": "Overview", "compare.html": "World models and seismic imaging", "ideas.html": "Ideas: what could be contributed", "geophysics.html": "Geophysics methods, explained", "salt.html": "Explore the 3D salt model", "experiments.html": "The experiments", "illumination.html": "Experiment: illumination", "robots.html": "Experiment: robots", "shadows.html": "Experiment: shadows", "alignment.html": "Experiment: alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
+  const BACKGROUND = [["compare.html", "Comparison"], ["ideas.html", "Working notes"], ["geophysics.html", "Primer"], ["literature.html", "Literature"], ["method.html", "Method"]];
+  const ORDER = ["index.html", "chances.html", "experiments.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "literature.html", "method.html"];
+  const TITLES = { "index.html": "The note", "chances.html": "The map", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "experiments.html": "The experiments", "illumination.html": "Experiment: illumination", "robots.html": "Experiment: robots", "shadows.html": "Experiment: shadows", "alignment.html": "Experiment: alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
 
   function nav(current) {
     const mount = document.getElementById("nav");
@@ -116,11 +117,13 @@
     document.body.prepend(el("a", { class: "sr skip", href: "#main" }, "Skip to content"));
     const inExp = EXPERIMENTS.some(([h]) => h === current);
     const inGeo = GEOPHYSICS.some(([h]) => h === current);
+    const inBg = BACKGROUND.some(([h]) => h === current) && !inGeo;
     mount.className = "nav";
-    mount.append(el("div", { class: "wrap" }, el("a", { class: "brand", href: "index.html" }, "world-model-trust"),
-      ...PAGES.map(([h, l]) => el("a", { class: "link", href: h, "aria-current": h === current ? "page" : ((h === "experiments.html" && inExp) || (h === "geophysics.html" && inGeo) ? "true" : null) }, l)), el("span", { class: "spacer" }), btn));
+    mount.append(el("div", { class: "wrap" }, el("a", { class: "brand", href: "index.html" }, "world-model-attribute-survey"),
+      ...PAGES.map(([h, l]) => el("a", { class: "link", href: h, "aria-current": h === current ? "page" : ((h === "experiments.html" && inExp) || (h === "compare.html" && inBg) ? "true" : null) }, l)), el("span", { class: "spacer" }), btn));
     if (inExp) mount.append(el("nav", { class: "subnav", "aria-label": "Experiments" }, el("div", { class: "wrap" }, ...EXPERIMENTS.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
     if (inGeo) mount.append(el("nav", { class: "subnav", "aria-label": "Geophysics" }, el("div", { class: "wrap" }, ...GEOPHYSICS.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
+    if (inBg) mount.append(el("nav", { class: "subnav", "aria-label": "Background" }, el("div", { class: "wrap" }, ...BACKGROUND.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
     // Anchor targets must clear both navigation rows, including touch layouts.
     const measureNav = () => document.documentElement.style.setProperty("--nav-height", mount.getBoundingClientRect().height + "px");
     measureNav();
@@ -129,7 +132,7 @@
     pager(current); autoToc(); disclaimer();
   }
 
-  const REPO = "https://github.com/coketaste/world-model-trust";
+  const REPO = "https://github.com/coketaste/world-model-attribute-survey";
   /* standard notice appended to the footer of every page */
   function disclaimer() {
     const main = document.querySelector("main");

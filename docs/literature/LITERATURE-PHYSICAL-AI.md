@@ -2,7 +2,7 @@
 
 > A fact base of public statements and literature. It is not an assessment of any company's products.
 
-Compiled 2026-10-03 (fetch date for every URL below). Purpose: a fact base for the quotations and references used on the site. The objective is to start from open problems World Labs describes and see where seismic-imaging skills (migration, tomography, FWI, multiples, uncertainty) could contribute complementary ideas to spatial intelligence and robots, and where World Labs or others already cover it.
+Compiled 2026-10-03 (fetch date for every URL below) for world-model-attribute-survey. Purpose: a fact base for the quotations and references used on the site. The objective is to start from open problems World Labs describes and see which observation can determine which physical attribute, and where World Labs or others already cover that question.
 
 ## 0. Method and limits (read first)
 

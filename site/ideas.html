@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ideas: what could a geophysicist contribute? · world-model-trust</title>
+<title>Ideas: what could a geophysicist contribute? · world-model-attribute-survey</title>
 <meta name="description" content="A brainstorm board: nine ways seismic-imaging methods could contribute to spatial intelligence and physical AI, with what already exists, what was tested, and what is next.">
 <meta name="twitter:card" content="summary">
-<meta property="og:title" content="Ideas: what could a geophysicist contribute to spatial intelligence and physical AI?">
+<meta property="og:title" content="Ideas · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/figures.css">
@@ -28,14 +28,14 @@ details.more summary { font-size: 0.86rem; }
 <main class="wrap">
 <noscript><div class="callout warn"><strong>JavaScript is off</strong>The charts, filters and demos on these pages need JavaScript. The text, tables and links still work, but some sections will be empty.</div></noscript>
 <section class="hero" style="padding-bottom:8px">
-  <p class="eyebrow">The brainstorm</p>
-  <h1>Nine ways seismic ideas could help</h1>
-  <p class="lede">Each card pairs an open problem that World Labs or the wider field describes with a seismic habit that still applies after the physics is kept straight. A camera is not a shot gather, so acoustic inversion is not proposed for a photograph. The <a href="compare.html">comparison page</a> sets out that difference. New to the seismic methods? Start with the <a href="geophysics.html#methods-in-pictures">illustrated primer</a>.</p>
+  <p class="eyebrow">Background · working notes</p>
+  <h1>Notes behind the map</h1>
+  <p class="lede">These cards record what was tried. The argument itself is on the <a href="index.html">note</a> and the <a href="chances.html">map</a>. A camera task does not get an acoustic solver.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
   <div><div class="glance-label">What you will find</div><p>A filterable board of ideas. Each shows the open problem it addresses, the seismic idea behind it, existing work, our evidence so far, and the next step.</p></div>
-  <div><div class="glance-label">Key takeaway</div><p>The best-supported ideas are about <b>trust and identifiability</b>: saying what a generated world or a fitted physical parameter does and does not tell you. Most other ideas already have strong prior work.</p></div>
+  <div><div class="glance-label">Key takeaway</div><p>The useful notes are about which attribute a measurement can determine. An illumination score that ties visibility is a negative result, not a method to propose.</p></div>
 </aside>
 
 <details><summary>Two terms used on this page</summary><p class="small"><b>Spatial intelligence</b> here means understanding and generating 3D scenes from images, as World Labs' world models do. <b>Physical AI</b> means agents, such as robots, that act in the physical world and need those scenes to be trustworthy and physically meaningful.</p></details>
@@ -54,18 +54,18 @@ const E = V.el, D = window.WMT;
 const f = V.fmt;
 
 const IDEAS = [
- { title: "A trust map for generated worlds", themes: ["spatial", "physical"], ev: "tested", needs: "none",
-   need: "Marble's documentation explains that parts of a scene the cameras never see are \"generated plausibly to keep the world explorable\". A per-region measure of how strongly the input constrains each part could complement that design.",
-   seismic: "Illumination and resolution analysis: show how strongly the data constrain each point, and mark shadow zones.",
+ { title: "Tie scale and intersections before trusting appearance", themes: ["spatial", "physical"], ev: "tested", needs: "none",
+   need: "World Labs' taxonomy post: geometry can look correct while containing self-intersections or the wrong scale, and then the physics is nonsense. A scale factor of 1.0 means scale was not inferred.",
+   seismic: "Velocity-model building: the smooth kinematic model is tied down before the detailed image is interpreted.",
    exists: "Fisher-information and visibility uncertainty for radiance fields (FisherRF, GAVIS, Bayes' Rays); evidence tracking inside generators (OracleGS, 3D-Belief). A post-hoc analysis of the exported splats of a world generated elsewhere was not found in an arXiv search.",
    tested: `Illumination experiment: the score is practically equal to plain visibility (pooled AUROC ${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}) and clearly beats an in-frame test (${f.n(D.wp0.pooled.frustum, 3)}).`,
-   next: "Tie the map to a robot task and report where it changes the outcome.", link: ["illumination.html", "Illumination experiment"], lit: "Fisher" },
+   next: "Spike tests for global scale, an occluded wall, depth versus size, and a penetration.", link: ["chances.html#scale", "Chances note"], lit: "Fisher" },
  { title: "Ensembles: how different could the filled-in part be?", themes: ["spatial"], ev: "untested", needs: "credits",
    need: "The same documentation notes that generated hidden areas are plausible rather than a record of the real space, so a user who needs a faithful copy of a real room benefits from knowing which parts came from the photos.",
    seismic: "Posterior sampling and ensembles to quantify uncertainty in an inversion, with care for errors shared across samples.",
    exists: "Multi-hypothesis sampling inside generators (3D-Belief). An external ensemble of a generator whose internals are not public was not found in this search.",
-   tested: "Not run. It needs paid API credits and, first, World Labs' agreement that this use is acceptable.",
-   next: "Ask for permission; then generate 3–5 worlds from one photo of a measured room and map where they disagree.", link: ["method.html", "Limits and permissions"], lit: "belief" },
+   tested: "Not run. Marble's API stops on 8 January 2027. A later check belongs on Atlas, after the current terms are read, and it would be a calibration rather than a ranking.",
+   next: "On a room you measured, compare a published depth confidence with known geometric error.", link: ["chances.html#resolution", "Chances note"], lit: "belief" },
  { title: "Shadows as a second view for depth", themes: ["spatial"], ev: "partly", needs: "data",
    need: "A single photo cannot separate near-and-small from far-and-large; generators must choose a scale.",
    seismic: "A second optical constraint. A seismic multiple is a longer path of a recorded wave, so it is a different experiment from a cast shadow.",

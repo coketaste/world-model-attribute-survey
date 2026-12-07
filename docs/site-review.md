@@ -1,5 +1,7 @@
 # Site regression review — 2026-10-07
 
+Project: world-model-attribute-survey. This note records a review of the site; it is not a rename log.
+
 Reviewed the local site after adding the Geophysics subnavigation. Fixed the following issues:
 
 - **Section headings covered by navigation.** The new second row increased the sticky header to 98 CSS pixels, but primer widgets still used a 72-pixel scroll margin. Shared navigation now measures its actual height (including resizing and touch layout), and root scroll padding keeps anchor targets clear. The old widget-specific offset is removed.

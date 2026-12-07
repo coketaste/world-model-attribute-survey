@@ -1,7 +1,7 @@
 [project]
 name = "wmt"
 version = "0.1.0"
-description = "Trust in generated 3D worlds: inverse-problem methods (research PoC)"
+description = "world-model-attribute-survey: which observation determines which physical attribute of a generated 3D world"
 license = { text = "MIT" }
 readme = "README.md"
 requires-python = ">=3.10"

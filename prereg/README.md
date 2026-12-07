@@ -1,6 +1,6 @@
 # prereg/
 
-Historical, time-stamped specifications for the experiments: the hypothesis, baselines, metrics and a numeric success criterion for each research question, written before the corresponding run.
+Historical, time-stamped specifications for the world-model-attribute-survey experiments: the hypothesis, baselines, metrics and a numeric success criterion for each research question, written before the corresponding run.
 
 - `RQ1.md` robot benchmark, `RQ2.md` alignment, `RQ3.md` shadows.
 - Each file's SHA-256 and a timestamp were recorded locally before the run (see `results/wp*_prereg_hash.txt`). They were not committed beforehand, so the record is self-attested.

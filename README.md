@@ -1,8 +1,10 @@
-# world-model-trust
+# world-model-attribute-survey
 
-An independent brainstorm and proof-of-concept project on which habits from seismic imaging still help **spatial intelligence and physical AI** once the physics is kept separate. A visual world model recovers surfaces from cameras. Full-waveform inversion recovers wave speed from a recorded wave and a designed survey. The site states that difference, tries the ideas that survive it on small experiments where the right answer is known, and checks each idea against verified prior work.
+world-model-attribute-survey asks which observation determines which physical attribute of a generated 3D world.
 
-The comparison of world models, spatial intelligence, physical AI, seismic imaging, and full-waveform inversion is [`site/compare.html`](site/compare.html).
+A camera constrains visible surfaces. A contact experiment constrains shape, mass, and friction. A recorded wave constrains wave speed and reflectivity. Those are three surveys. They are not one equation, and a photograph is not a shot record. The site states that split, tries the ideas that survive it where the right answer is known, and checks each idea against verified prior work.
+
+The readable site is [`site/index.html`](site/index.html). Which methods can transfer, and which World Labs challenges they meet, is [`site/chances.html`](site/chances.html). The comparison of world models, spatial intelligence, physical AI, seismic imaging, and full-waveform inversion is [`site/compare.html`](site/compare.html). The installable Python package is `wmt`; that import name is the library, not a second project name.
 
 This project starts from open problems that World Labs describes on its own public pages (for example, as its taxonomy post puts it, that "AI-generated geometry can look correct while containing self-intersections or wrong scale that produce nonsensical physics", or that "object shape, weight, and friction may be uncertain") and asks whether geophysical practice could complement that work. It uses public information and small stand-in experiments only; it does not evaluate or compare any company's products. Much of the relevant prior work comes from the vision and robotics communities, which the literature page credits. The ideas are hypotheses to examine, and comments or corrections from World Labs or anyone else are welcome.
 
@@ -19,14 +21,14 @@ Not affiliated with World Labs. Nothing here tests Marble or Atlas (see *Limits 
 | Alignment (`results/WP2.md`, `WP2-sensitivity.md`) | Does an optimal-transport misfit line up generated and real geometry better than ICP? | Success criterion not met. The first run's clear negative was largely a compute artefact; at matched compute the comparison is inconclusive. |
 | Shadows (`results/WP3.md`) | Can a cast shadow resolve the depth–size ambiguity? | Yes in an idealised simulation, if the shadow is in view; weak on textured floors. |
 
-Almost every idea has verified prior work in vision, graphics or robotics ([`docs/literature/`](docs/literature/)). The contribution sought is discipline (what the data constrain, blind tests, calibration, honest negatives), not new algorithms.
+Almost every idea has verified prior work in vision, graphics or robotics ([`docs/literature/`](docs/literature/)). The contribution sought is an attribute survey: what each observation can and cannot determine, tested against known truth, with calibration and honest negatives. "Trust map" in the robot and illumination experiments is the name of that earlier score. It is not the name of this project.
 
 ## Repository layout
 
 ```
-site/          static web pages (no build step): overview, world-model comparison, ideas, geophysics primer, experiments, literature, method;
+site/          static notes. Read index.html, then chances.html, then experiments.html. The other pages are background.
                assets/ holds the shared JS/CSS, SVG figure toolkit and rendered figures (assets/figs/)
-src/wmt/       library: SPZ reader, tile rasterizer (illumination, Fisher), ICP, stand-in generator, benchmark, per-experiment code
+src/wmt/       library for world-model-attribute-survey: SPZ reader, tile rasterizer (illumination, Fisher), ICP, stand-in generator, benchmark, per-experiment code
 experiments/   one folder per experiment: runners and analysis scripts
 prereg/        hypotheses and success criteria written before each run, with dated amendments
 results/       write-ups (WP*.md), raw JSON, plots, recorded hashes; see results/README.md
@@ -91,10 +93,12 @@ Use **GitHub Actions** to publish the existing `site/` directory with
    If the files were already pushed before enabling Pages, select **Run workflow**
    on `main` to deploy manually.
 
-The published home page is <https://coketaste.github.io/world-model-trust/>.
-The workflow publishes the contents of `site/` at that URL, so the salt demo is
-<https://coketaste.github.io/world-model-trust/salt.html>. Do not add `/site/`
+After the GitHub repository is renamed, the published home page is
+<https://coketaste.github.io/world-model-attribute-survey/> and the salt demo is
+<https://coketaste.github.io/world-model-attribute-survey/salt.html>. Do not add `/site/`
 to these URLs. Relative links and assets support the repository URL prefix.
+Until that rename, the live site remains
+<https://coketaste.github.io/world-model-trust/>.
 Subsequent pushes that change `site/` or the workflow deploy automatically.
 
 ### Figures
