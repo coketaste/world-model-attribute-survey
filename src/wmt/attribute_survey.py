@@ -51,6 +51,30 @@ def survey(mass=2.0, friction=0.4):
     return report
 
 
+def push_family(mass=2.0, friction=0.4, force=10.0, held_out_force=20.0):
+    """Every (mass, friction) pair that matches one push, and what a second push does.
+
+    One force leaves a curve, not a point. A second force crosses that curve once.
+    The true mass is one of the samples, so the curve passes through the truth.
+    """
+    observed = push(mass, friction, force)
+    mass_hat = force / observed
+    masses = np.linspace(mass * 0.5, mass_hat, 7)
+    masses[np.argmin(np.abs(masses - mass))] = mass
+    friction_on_curve = (force / masses - observed) / G
+    held = [push(float(m), float(mu), held_out_force) for m, mu in zip(masses, friction_on_curve)]
+    return {
+        "force": force,
+        "held_out_force": held_out_force,
+        "mass": [float(m) for m in masses],
+        "friction": [float(mu) for mu in friction_on_curve],
+        "held_out_acceleration": held,
+        "true_mass": mass,
+        "true_friction": friction,
+        "true_held_out": push(mass, friction, held_out_force),
+    }
+
+
 def wrong_friction_model(mass=2.0, friction=0.4, force=10.0, held_out_force=20.0):
     """Fit a frictionless push to one force. The fit is exact and the mass is wrong.
 

@@ -23,7 +23,7 @@
   <h1>Which measurement can determine which attribute?</h1>
   <p class="workname">world-model-attribute-survey</p>
   <p class="lede">World models are asked to support spatial AI and physical AI together: where surfaces are, and how an object moves when it is pushed. A photograph and a contact experiment do not determine the same things. Seismic imaging and full-waveform inversion are careful about this, because a survey is chosen for the parameter it can see. These notes bring that care to generated worlds. They do not invert a wave equation on a picture, because a picture is not a recording of a wave.</p>
-  <p class="narrow">The <a href="examples.html">worked examples</a> use a spike test, a survey design, and a check that a perfect fit can still be the wrong parameter. Every example, including the earlier illumination, robot, shadow, and alignment tests, is in one list under <a href="experiments.html">Examples</a>. The <a href="chances.html">map</a> says which habit each one borrows.</p>
+  <p class="narrow">The three worked examples are a resolution card, a survey matrix, and a tie that the training view does not replace. The geometry is measured on five public example worlds. All seven examples are in one list under <a href="experiments.html">Examples</a>. The <a href="chances.html">map</a> says which habit each one borrows.</p>
 </section>
 
 <div id="compare-fig"></div>
@@ -34,10 +34,9 @@
   <div class="card tablewrap bridge"><table>
     <thead><tr><th>Question</th><th>Habit borrowed</th><th>Example</th></tr></thead>
     <tbody>
-      <tr><td>Which changes in geometry can a picture not see?</td><td>A spike test, as in resolution analysis.</td><td><a href="resolution.html">Resolution</a></td></tr>
-      <tr><td>A surface can sit behind another and never appear.</td><td>The same test: a hidden surface is a null direction.</td><td><a href="resolution.html">Resolution</a></td></tr>
-      <tr><td>Mass and friction are not in the photograph.</td><td>Survey design: one experiment for each parameter.</td><td><a href="survey.html">Survey</a></td></tr>
-      <tr><td>A motion can match while the mass is wrong.</td><td>Model discrepancy: do not stop at a small misfit.</td><td><a href="discrepancy.html">Discrepancy</a></td></tr>
+      <tr><td>Which modes of a generated world do the cameras leave free?</td><td>A resolution card: named spikes, not a confidence score.</td><td><a href="resolution.html">Resolution</a></td></tr>
+      <tr><td>Which second measurement cuts a trade the first one leaves open?</td><td>Survey design, with the null curve written down first.</td><td><a href="survey.html">Survey</a></td></tr>
+      <tr><td>Can the training view match while the attribute is wrong?</td><td>A tie the training loss does not include.</td><td><a href="discrepancy.html">Discrepancy</a></td></tr>
       <tr><td>A sensor records a real wave.</td><td>Then seismic imaging and full-waveform inversion apply directly.</td><td><a href="chances.html#wave">Only with a recording</a></td></tr>
     </tbody>
   </table></div>
@@ -50,7 +49,7 @@
 
 <p class="small muted">Background, if you want it: <a href="compare.html">how the systems differ</a>, <a href="ideas.html">working notes</a>, <a href="geophysics.html">a geophysics primer</a>, <a href="literature.html">what already exists</a>, <a href="method.html">method and limits</a>. Comments and corrections are welcome.</p>
 
-<footer><p>The numbers below are from small stand-in tests, not from Marble or Atlas. <a href="method.html">Method and limits</a>.</p></footer>
+<footer><p>The resolution numbers are image changes on five public example exports. The pictures themselves are not in this site. Mass and friction are a rigid-body calculation, because those exports do not record a push. Illumination, robots, and alignment use a stand-in generator on top of the public geometry. <a href="method.html">Method and limits</a>.</p></footer>
 </main>
 <script>
 V.nav("index.html");
@@ -84,9 +83,9 @@ const E = V.el;
 
 const cards = document.getElementById("cards");
 [
-  ["photo", "Resolution", "pass", "Known answer", "Which geometry one picture leaves free.", "resolution.html"],
-  ["params", "Survey", "pass", "Known answer", "Which experiment determines mass, and which determines friction.", "survey.html"],
-  ["grade", "Discrepancy", "pass", "Known answer", "One push matches exactly. The mass is still wrong.", "discrepancy.html"],
+  ["photo", "Resolution", "pass", "Known answer", "A card of modes: color and depth are seen; scale, the depth–size trade, and unseen color are free.", "resolution.html"],
+  ["params", "Survey", "pass", "Known answer", "One push accepts a curve of mass and friction. A weight, a slide, or a second force cuts it.", "survey.html"],
+  ["grade", "Discrepancy", "pass", "Known answer", "The training view can match a 25% scale error. A camera to the side does not.", "discrepancy.html"],
   ["trustmap", "Illumination", "mixed", "Ties visibility", "A sensitivity score matched a simple visibility check.", "illumination.html"],
   ["robot", "Robots", "mixed", "Inconclusive", "No mask beat treating the unknown as an obstacle.", "robots.html"],
   ["shadow", "Shadows", "mixed", "Simulation", "A shadow can separate near-small from far-large, in an ideal picture.", "shadows.html"],

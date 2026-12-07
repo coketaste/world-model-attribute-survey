@@ -2,8 +2,9 @@
 import json
 from pathlib import Path
 
-from wmt.attribute_survey import G, push, survey, wrong_friction_model
+from wmt.attribute_survey import G, push, push_family, survey, wrong_friction_model
 from wmt.resolution import spike_test
+from wmt.world_example import available, measure_all
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -28,7 +29,9 @@ def main():
         "fit": {key: float(val) for key, val in fit.items()},
         "curves": {"force": forces, "truth": truth, "frictionless": guessed},
         "constants": {"mass": 2.0, "friction": 0.4, "g": G},
+        "family": push_family(),
     }
+    payload["worlds"] = measure_all() if available() else []
     out = ROOT / "results" / "attribute_poc.json"
     out.write_text(json.dumps(payload, indent=2) + "\n")
     print(out)

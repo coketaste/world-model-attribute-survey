@@ -25,19 +25,19 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Examples</p>
   <h1>All examples</h1>
-  <p class="lede">One list. The first three use a spike test, a survey design, and a model-discrepancy check. The other four are the earlier tests of looser analogies. Each card uses the same layout.</p>
+  <p class="lede">One list. The first three measure what a picture leaves free, on public example worlds, and which contact experiment would determine mass and friction. The other four test looser analogies. Each card uses the same layout.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
   <div><div class="glance-label">What you will find</div><p>One card per experiment: the question in plain words, how it was tested, and what came out, with a link to the full page.</p></div>
-  <div><div class="glance-label">Key takeaway</div><p>Seven examples, one list. The first three have known answers and use a spike test, a survey design, and a model-discrepancy check. The other four record where a looser analogy stopped.</p></div>
+  <div><div class="glance-label">Key takeaway</div><p>Seven examples, one list. The first three have known answers. Scale is measured on public example worlds. Mass and friction are a rigid-body calculation. The other four record where a looser analogy stopped.</p></div>
 </aside>
 
 <div class="grid g2" id="cards"></div>
 
 <h2>How to read these results</h2>
 <div class="grid g2">
-  <div class="card"><h3>A stand-in generator, not Marble</h3><p class="small">A public depth network plus a simple room-box rule builds the "generated world", so the truth is known. It says nothing about how Marble itself behaves; testing that needs paid access and permission.</p></div>
+  <div class="card"><h3>Where the geometry comes from</h3><p class="small">The resolution, survey, and discrepancy pages measure image change on five public example exports, and do not republish the pictures. Illumination, robots, and alignment still rebuild a world with a stand-in generator, so those scores say nothing about how a product behaves.</p></div>
   <div class="card"><h3>Known truth, held out where possible</h3><p class="small">A public example world plays the real room. The alignment study tuned on one world and tested on two others; the other experiments have no held-out split.</p></div>
   <div class="card"><h3>What "pre-specified" means here</h3><p class="small">Hypotheses and success criteria were written down before each run, with a locally recorded hash. They were not committed beforehand, so the record is self-attested. Post-hoc changes are labelled exploratory.</p></div>
   <div class="card"><h3>Small samples</h3><p class="small">Twelve cases from three worlds is a proof of concept. Intervals are indicative, and cases from the same world are not independent.</p></div>
@@ -49,12 +49,12 @@ V.nav("experiments.html");
 const E = V.el, D = window.WMT, f = V.fmt;
 const wp1 = D.wp1.amended;
 const items = [
- { id: "Resolution", q: "Which changes in geometry can one picture not see?", how: "A silhouette of a box. Scale, depth, size, a hidden surface, and a second camera are each nudged.",
-   res: "Scaling distance and size together does not move the silhouette. A hidden surface does not either. Depth alone, size alone, and a surface that sticks out do. A second camera makes scale visible.", badge: ["pass", "Known answer"], href: "resolution.html", means: "A spike test, as in seismic resolution analysis. It is not a wave-equation inversion." },
- { id: "Survey", q: "Which experiment determines mass, and which determines friction?", how: "A rigid body. A weight, a slide after release, and a push with a known force.",
-   res: "Weight sees mass only. Slide sees friction only. One push sees both and leaves a trade-off. Weight and slide together determine both, with no trade-off.", badge: ["pass", "Known answer"], href: "survey.html", means: "Survey design. The measurement is chosen for the attribute, the way offsets are chosen for velocity." },
- { id: "Discrepancy", q: "Can a motion match exactly while the mass is wrong?", how: "A push that truly includes friction, explained by a model that leaves friction out.",
-   res: "The one acceleration used in the fit is matched exactly. The mass that explains it is 9.29 kg. The true mass is 2 kg. A stronger push, held out of the fit, is off by 65%. Using both pushes and allowing friction recovers both parameters.", badge: ["pass", "Known answer"], href: "discrepancy.html", means: "Model discrepancy. A small misfit is not, by itself, evidence that the parameter is right." },
+ { id: "Resolution", q: "Which modes of a generated world do the cameras leave free?", how: "Five public example worlds. A resolution card: global scale, unseen color, depth and size of the near surface together, depth alone, and color. Then the same scale from a camera 0.7 m to the side.",
+   res: "Color and depth of the near surface move the picture. Depth and size together stay near zero. Global scale and unseen color are exactly free. The offset camera sees the 25% scale.", badge: ["pass", "Known answer"], href: "resolution.html", means: "A point-spread statement for an exported world. A confidence score is a different report. This one is not a wave-equation inversion." },
+ { id: "Survey", q: "Which second measurement cuts a trade the first one leaves open?", how: "The Jacobian of a weigh, a slide, and a push, for a known rigid body. The same design for scale, on the five public worlds.",
+   res: "One push has rank 1 and accepts every body from 2 kg at friction 0.4 to 9.29 kg with friction 0. A weight, a slide, or a second force has rank 2. The origin camera does not see scale; the offset camera does.", badge: ["pass", "Known answer"], href: "survey.html", means: "Survey design. The null curve is published before any point estimate. Video estimation of the same parameters is a different, crowded project." },
+ { id: "Discrepancy", q: "Can the training view match while the attribute is wrong?", how: "Scale each public world by 25% and compare the camera that would have been trained on, then a camera held out. Separately, fit one push with friction omitted and predict a second force.",
+   res: "The training picture matches the wrong scale. The held-out camera does not. Every mass on the friction curve matches the training push; at 20 N those predictions run from 11.1 to 2.2 m/s², and the truth is 6.1.", badge: ["pass", "Known answer"], href: "discrepancy.html", means: "A tie. A small training misfit is unfinished until a measurement outside that fit has been reported." },
  { id: "Illumination", q: "Can we tell which parts of a generated 3D world the photo actually constrains?", how: "A public example 3D world plays the truth. A stand-in generator rebuilds it from one rendered photo, and every splat is graded against the truth.",
    res: `The seismic-style illumination score is practically equal to plain visibility (AUROC ${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}) and beats an in-frame test (${f.n(D.wp0.pooled.frustum, 3)}) in 12 of 12 cases.`, badge: ["mixed", "Matches a simple baseline"], href: "illumination.html", means: "The value is the framing (shadow zones, tiers), not a better score." },
  { id: "Robots", q: "Does a trust map keep a simulated robot safer?", how: "A 2D robot plans inside the generated world, then drives the same path in the true world; collisions and falls are counted.",

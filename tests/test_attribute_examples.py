@@ -1,5 +1,6 @@
-from wmt.attribute_survey import survey, wrong_friction_model
+from wmt.attribute_survey import push_family, survey, wrong_friction_model
 from wmt.resolution import spike_test
+from wmt.world_example import available, measure_all
 
 
 def test_one_photograph_leaves_scale_and_depth_size_free():
@@ -46,3 +47,30 @@ def test_a_perfect_fit_can_still_be_the_wrong_mass():
     assert fit["held_out_error"] > 0.2
     assert abs(fit["mass_recovered"] - 2.0) < 1e-6
     assert abs(fit["friction_recovered"] - 0.4) < 1e-6
+
+
+def test_one_push_accepts_a_curve_and_a_second_push_cuts_it():
+    family = push_family()
+    true = min(range(len(family["mass"])), key=lambda i: abs(family["mass"][i] - 2.0))
+    end = len(family["mass"]) - 1
+    assert abs(family["friction"][true] - 0.4) < 1e-6
+    assert family["friction"][end] < 1e-6
+    spread = max(family["held_out_acceleration"]) - min(family["held_out_acceleration"])
+    assert spread > 1.0
+    assert abs(family["held_out_acceleration"][true] - family["true_held_out"]) < 1e-6
+
+
+def test_public_example_worlds_leave_scale_free_at_the_camera():
+    if not available():
+        return
+    rows = measure_all(n=8000)
+    assert rows
+    for row in rows:
+        assert row["scale_about_camera"] < 1e-5
+        assert row["behind_camera"] == 0.0
+        assert row["behind_color"] == 0.0
+        assert row["sideways_shift"] > 0.5
+        assert row["offset_scale"] > 0.5
+        assert row["near_depth"] > 0.15
+        assert row["near_color"] > 0.15
+        assert row["near_depth"] > 8.0 * max(row["near_depth_and_size"], 1e-6)

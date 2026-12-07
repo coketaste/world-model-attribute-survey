@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Survey · world-model-attribute-survey</title>
-<meta name="description" content="A survey design for mass and friction: a weight, a slide, and one push do not determine the same parameters.">
+<meta name="description" content="One push accepts a curve of mass and friction. A second measurement cuts it. The same design, on five public worlds, says which camera can see scale.">
 <meta property="og:title" content="Survey · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,21 +17,82 @@
 <main class="wrap">
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · survey design</p>
-  <h1>Which experiment sees mass, and which sees friction?</h1>
-  <p class="lede">The same question as choosing offsets for a velocity. One measurement can leave a parameter free. A second measurement of a different kind can close it.</p>
+  <h1>Design the measurement before you estimate</h1>
+  <p class="lede">Video already estimates mass and friction, and the literature on that is crowded. The habit worth borrowing is older and stricter: write down, before the fit, which experiment sees which parameter, and publish the trade that one experiment leaves open. On a rigid body, one push accepts a whole curve from 2 kg at friction 0.4 to 9.29 kg with no friction. On the public example worlds, the same design says the origin camera cannot see scale and a camera 0.7 m to the side can.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">Result</div><p>Weight sees mass. Slide sees friction. One push mixes them. Weight and slide together leave nothing free.</p></div>
-  <div><div class="glance-label">Why it is here</div><p>Physical AI needs both attributes. A camera survey does not supply them.</p></div>
+  <div><div class="glance-label">One push</div><p>Rank 1 of 2. Every point on the curve matches the 10 N acceleration exactly. A heavier, slipperier body is indistinguishable from a lighter, grippier one.</p></div>
+  <div><div class="glance-label">What cuts the curve</div><p>A weight fixes mass. A slide fixes friction. Two pushes at different forces fix both. A picture of an object sitting still fixes neither. More views from the same camera center do not replace those measurements.</p></div>
 </aside>
+<div id="curve"></div>
+<h2>The same design, for scale, on the exported worlds</h2>
+<p>A generated world used for robot training has to carry both layers. The real-to-sim-to-real note says object shape, weight, and friction may be uncertain. Shape and scale are the camera survey. Weight and friction are a second survey. The first chart is that second survey, with the answer known. The next chart is the camera half, measured on the public exports rather than assumed.</p>
+<div id="cameras"></div>
 <div id="matrix"></div>
 <div id="chart"></div>
-<p class="small muted">Mass 2 kg, friction 0.4. Sensitivities from <code>results/attribute_poc.json</code>: weight depends on mass only (9.81), slide on friction only (1.27), push on both (2.50 and 9.81).</p>
+<p class="small muted">Mass 2 kg, friction 0.4, g = 9.81. The curve is every pair that reproduces the acceleration at 10 N. Sensitivities in <code>results/attribute_poc.json</code>: weight depends on mass only (9.81), slide on friction only (1.27), one push on both (2.50 and 9.81) and still has rank 1.</p>
+<h2>What a follow-on study would decide</h2>
+<div class="callout"><strong>Attach the matrix to the actions a policy will actually take.</strong> Put one rigid object in a generated room, in a simulator, with mass and friction known to you and hidden from the estimator. Form the Jacobian of three candidate actions: a weigh, a slide, and the shoves the policy uses. Publish the rank and the null curve. The study holds if the actions the policy relies on have full rank for the parameters that change its success, and a single shove does not. It is retired if success is flat along that null curve: the parameter was not needed, and the survey was aimed at the wrong attribute. Estimating both numbers from whatever video happens to be lying around is a different project, and an existing one.</div>
 <footer><p><a href="experiments.html">← Examples</a></p></footer>
 </main>
 <script>
 V.nav("survey.html");
 const E = V.el;
+(function () {
+  const mass = [1, 2, 3.77, 5.15, 6.53, 7.91, 9.29];
+  const friction = [0.91, 0.40, 0.16, 0.09, 0.05, 0.02, 0.00];
+  const W = 760, H = 340, L = 64, R = 28, T = 28, B = 48;
+  const sx = V.scale(0.5, 10, L, W - R), sy = V.scale(0, 1, H - B, T);
+  const kids = [];
+  [0, 0.25, 0.5, 0.75, 1].forEach((f) => kids.push(E("line", { x1: L, x2: W - R, y1: sy(f), y2: sy(f), class: "s-grid thin" }), E("text", { x: L - 8, y: sy(f) + 4, class: "t-muted", "text-anchor": "end" }, f.toFixed(2))));
+  [2, 4, 6, 8, 10].forEach((m) => kids.push(E("text", { x: sx(m), y: H - 24, class: "t-muted", "text-anchor": "middle" }, String(m))));
+  kids.push(E("line", { x1: L, x2: L, y1: T, y2: H - B, class: "s-axis thin" }), E("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, class: "s-axis thin" }));
+  const d = mass.map((m, i) => `${i ? "L" : "M"}${sx(m).toFixed(1)} ${sy(friction[i]).toFixed(1)}`).join(" ");
+  kids.push(E("path", { d, class: "s-s2 thick round nofill" }));
+  mass.forEach((m, i) => kids.push(E("circle", { cx: sx(m), cy: sy(friction[i]), r: 5, class: "f-s2" })));
+  kids.push(E("circle", { cx: sx(2), cy: sy(0.4), r: 7, class: "f-s3" }));
+  kids.push(E("circle", { cx: sx(9.29), cy: sy(0), r: 7, class: "f-ink" }));
+  kids.push(E("text", { x: sx(2) + 10, y: sy(0.4) - 12, class: "t" }, "truth, 2 kg, 0.40"));
+  kids.push(E("text", { x: sx(9.29) - 8, y: sy(0) - 14, class: "t", "text-anchor": "end" }, "friction left out, 9.29 kg"));
+  kids.push(E("text", { x: (L + W - R) / 2, y: H - 6, class: "t-muted", "text-anchor": "middle" }, "mass, kg"));
+  document.getElementById("curve").append(V.figure(V.diagram(W, H, kids),
+    E("span", {}, E("b", {}, "The null curve of one push. "), "Every orange point reproduces the acceleration under a 10 N force. The green point is the true body. The dark point is the frictionless explanation. A weight, a slide, or a second force picks one point off this curve. A photograph of the body at rest picks none.")));
+})();
+(function () {
+  const worlds = [
+    { label: "Rustic kitchen", origin: 0, offset: 1.18 },
+    { label: "Warm kitchen", origin: 0, offset: 0.92 },
+    { label: "Library", origin: 0, offset: 1.03 },
+    { label: "Modern house", origin: 0, offset: 1.13 },
+    { label: "Cobblestone lane", origin: 0, offset: 1.27 },
+  ];
+  const card = V.card(document.getElementById("cameras"), {
+    title: "Who can see a 25% scale?",
+    sub: "Picture change on the public example worlds. Zero means that camera does not determine scale.",
+    legend: [{ label: "Camera at the origin", color: "var(--s2)" }, { label: "Camera 0.7 m to the side", color: "var(--s3)" }],
+  });
+  const rowH = 44, labelW = 156, R = 28, T = 6, W = 720, max = 1.6;
+  const H = T + worlds.length * rowH + 22;
+  const sx = V.scale(0, max, labelW, W - R);
+  const kids = [];
+  [0, 0.5, 1, 1.5].forEach((t) => {
+    kids.push(E("line", { x1: sx(t), x2: sx(t), y1: T, y2: H - 18, class: "s-grid thin" }));
+    kids.push(E("text", { x: sx(t), y: H - 4, class: "t-muted", "text-anchor": "middle" }, String(t)));
+  });
+  worlds.forEach((w, i) => {
+    const y = T + i * rowH;
+    kids.push(E("text", { x: 4, y: y + 26, class: "t" }, w.label));
+    [{ key: "origin", cls: "f-s2" }, { key: "offset", cls: "f-s3" }].forEach((s, j) => {
+      const val = w[s.key];
+      kids.push(E("rect", { x: labelW, y: y + 8 + j * 16, width: val < 1e-6 ? 3 : Math.max(sx(val) - labelW, 3), height: 12, rx: 3, class: s.cls }));
+    });
+  });
+  const svg = V.diagram(W, H, kids);
+  svg.style.width = "100%";
+  svg.style.height = "auto";
+  card.body.append(svg);
+  V.addTable(card, ["World", "Origin camera", "Camera to the side"], worlds.map((w) => [w.label, "0", w.offset.toFixed(2)]));
+})();
 (function () {
   const cells = [
     ["Weight", 1, 0],
@@ -50,7 +111,7 @@ const E = V.el;
     });
   });
   document.getElementById("matrix").append(V.figure(V.diagram(760, 330, kids),
-    E("span", {}, E("b", {}, "The survey. "), "Green means that experiment determines the attribute. A weight and a slide do not overlap. One push colours both, and still leaves a trade-off between them.")));
+    E("span", {}, E("b", {}, "The contact survey. "), "These files have colour and geometry, not a weight or a push. Green means that experiment would determine the attribute. A weight and a slide do not overlap. One push colours both, and still leaves a trade-off between them.")));
 })();
 (function () {
   const card = V.card(document.getElementById("chart"), { title: "Parameters left free", sub: "Two parameters. One measurement leaves one direction free." });

@@ -19,7 +19,7 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Examples · known answers · no wave equation</p>
   <h1>Three questions a measurement can answer</h1>
-  <p class="lede">A world model is asked to do two jobs. For spatial AI it should say where surfaces are. For physical AI it should say how an object will move when something pushes it. A photograph and a contact experiment do not answer the same questions. These examples use three habits from seismic imaging and full-waveform inversion to show which question each measurement can answer. They do not solve a wave equation, because a picture is not a shot record.</p>
+  <p class="lede">A world model is asked to do two jobs. For spatial AI it should say where surfaces are. For physical AI it should say how an object will move when something pushes it. A photograph and a contact experiment do not answer the same questions. The measurements on five public example worlds are on the <a href="resolution.html">resolution</a>, <a href="survey.html">survey</a>, and <a href="discrepancy.html">discrepancy</a> pages. The notes below are the controlled versions of the same three questions. They do not solve a wave equation, because a picture is not a shot record.</p>
 </section>
 
 <h2>Why these three</h2>
@@ -36,7 +36,7 @@
 </div>
 
 <h2 id="picture">One picture leaves some geometry free</h2>
-<p>Seismic resolution analysis asks what happens to the data if one piece of the model is changed. Here the data are a silhouette. Scaling an object's distance and its size by the same factor does not change any angle, so that direction is invisible. A surface hidden behind another surface can move without changing the picture. A surface that sticks out into the view cannot. A second camera, placed a known distance to the side, makes absolute scale visible, because the same point falls in a different place.</p>
+<p>Seismic resolution analysis asks what happens to the data if one piece of the model is changed. On five public example worlds, scaling the room about the camera leaves the picture unchanged, and a camera 0.7 m to the side sees that scale. The silhouette here is the same null with every number known exactly. Scaling an object's distance and its size by the same factor does not change any angle. A surface hidden behind another can move without changing the picture. A surface that sticks out cannot.</p>
 <div id="picture-chart"></div>
 <p>Depth alone, or size alone, does change the silhouette. What one picture cannot separate is the combination of the two. That is the same kind of statement a seismic survey makes about velocity and depth: each may be visible, and a particular trade between them may not be.</p>
 <p class="small muted">Code: <code>src/wmt/resolution.py</code>. The checks are in <code>tests/test_attribute_examples.py</code>.</p>
@@ -60,8 +60,8 @@
 
 <h2>What these examples are not</h2>
 <p>They are not a seismic image and not a full-waveform inversion. Those need a recorded wave. They are also not a judgment of any world-model system. They are the reason the later, larger notes exist: once you can say what a measurement leaves free, it is easier to see what a generated world still has to be told by some other measurement.</p>
-<p>The <a href="experiments.html">earlier experiments</a> stay in the notebook. They tried looser analogies, an illumination score, a robot mask, a point-cloud alignment, and a shadow, and several of those did not carry the geophysics method through. They are kept so that path stays visible.</p>
-<footer><p><a href="index.html">← Note</a> · <a href="chances.html">Map</a> · <a href="experiments.html">Earlier experiments</a></p></footer>
+<p>The illumination, robot, shadow, and alignment tests stay in the same list. They tried looser analogies, and several of those did not carry the geophysics method through. They are kept so that path stays visible.</p>
+<footer><p><a href="index.html">← Note</a> · <a href="chances.html">Map</a> · <a href="experiments.html">All examples</a></p></footer>
 </main>
 <script>
 V.nav("examples.html");

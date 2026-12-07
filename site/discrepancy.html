@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discrepancy · world-model-attribute-survey</title>
-<meta name="description" content="A push can be matched exactly while the mass is wrong, if friction is left out of the explanation.">
+<meta name="description" content="A training view can match exactly while scale or mass is wrong. The check is a tie the training loss did not include: a second camera, or a second force.">
 <meta property="og:title" content="Discrepancy · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,21 +17,79 @@
 <main class="wrap">
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · model discrepancy</p>
-  <h1>A perfect fit, and the wrong mass</h1>
-  <p class="lede">Waveform inversion can match the traces and still return a biased velocity, when the equation leaves something out. The same thing happens here if friction is omitted.</p>
+  <h1>Report a tie, not only the training fit</h1>
+  <p class="lede">Waveform inversion can match the traces it was shown and still return a biased velocity, when the equation left something out. The check is a measurement the fit did not include. In seismics that is a well tie or a checkshot. For these worlds it is a camera 0.7 m to the side: the origin picture accepts a 25% scale error, and the side camera does not. For a rigid body it is a second force: every mass on a curve fits the first push, and only the true mass fits the second.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">Result</div><p>One push is matched exactly. The mass that explains it is 9.29 kg. The true mass is 2 kg. Both pushes, with friction allowed, recover 2 kg and 0.4.</p></div>
-  <div><div class="glance-label">Why it is here</div><p>Physical AI should not accept a parameter only because one motion matched.</p></div>
+  <div><div class="glance-label">Training residual</div><p>Zero, on all five exports, for a room scaled 25% about the camera that built the view. Zero, for every mass–friction pair on the curve, at the one force used in the fit.</p></div>
+  <div><div class="glance-label">Tie residual</div><p>The offset camera changes by about the picture’s own brightness. The 20 N push, predicted from the frictionless mass, is off by 65%. Both pushes, with friction kept, recover 2 kg and 0.4.</p></div>
 </aside>
+<div id="worlds"></div>
+<h2>One force is not a tie</h2>
+<p>The curve on the survey page is the set of bodies that match a 10 N push exactly. Their training residual is zero by construction. A 20 N push was not used to draw the curve. Along it, the predicted acceleration runs from 11.1 m/s² at 1 kg down to 2.2 m/s² at 9.29 kg. The true acceleration is 6.1 m/s², at 2 kg and friction 0.4. Stopping at the training push would accept the whole curve, including a mass more than four times too large.</p>
+<div id="family"></div>
 <div id="lines"></div>
 <div id="chart"></div>
-<p class="small muted">Proof of concept in <code>results/attribute_poc.json</code>. The held-out push at 20 N is off by 65% when friction was ignored.</p>
+<p class="small muted">Scalars in <code>results/attribute_poc.json</code>. The pictures are not republished. The exports do not record a force; the push half is a rigid body with a known answer. An earlier beam calculation on the primer page has the same shape for stiffness: about 2% held-out waveform error and about 25% stiffness error when the support model is wrong.</p>
+<h2>What a follow-on study would decide</h2>
+<div class="callout"><strong>Put the tie residual next to the training residual.</strong> For a world you are about to trust, keep one measurement out of the fit: a photograph from a known baseline, or a second contact at a different force. The study holds when a wrong scale, or a frictionless mass, leaves the training residual at zero and moves the tie. It is retired when the tie stays small while the attribute is still wrong. That means the tie sits in the same null space as the training data, so it was not an independent measurement. A small training misfit, by itself, is unfinished.</div>
 <footer><p><a href="experiments.html">← Examples</a></p></footer>
 </main>
 <script>
 V.nav("discrepancy.html");
 const E = V.el;
+(function () {
+  const worlds = [
+    { label: "Rustic kitchen", origin: 0, offset: 1.18 },
+    { label: "Warm kitchen", origin: 0, offset: 0.92 },
+    { label: "Library", origin: 0, offset: 1.03 },
+    { label: "Modern house", origin: 0, offset: 1.13 },
+    { label: "Cobblestone lane", origin: 0, offset: 1.27 },
+  ];
+  const card = V.card(document.getElementById("worlds"), {
+    title: "Training view versus a tie",
+    sub: "Picture change when the room is 25% too large. The origin camera was the view you could have trained on. The camera to the side was held out.",
+    legend: [{ label: "Camera at the origin", color: "var(--s2)" }, { label: "Camera 0.7 m to the side", color: "var(--s3)" }],
+  });
+  const rowH = 44, labelW = 156, R = 28, T = 6, W = 720, max = 1.6;
+  const H = T + worlds.length * rowH + 22;
+  const sx = V.scale(0, max, labelW, W - R);
+  const kids = [];
+  [0, 0.5, 1, 1.5].forEach((t) => {
+    kids.push(E("line", { x1: sx(t), x2: sx(t), y1: T, y2: H - 18, class: "s-grid thin" }));
+    kids.push(E("text", { x: sx(t), y: H - 4, class: "t-muted", "text-anchor": "middle" }, String(t)));
+  });
+  worlds.forEach((w, i) => {
+    const y = T + i * rowH;
+    kids.push(E("text", { x: 4, y: y + 26, class: "t" }, w.label));
+    [{ key: "origin", cls: "f-s2" }, { key: "offset", cls: "f-s3" }].forEach((s, j) => {
+      const val = w[s.key];
+      kids.push(E("rect", { x: labelW, y: y + 8 + j * 16, width: val < 1e-6 ? 3 : Math.max(sx(val) - labelW, 3), height: 12, rx: 3, class: s.cls }));
+    });
+  });
+  const svg = V.diagram(W, H, kids);
+  svg.style.width = "100%";
+  svg.style.height = "auto";
+  card.body.append(svg);
+  V.addTable(card, ["World", "Origin camera", "Held-out camera"], worlds.map((w) => [w.label, "0", w.offset.toFixed(2)]));
+})();
+(function () {
+  const mass = [1, 2, 3.77, 5.15, 6.53, 7.91, 9.29];
+  const held = [11.08, 6.08, 3.73, 3.02, 2.61, 2.34, 2.15];
+  const W = 760, H = 320, L = 64, R = 24, T = 28, B = 46;
+  const sx = V.scale(0.5, 10, L, W - R), sy = V.scale(0, 12, H - B, T);
+  const kids = [];
+  [0, 3, 6, 9, 12].forEach((a) => kids.push(E("line", { x1: L, x2: W - R, y1: sy(a), y2: sy(a), class: "s-grid thin" }), E("text", { x: L - 8, y: sy(a) + 4, class: "t-muted", "text-anchor": "end" }, String(a))));
+  kids.push(E("line", { x1: L, x2: L, y1: T, y2: H - B, class: "s-axis thin" }), E("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, class: "s-axis thin" }));
+  [2, 4, 6, 8, 10].forEach((m) => kids.push(E("text", { x: sx(m), y: H - 22, class: "t-muted", "text-anchor": "middle" }, String(m))));
+  const d = mass.map((m, i) => `${i ? "L" : "M"}${sx(m).toFixed(1)} ${sy(held[i]).toFixed(1)}`).join(" ");
+  kids.push(E("path", { d, class: "s-s2 thick round nofill" }));
+  mass.forEach((m, i) => kids.push(E("circle", { cx: sx(m), cy: sy(held[i]), r: 5, class: i === 1 ? "f-s3" : "f-s2" })));
+  kids.push(E("text", { x: sx(2) + 12, y: sy(6.08) - 10, class: "t" }, "truth"));
+  kids.push(E("text", { x: sx(9.29), y: sy(2.15) - 12, class: "t", "text-anchor": "end" }, "friction left out"));
+  document.getElementById("family").append(V.figure(V.diagram(W, H, kids),
+    E("span", {}, E("b", {}, "Held-out acceleration along the curve. "), "Horizontal axis is mass in kilograms. Every one of these bodies matches the 10 N push. They do not match each other at 20 N. The true acceleration there is 6.1 m/s².")));
+})();
 (function () {
   const forces = [10, 15, 20, 30];
   const truth = [1.076, 3.576, 6.076, 11.076];
@@ -51,7 +109,7 @@ const E = V.el;
   kids.push(E("text", { x: W - R, y: 18, class: "t-muted", "text-anchor": "end" }, "green: truth, with friction"));
   kids.push(E("text", { x: W - R, y: 34, class: "t-muted", "text-anchor": "end" }, "orange: friction left out"));
   document.getElementById("lines").append(V.figure(V.diagram(W, H, kids),
-    E("span", {}, E("b", {}, "Acceleration against force. "), "The two explanations meet at 10 N, the only push used in the fit. They separate as soon as the force changes.")));
+    E("span", {}, E("b", {}, "The same shape, for mass. "), "The public exports do not record a force. On a rigid body, the two explanations meet at 10 N, the only push used in the fit. They separate as soon as the force changes.")));
 })();
 (function () {
   const card = V.card(document.getElementById("chart"), { title: "Mass", sub: "Kilograms. The single-push explanation is exact and still wrong." });
