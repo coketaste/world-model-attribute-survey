@@ -101,11 +101,11 @@
   applyTheme();
 
   const PAGES = [["index.html", "Note"], ["chances.html", "Map"], ["experiments.html", "Experiments"], ["compare.html", "Background"]];
-  const EXPERIMENTS = [["experiments.html", "All experiments"], ["illumination.html", "Illumination"], ["robots.html", "Robots"], ["shadows.html", "Shadows"], ["alignment.html", "Alignment"]];
+  const EXPERIMENTS = [["experiments.html", "Earlier tests"], ["examples.html", "Three examples"], ["illumination.html", "Illumination"], ["robots.html", "Robots"], ["shadows.html", "Shadows"], ["alignment.html", "Alignment"]];
   const GEOPHYSICS = [["geophysics.html", "Methods & primer"], ["salt.html", "3D salt model"]];
   const BACKGROUND = [["compare.html", "Comparison"], ["ideas.html", "Working notes"], ["geophysics.html", "Primer"], ["literature.html", "Literature"], ["method.html", "Method"]];
-  const ORDER = ["index.html", "chances.html", "experiments.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "literature.html", "method.html"];
-  const TITLES = { "index.html": "The note", "chances.html": "The map", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "experiments.html": "The experiments", "illumination.html": "Experiment: illumination", "robots.html": "Experiment: robots", "shadows.html": "Experiment: shadows", "alignment.html": "Experiment: alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
+  const ORDER = ["index.html", "chances.html", "examples.html", "experiments.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "literature.html", "method.html"];
+  const TITLES = { "index.html": "The note", "chances.html": "The map", "examples.html": "Three examples", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "experiments.html": "Earlier experiments", "illumination.html": "Experiment: illumination", "robots.html": "Experiment: robots", "shadows.html": "Experiment: shadows", "alignment.html": "Experiment: alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
 
   function nav(current) {
     const mount = document.getElementById("nav");

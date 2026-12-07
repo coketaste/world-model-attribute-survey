@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which geophysics methods can help with the challenges World Labs has described? · world-model-attribute-survey</title>
-<meta name="description" content="world-model-attribute-survey: which observation determines which physical attribute of a generated 3D world. Cameras, contact, and recorded waves are kept as separate surveys.">
+<title>Which measurement can determine which attribute? · world-model-attribute-survey</title>
+<meta name="description" content="A research note on which measurements determine geometry, mass, and friction for world models, using resolution analysis, survey design, and model discrepancy.">
 <meta name="twitter:card" content="summary">
-<meta property="og:title" content="world-model-attribute-survey: what could a geophysicist contribute to spatial intelligence and physical AI?">
-<meta property="og:description" content="world-model-attribute-survey asks which observation determines which physical attribute. Cameras, contact, and recorded waves are separate surveys.">
+<meta property="og:title" content="Which measurement can determine which attribute?">
+<meta property="og:description" content="A research note on geometry, mass, and friction: what a picture leaves free, and which experiment determines which physical attribute.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/figures.css">
@@ -19,31 +19,31 @@
 <main class="wrap">
 <noscript><div class="callout warn"><strong>JavaScript is off</strong>The charts, filters and demos on these pages need JavaScript. The text, tables and links still work, but some sections will be empty.</div></noscript>
 <section class="hero">
-  <p class="eyebrow">An independent brainstorm and proof-of-concept notebook · not affiliated with World Labs</p>
-  <h1>Which geophysics methods can help with the challenges World Labs has described?</h1>
-  <p class="workname">world-model-attribute-survey <span>— which observation determines which physical attribute</span></p>
-  <p class="lede">Seismic imaging and full-waveform inversion need a recorded wave. World Labs' published systems do not have one, so those solvers do not transfer. What can transfer are the methods around the solvers: tie the layout down before trusting the picture, design the measurement for the attribute you want, and say which attributes the data leave free.</p>
-  <p class="narrow">This is an independent notebook, not a test of Marble or Atlas, and not affiliated with World Labs. The <a href="chances.html">map</a> is the page to read. The <a href="experiments.html">experiments</a> are the evidence, including the negative results.</p>
+  <p class="eyebrow">A research note</p>
+  <h1>Which measurement can determine which attribute?</h1>
+  <p class="workname">world-model-attribute-survey</p>
+  <p class="lede">World models are asked to support spatial AI and physical AI together: where surfaces are, and how an object moves when it is pushed. A photograph and a contact experiment do not determine the same things. Seismic imaging and full-waveform inversion are careful about this, because a survey is chosen for the parameter it can see. These notes bring that care to generated worlds. They do not invert a wave equation on a picture, because a picture is not a recording of a wave.</p>
+  <p class="narrow">Start with the <a href="examples.html">three examples</a>. They are small, the right answer is known, and each one borrows one habit: a spike test, a survey design, and a check that a perfect fit can still be the wrong parameter. The <a href="chances.html">map</a> puts those habits next to the questions. The <a href="experiments.html">earlier experiments</a> stay, because they show where a looser analogy ran out.</p>
 </section>
 
 <section id="bridge">
-  <h2>Five challenges, and the method that fits</h2>
-  <p class="narrow">World Labs described these on its own pages. The middle column is the geophysics method that can meet the challenge without a shot record. Detail is on the <a href="chances.html">map</a>.</p>
+  <h2>Why the examples are these three</h2>
+  <p class="narrow">Each row is a question about a generated world, the habit borrowed from seismic practice, and where to read the example.</p>
   <div class="card tablewrap bridge"><table>
-    <thead><tr><th>Challenge they have described</th><th>Method that can transfer</th><th>Where the notes stand</th></tr></thead>
+    <thead><tr><th>Question</th><th>Habit borrowed</th><th>Example</th></tr></thead>
     <tbody>
-      <tr><td>Geometry can look right while scale or intersections are wrong.</td><td>Velocity-model building: tie layout and scale before trusting appearance.</td><td><a href="chances.html#scale">Not yet a spike test</a></td></tr>
-      <tr><td>Unseen regions are filled in from the model.</td><td>Resolution and null-space analysis, not a visibility score.</td><td><a href="chances.html#resolution">Illumination tied visibility</a></td></tr>
-      <tr><td>Shape, weight, and friction may be uncertain.</td><td>Survey design and cross-talk among those parameters.</td><td><a href="chances.html#survey">Beam study only</a></td></tr>
-      <tr><td>A simulation can fit and still be the wrong physics.</td><td>Model discrepancy: tie the parameter to a held-out measurement.</td><td><a href="chances.html#discrepancy">Shown on a synthetic beam</a></td></tr>
-      <tr><td>A later robot records an actual wave.</td><td>Then migration and full-waveform inversion apply.</td><td><a href="chances.html#wave">Not a topic on their pages</a></td></tr>
+      <tr><td>Which changes in geometry can a picture not see?</td><td>A spike test, as in resolution analysis.</td><td><a href="examples.html#picture">One picture</a></td></tr>
+      <tr><td>A surface can sit behind another and never appear.</td><td>The same test: a hidden surface is a null direction.</td><td><a href="examples.html#picture">One picture</a></td></tr>
+      <tr><td>Mass and friction are not in the photograph.</td><td>Survey design: one experiment for each parameter.</td><td><a href="examples.html#survey">Three experiments</a></td></tr>
+      <tr><td>A motion can match while the mass is wrong.</td><td>Model discrepancy: do not stop at a small misfit.</td><td><a href="examples.html#fit">A perfect fit</a></td></tr>
+      <tr><td>A sensor records a real wave.</td><td>Then seismic imaging and full-waveform inversion apply directly.</td><td><a href="chances.html#wave">Only with a recording</a></td></tr>
     </tbody>
   </table></div>
 </section>
 
 <section id="found">
-  <h2>What the small experiments showed</h2>
-  <p class="narrow">Four tests on a stand-in generator, where the right answer is known. They did not test Marble or Atlas. One score tied a simple baseline, two were inconclusive, and one worked only in an idealised simulation.</p>
+  <h2>Earlier experiments</h2>
+  <p class="narrow">These four came first. They tested looser analogies. They are kept so the path is visible: an illumination score tied a simple visibility check, a robot test was inconclusive, an alignment test had no waveform to invert, and a shadow helped only in an idealised picture.</p>
   <div class="grid g2" id="cards"></div>
 </section>
 
