@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Discrepancy · world-model-attribute-survey</title>
-<meta name="description" content="A training view can match exactly while scale or mass is wrong. The check is a tie the training loss did not include: a second camera, or a second force.">
+<meta name="description" content="On five World Labs Marble exports, scaling the splats 25% leaves the picture unchanged and moves the picture-to-collider gap from about 0.05 to about 0.7.">
 <meta property="og:title" content="Discrepancy · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,13 +17,44 @@
 <main class="wrap">
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · model discrepancy</p>
-  <h1>Report a tie, not only the training fit</h1>
-  <p class="lede">Waveform inversion can match the traces it was shown and still return a biased velocity, when the equation left something out. The check is a measurement the fit did not include. In seismics that is a well tie or a checkshot. For these worlds it is a camera 0.7 m to the side: the origin picture accepts a 25% scale error, and the side camera does not. For a rigid body it is a second force: every mass on a curve fits the first push, and only the true mass fits the second.</p>
+  <h1>The picture fits. The contact surface does not.</h1>
+  <p class="lede">On the five free World Labs Marble exports, the splat picture and the collider agree to about 0.04–0.06 in the export’s coordinates. Scale only the splats by 25%, about the camera. The picture does not change. The gap between that picture and the collider, which was not scaled, grows to about 0.6–0.9. The training view is a perfect fit, and the physical surface a simulator would use has moved.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">Training residual</div><p>Zero, on all five exports, for a room scaled 25% about the camera that built the view. Zero, for every mass–friction pair on the curve, at the one force used in the fit.</p></div>
-  <div><div class="glance-label">Tie residual</div><p>The offset camera changes by about the picture’s own brightness. The 20 N push, predicted from the frictionless mass, is off by 65%. Both pushes, with friction kept, recover 2 kg and 0.4.</p></div>
+  <div><div class="glance-label">Training picture</div><p>Change after a 25% scale of the splats: zero, on every export, including a second view from the same point.</p></div>
+  <div><div class="glance-label">Contact gap</div><p>About 0.04–0.06 before that scale. About 0.59–0.94 after it. The collider is the tie. It was not used to accept the picture.</p></div>
 </aside>
+<h2>Five World Labs examples</h2>
+<div class="card tablewrap"><table>
+<thead><tr><th>World Labs export</th><th>Gap, picture to collider</th><th>Picture change when splats are scaled 25%</th><th>Gap after that scale</th></tr></thead>
+<tbody>
+<tr><td>Rustic kitchen</td><td>0.04</td><td>0</td><td>0.71</td></tr>
+<tr><td>Warm kitchen</td><td>0.06</td><td>0</td><td>0.73</td></tr>
+<tr><td>Library</td><td>0.04</td><td>0</td><td>0.86</td></tr>
+<tr><td>Modern house</td><td>0.06</td><td>0</td><td>0.94</td></tr>
+<tr><td>Cobblestone lane</td><td>0.05</td><td>0</td><td>0.59</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Lengths are in the export’s coordinates. <code>metric_scale_factor</code> is not in these files, so the gap is not a claim in meters. Recorded by <code>src/wmt/export_surface.py</code> in <code>results/attribute_poc.json</code>.</p>
+<h2>Picture, then the gap</h2>
+<p>Blue is a small gap between the picture and the collider. Yellow is a gap near 1 in the same coordinates. The middle image is the export as shipped. The right image is after the splats alone are scaled by 25%. The picture on the left does not move under that scale.</p>
+<div class="grid g3">
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="Rustic kitchen picture, which is unchanged by a 25 percent scale about the camera."><figcaption><b>Rustic kitchen, picture.</b> Change under the scale: 0.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-gap.png" alt="Gap between the rustic kitchen picture and its collider before scaling. Mostly blue, a small gap."><figcaption><b>Gap before.</b> 0.04.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-gap-scaled.png" alt="The same gap after the splats are scaled 25 percent. The room turns yellow, a much larger gap."><figcaption><b>Gap after the scale.</b> 0.71.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-picture.png" alt="Warm kitchen picture."><figcaption><b>Warm kitchen, picture.</b> Change: 0.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-gap.png" alt="Warm kitchen gap before scaling."><figcaption><b>Gap before.</b> 0.06.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-gap-scaled.png" alt="Warm kitchen gap after scaling the splats."><figcaption><b>Gap after.</b> 0.73.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-picture.png" alt="Library picture."><figcaption><b>Library, picture.</b> Change: 0.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-gap.png" alt="Library gap before scaling."><figcaption><b>Gap before.</b> 0.04.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-gap-scaled.png" alt="Library gap after scaling the splats."><figcaption><b>Gap after.</b> 0.86.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-picture.png" alt="Modern house picture."><figcaption><b>Modern house, picture.</b> Change: 0.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-gap.png" alt="Modern house gap before scaling."><figcaption><b>Gap before.</b> 0.06.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-gap-scaled.png" alt="Modern house gap after scaling the splats."><figcaption><b>Gap after.</b> 0.94.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-picture.png" alt="Cobblestone lane picture."><figcaption><b>Cobblestone lane, picture.</b> Change: 0.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-gap.png" alt="Cobblestone lane gap before scaling."><figcaption><b>Gap before.</b> 0.05.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-gap-scaled.png" alt="Cobblestone lane gap after scaling the splats."><figcaption><b>Gap after.</b> 0.59.</figcaption></figure>
+</div>
 <div id="worlds"></div>
 <h2>One force is not a tie</h2>
 <p>The curve on the survey page is the set of bodies that match a 10 N push exactly. Their training residual is zero by construction. A 20 N push was not used to draw the curve. Along it, the predicted acceleration runs from 11.1 m/s² at 1 kg down to 2.2 m/s² at 9.29 kg. The true acceleration is 6.1 m/s², at 2 kg and friction 0.4. Stopping at the training push would accept the whole curve, including a mass more than four times too large.</p>

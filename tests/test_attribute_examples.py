@@ -1,5 +1,6 @@
 from wmt.attribute_survey import push_family, survey, wrong_friction_model
 from wmt.resolution import spike_test
+from wmt.export_surface import exports_available, measure_exports
 from wmt.world_example import available, measure_all
 
 
@@ -74,3 +75,20 @@ def test_public_example_worlds_leave_scale_free_at_the_camera():
         assert row["near_depth"] > 0.15
         assert row["near_color"] > 0.15
         assert row["near_depth"] > 8.0 * max(row["near_depth_and_size"], 1e-6)
+
+
+def test_marble_exports_yield_a_contact_depth_and_leave_scale_free():
+    if not exports_available():
+        return
+    rows = measure_exports(n=8000)
+    assert rows
+    for row in rows:
+        assert row["source"].startswith("World Labs")
+        assert row["mass_in_export"] is False
+        assert row["friction_in_export"] is False
+        assert row["pixels_with_both_surfaces"] > 50
+        assert row["appearance_to_contact_gap"] < 0.15
+        assert row["picture_change_when_scaled"] < 1e-5
+        assert row["gap_when_appearance_scaled"] > 5.0 * row["appearance_to_contact_gap"]
+        assert row["scale_change_from_another_angle_at_the_same_point"] < 1e-5
+        assert 0.0 < row["contact_seen_by_one_photo"] < 0.6

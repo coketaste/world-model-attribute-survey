@@ -12,9 +12,10 @@ The project starts from open problems that World Labs describes on its own publi
 
 ## What is not included
 
-- No World Labs or Spark data files, and no images or renders derived from World Labs content, are included in this repository. `scripts/fetch_data.py` downloads public example files from their public locations on demand; check World Labs' terms before reusing them.
+- No World Labs or Spark source files are included. `scripts/fetch_data.py` downloads the public example exports on demand; check World Labs' terms before reuse. No licence is stated for those files.
+- `site/assets/marble-demo/` holds small derived figures for the resolution, survey, and discrepancy pages. The repository owner asked for them so the research note can show the measurement. The scenes are World Labs' public Marble examples. This project is not affiliated with World Labs, and the figures are not a product evaluation.
 - No model weights are included.
-- Figures include inline SVG drawn in `site/assets/*.js`, plots from this project's own results, renders of a procedurally generated synthetic room, and the SEG/EAGE-derived salt visualisations credited below. The site's icons are drawn for this project; no logos are used.
+- Other figures are inline SVG drawn in `site/assets/*.js`, plots from this project's own results, renders of a procedurally generated synthetic room, and the SEG/EAGE-derived salt visualisations credited below. The site's icons are drawn for this project; no logos are used.
 
 ## Third-party code
 

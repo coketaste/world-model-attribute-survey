@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Survey · world-model-attribute-survey</title>
-<meta name="description" content="One push accepts a curve of mass and friction. A second measurement cuts it. The same design, on five public worlds, says which camera can see scale.">
+<meta name="description" content="On five World Labs Marble exports, one photograph sees only part of the collider. The files contain no mass and no friction.">
 <meta property="og:title" content="Survey · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,13 +17,34 @@
 <main class="wrap">
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · survey design</p>
-  <h1>Design the measurement before you estimate</h1>
-  <p class="lede">Video already estimates mass and friction, and the literature on that is crowded. The habit worth borrowing is older and stricter: write down, before the fit, which experiment sees which parameter, and publish the trade that one experiment leaves open. On a rigid body, one push accepts a whole curve from 2 kg at friction 0.4 to 9.29 kg with no friction. On the public example worlds, the same design says the origin camera cannot see scale and a camera 0.7 m to the side can.</p>
+  <h1>Which part of a World Labs world does one photo see?</h1>
+  <p class="lede">The input is the same five free Marble exports. The collider is the surface World Labs ships for contact. One forward photograph sees between 16% and 41% of that surface. Between 37% and 58% of it sits behind the camera. The panorama, where the export includes one, is still a single camera position, so it does not turn the depths into meters. The files contain no mass and no friction.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">One push</div><p>Rank 1 of 2. Every point on the curve matches the 10 N acceleration exactly. A heavier, slipperier body is indistinguishable from a lighter, grippier one.</p></div>
-  <div><div class="glance-label">What cuts the curve</div><p>A weight fixes mass. A slide fixes friction. Two pushes at different forces fix both. A picture of an object sitting still fixes neither. More views from the same camera center do not replace those measurements.</p></div>
+  <div><div class="glance-label">From the Marble collider</div><p>One photo determines a contact depth that matches the picture to about 0.04–0.06. Most of the collider is outside that photo.</p></div>
+  <div><div class="glance-label">Absent from the file</div><p>No mass, no friction, no metric scale factor. A weight, a slide, or a second push is the survey that would fill mass and friction. One push alone still leaves the curve below.</p></div>
 </aside>
+<h2>Five World Labs examples</h2>
+<div class="card tablewrap"><table>
+<thead><tr><th>World Labs export</th><th>Collider seen by one photo</th><th>Collider behind the camera</th><th>Mass in the file</th><th>Friction in the file</th></tr></thead>
+<tbody>
+<tr><td>Rustic kitchen</td><td>26%</td><td>53%</td><td>no</td><td>no</td></tr>
+<tr><td>Warm kitchen</td><td>39%</td><td>37%</td><td>no</td><td>no</td></tr>
+<tr><td>Library</td><td>16%</td><td>58%</td><td>no</td><td>no</td></tr>
+<tr><td>Modern house</td><td>27%</td><td>40%</td><td>no</td><td>no</td></tr>
+<tr><td>Cobblestone lane</td><td>41%</td><td>49%</td><td>no</td><td>no</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Areas are triangle areas of the collider mesh. The panorama does not add a second camera position. Numbers from <code>src/wmt/export_surface.py</code>, recorded in <code>results/attribute_poc.json</code>.</p>
+<h2>The photograph that was measured</h2>
+<div class="grid g3">
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="The forward photograph of the rustic kitchen used as the survey."><figcaption><b>Rustic kitchen.</b> This view sees 26% of the collider. 53% is behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-picture.png" alt="The forward photograph of the warm kitchen."><figcaption><b>Warm kitchen.</b> 39% seen, 37% behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-picture.png" alt="The forward photograph of the library."><figcaption><b>Library.</b> 16% seen, 58% behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-picture.png" alt="The forward photograph of the modern house."><figcaption><b>Modern house.</b> 27% seen, 40% behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-picture.png" alt="The forward photograph of the cobblestone lane."><figcaption><b>Cobblestone lane.</b> 41% seen, 49% behind the camera.</figcaption></figure>
+</div>
+<h2>The measurement these files do not contain</h2>
 <div id="curve"></div>
 <h2>The same design, for scale, on the exported worlds</h2>
 <p>A generated world used for robot training has to carry both layers. The real-to-sim-to-real note says object shape, weight, and friction may be uncertain. Shape and scale are the camera survey. Weight and friction are a second survey. The first chart is that second survey, with the answer known. The next chart is the camera half, measured on the public exports rather than assumed.</p>

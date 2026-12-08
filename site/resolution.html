@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Resolution · world-model-attribute-survey</title>
-<meta name="description" content="A resolution card for five public example worlds: which geometric modes one camera leaves free, and which a second camera can see.">
+<meta name="description" content="On five free World Labs Marble exports, one camera determines a surface depth and leaves the scale of that depth free.">
 <meta property="og:title" content="Resolution · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -17,13 +17,40 @@
 <main class="wrap">
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · resolution</p>
-  <h1>A resolution card for a generated world</h1>
-  <p class="lede">Seismic resolution analysis does not ask whether an image looks sharp. It asks which directions in the model this survey can move, and which it cannot. The same card can travel with a generated world. On five public example worlds, one camera determines the color and the depth of a surface it actually paints, and leaves three other directions free.</p>
+  <h1>What a World Labs export leaves free</h1>
+  <p class="lede">The input is five free public Marble examples from World Labs: a rustic kitchen, a warm kitchen, a library, a modern house, and a cobblestone lane. Each file is a splat cloud plus a collider mesh, and four of them include a panorama. A spike test on those files shows what one camera determines, a depth where the picture and the collider agree, and what it leaves free, the scale of that depth.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">What the camera determines</div><p>Color of the near surface, and that surface’s depth taken alone. A sideways shift of the room. A 25% global scale, once a second camera sits 0.7 m off to the side.</p></div>
-  <div><div class="glance-label">What it leaves free</div><p>Global scale about the camera. Depth and size of the near surface, scaled together. The color and the position of everything behind the camera. Those last edits change the picture by zero.</p></div>
+  <div><div class="glance-label">Recovered from the export</div><p>Where the picture and the collider both exist, their depths agree to about 0.04–0.06 in the export’s coordinates. That length is a surface attribute of the generated world.</p></div>
+  <div><div class="glance-label">Left free</div><p>Scaling the splats by 25% about the camera, or looking from another angle at the same point, does not move the picture. The files contain no metric_scale_factor, so those depths are not yet meters.</p></div>
 </aside>
+<h2>Five World Labs examples</h2>
+<p>Fetched by <code>scripts/fetch_data.py</code> from the public example exports. The files are not stored in this site, and no picture from them is republished. The script is <code>src/wmt/export_surface.py</code>. The numbers are in <code>results/attribute_poc.json</code> under <code>exports</code>.</p>
+<div class="card tablewrap"><table>
+<thead><tr><th>World Labs export</th><th>Picture depth</th><th>Collider depth</th><th>Gap</th><th>Picture change if scaled 25%</th><th>Panorama in the export</th></tr></thead>
+<tbody>
+<tr><td>Rustic kitchen</td><td>2.61</td><td>2.53</td><td>0.04</td><td>0</td><td>yes</td></tr>
+<tr><td>Warm kitchen</td><td>2.61</td><td>2.52</td><td>0.06</td><td>0</td><td>yes</td></tr>
+<tr><td>Library</td><td>2.93</td><td>2.89</td><td>0.04</td><td>0</td><td>yes</td></tr>
+<tr><td>Modern house</td><td>3.14</td><td>2.98</td><td>0.06</td><td>0</td><td>no</td></tr>
+<tr><td>Cobblestone lane</td><td>2.20</td><td>2.17</td><td>0.05</td><td>0</td><td>yes</td></tr>
+</tbody>
+</table></div>
+<p class="small muted">Depths are medians, in the export’s coordinates, on pixels where both surfaces are present. A second view from the same camera position, 90° around, also leaves the scaled picture unchanged. A camera moved 0.7 m sideways does see the scale; that measurement is the chart further down.</p>
+<h2>The picture and the collider</h2>
+<p>Blue in the depth image is near and yellow is far. The two views are the same camera. The picture is what the splats paint. The depth image is the collider, the surface shipped for contact.</p>
+<div class="grid g2">
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="Rendered view of the World Labs rustic kitchen example, looking across a wooden counter toward a stove and a window."><figcaption><b>Rustic kitchen, picture.</b> Depth 2.61.<span class="src">Derived from the public Marble export. Source file not in this repository.</span></figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-collider.png" alt="Collider depth of the rustic kitchen. Near surfaces are blue and the far wall is yellow."><figcaption><b>Rustic kitchen, collider depth.</b> Depth 2.53. Gap 0.04.<span class="src">Same camera. No mass or friction is stored on this mesh.</span></figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-picture.png" alt="Rendered view of the World Labs warm kitchen example."><figcaption><b>Warm kitchen, picture.</b> Depth 2.61.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-collider.png" alt="Collider depth of the warm kitchen."><figcaption><b>Warm kitchen, collider depth.</b> Depth 2.52. Gap 0.06.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-picture.png" alt="Rendered view of the World Labs library example, with bookshelves and a fireplace."><figcaption><b>Library, picture.</b> Depth 2.93.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-collider.png" alt="Collider depth of the library."><figcaption><b>Library, collider depth.</b> Depth 2.89. Gap 0.04.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-picture.png" alt="Rendered view of the World Labs modern house example, a stone entry at dusk."><figcaption><b>Modern house, picture.</b> Depth 3.14. This export has no panorama.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-collider.png" alt="Collider depth of the modern house."><figcaption><b>Modern house, collider depth.</b> Depth 2.98. Gap 0.06.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-picture.png" alt="Rendered view of the World Labs cobblestone lane example."><figcaption><b>Cobblestone lane, picture.</b> Depth 2.20.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-collider.png" alt="Collider depth of the cobblestone lane."><figcaption><b>Cobblestone lane, collider depth.</b> Depth 2.17. Gap 0.05.</figcaption></figure>
+</div>
 
 <h2>Why a card, and not another confidence score</h2>
 <p>Perspective geometry already implies that cameras sharing one center cannot see a global scale. Radiance-field papers already publish Fisher and visibility scores. The gap is a report on the world after it has been exported: a short list of named modes, each marked free or determined by the cameras that exist. A depth confidence is a different object. It can be high on a surface whose metric scale was never inferred. Marble’s own export note says a scale factor of 1.0 means scale was not inferred. Atlas returns a depth confidence with its depth. Neither of those is this list.</p>
