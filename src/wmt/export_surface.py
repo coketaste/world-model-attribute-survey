@@ -67,15 +67,18 @@ def _camera_points(points, rotation, translation):
     return points @ rotation.T + translation
 
 
-def collider_depth(positions, faces, rotation, translation, intrinsics_k, width, height):
-    """Nearest collider depth on the image. Triangles behind the camera are dropped."""
+def collider_depth(positions, faces, rotation, translation, intrinsics_k, width, height, max_triangles=MAX_TRIANGLES):
+    """Nearest collider depth on the image. Triangles behind the camera are dropped.
+
+    max_triangles caps the mesh for a fast depth. None uses every triangle.
+    """
     fx, fy, cx, cy = intrinsics_k
     camera = _camera_points(positions, rotation, translation)
     forward = camera[:, 2]
     pixels_u = fx * camera[:, 0] / np.maximum(forward, 1e-4) + cx
     pixels_v = fy * camera[:, 1] / np.maximum(forward, 1e-4) + cy
-    if len(faces) > MAX_TRIANGLES:
-        choice = np.random.default_rng(0).choice(len(faces), size=MAX_TRIANGLES, replace=False)
+    if max_triangles is not None and len(faces) > max_triangles:
+        choice = np.random.default_rng(0).choice(len(faces), size=max_triangles, replace=False)
         faces = faces[choice]
     tri_u = pixels_u[faces]
     tri_v = pixels_v[faces]

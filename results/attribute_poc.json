@@ -317,9 +317,9 @@
       "source": "World Labs public Marble example export",
       "splats_used": 40000,
       "contact_tolerance": 0.15,
-      "color_sensitivity_on_contact": 0.8709368397114524,
-      "color_sensitivity_off_contact": 0.12906316028854678,
-      "color_sensitivity_with_a_collider_sample": 0.32905861046764345
+      "color_sensitivity_on_contact": 0.8967758283862673,
+      "color_sensitivity_off_contact": 0.10322417161373243,
+      "color_sensitivity_with_a_collider_sample": 0.8812874238786611
     },
     {
       "world": "warm_traditional_kitchen_interior",
@@ -327,9 +327,9 @@
       "source": "World Labs public Marble example export",
       "splats_used": 40000,
       "contact_tolerance": 0.15,
-      "color_sensitivity_on_contact": 0.8194138554478927,
-      "color_sensitivity_off_contact": 0.18058614455210656,
-      "color_sensitivity_with_a_collider_sample": 0.3305473608910937
+      "color_sensitivity_on_contact": 0.8733354748662738,
+      "color_sensitivity_off_contact": 0.12666452513372575,
+      "color_sensitivity_with_a_collider_sample": 0.9991395379775831
     },
     {
       "world": "elegant_library_with_fireplace",
@@ -337,9 +337,9 @@
       "source": "World Labs public Marble example export",
       "splats_used": 40000,
       "contact_tolerance": 0.15,
-      "color_sensitivity_on_contact": 0.8683343653419133,
-      "color_sensitivity_off_contact": 0.13166563465808614,
-      "color_sensitivity_with_a_collider_sample": 0.4739276024629198
+      "color_sensitivity_on_contact": 0.8718500512676246,
+      "color_sensitivity_off_contact": 0.1281499487323751,
+      "color_sensitivity_with_a_collider_sample": 0.8957200793541252
     },
     {
       "world": "modern_house_with_lush_landscaping",
@@ -347,9 +347,9 @@
       "source": "World Labs public Marble example export",
       "splats_used": 40000,
       "contact_tolerance": 0.15,
-      "color_sensitivity_on_contact": 0.7730802369762341,
-      "color_sensitivity_off_contact": 0.22691976302376457,
-      "color_sensitivity_with_a_collider_sample": 0.2236405714847603
+      "color_sensitivity_on_contact": 0.7722823381357384,
+      "color_sensitivity_off_contact": 0.22771766186426115,
+      "color_sensitivity_with_a_collider_sample": 0.819328636211934
     },
     {
       "world": "narrow_european_cobblestone_lane",
@@ -357,9 +357,9 @@
       "source": "World Labs public Marble example export",
       "splats_used": 40000,
       "contact_tolerance": 0.15,
-      "color_sensitivity_on_contact": 0.7453134892851319,
-      "color_sensitivity_off_contact": 0.25468651071486786,
-      "color_sensitivity_with_a_collider_sample": 0.8239942291254684
+      "color_sensitivity_on_contact": 0.751092324510229,
+      "color_sensitivity_off_contact": 0.24890767548977083,
+      "color_sensitivity_with_a_collider_sample": 0.9562485222027038
     }
   ]
 }

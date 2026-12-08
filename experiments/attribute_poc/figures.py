@@ -93,6 +93,7 @@ def main():
         view = render(scene, rotation, translation, k, WIDTH, HEIGHT)
         positions, faces, _mass, _friction = read_collider(glb)
         collision = collider_depth(positions, faces, rotation, translation, k, WIDTH, HEIGHT)
+        collision_full = collider_depth(positions, faces, rotation, translation, k, WIDTH, HEIGHT, max_triangles=None)
         scaled = render(_scaled(scene), rotation, translation, k, WIDTH, HEIGHT)
         slug = name.replace("_", "-")
         write_png(OUT / f"{slug}-picture.png", _rgb(view["image"]))
@@ -100,7 +101,7 @@ def main():
         write_png(OUT / f"{slug}-gap.png", _gap_rgb(view["depth_median"], collision, view["alpha"]))
         write_png(OUT / f"{slug}-gap-scaled.png", _gap_rgb(scaled["depth_median"], collision, scaled["alpha"]))
         on_contact, tested, _fractions = classify_scene(
-            scene, collision, rotation, translation, k, WIDTH, HEIGHT, view["illum"],
+            scene, collision_full, rotation, translation, k, WIDTH, HEIGHT, view["illum"],
         )
         blank = np.full_like(view["image"], 0.93)
         contact_image = render(_masked(scene, on_contact), rotation, translation, k, WIDTH, HEIGHT)["image"] if on_contact.any() else blank

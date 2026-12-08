@@ -19,6 +19,24 @@ WIDTH, HEIGHT, FOV = 160, 120, 65.0
 CONTACT_TOLERANCE = 0.15
 
 
+def composite(colors, alphas):
+    """Front-to-back alpha blend. Returns the pixel and each primitive's weight.
+
+    The weight is d(image)/d(color). A primitive with alpha 0 drops out of the
+    product. A primitive with color 0 and positive alpha still blocks what is
+    behind it.
+    """
+    image = 0.0
+    transmittance = 1.0
+    weights = []
+    for color, alpha in zip(colors, alphas):
+        weight = alpha * transmittance
+        image += weight * color
+        weights.append(weight)
+        transmittance *= 1.0 - alpha
+    return image, weights
+
+
 def _fractions(illumination, tested, on_contact):
     tested_illum = float(illumination[tested].sum())
     total = float(illumination.sum()) + 1e-12
@@ -55,7 +73,7 @@ def measure_primitives(n=40000):
         scene = _subset(read_spz(spz), n=n)
         view = render(scene, rotation, translation, k, WIDTH, HEIGHT)
         positions, faces, _mass, _friction = read_collider(collider_path(name))
-        collision = collider_depth(positions, faces, rotation, translation, k, WIDTH, HEIGHT)
+        collision = collider_depth(positions, faces, rotation, translation, k, WIDTH, HEIGHT, max_triangles=None)
         _on, _tested, fractions = classify_scene(
             scene, collision, rotation, translation, k, WIDTH, HEIGHT, view["illum"],
         )
