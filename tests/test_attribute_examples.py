@@ -1,6 +1,7 @@
 from wmt.attribute_survey import push_family, survey, wrong_friction_model
 from wmt.resolution import spike_test
 from wmt.export_surface import exports_available, measure_exports
+from wmt.splat_attribute import measure_primitives
 from wmt.world_example import available, measure_all
 
 
@@ -92,3 +93,13 @@ def test_marble_exports_yield_a_contact_depth_and_leave_scale_free():
         assert row["gap_when_appearance_scaled"] > 5.0 * row["appearance_to_contact_gap"]
         assert row["scale_change_from_another_angle_at_the_same_point"] < 1e-5
         assert 0.0 < row["contact_seen_by_one_photo"] < 0.6
+
+
+def test_color_sensitivity_is_not_the_same_as_a_contact_attribute():
+    if not exports_available():
+        return
+    rows = measure_primitives(n=20000)
+    assert rows
+    for row in rows:
+        assert row["color_sensitivity_on_contact"] > 0.5
+        assert row["color_sensitivity_with_a_collider_sample"] < 0.95

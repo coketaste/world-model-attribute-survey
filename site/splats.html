@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splats · world-model-attribute-survey</title>
+<meta name="description" content="Gaussian splatting carries color and geometry on one primitive. On five World Labs exports, most color sensitivity has no contact measurement, and where the collider is seen the color sits on that surface.">
+<meta property="og:title" content="Splats · world-model-attribute-survey">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/figures.css">
+<script src="assets/viz.js"></script>
+<script src="assets/icons.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+<section class="hero" style="padding-bottom:8px">
+  <p class="eyebrow">Example · Gaussian splatting</p>
+  <h1>Color on a Gaussian is not yet a physical attribute</h1>
+  <p class="lede">Marble exports a world as anisotropic Gaussians. That is the representation Kerbl, Kopanas, Leimkühler, and Drettakis introduced for real-time radiance fields: a center, a scale, an orientation, an opacity, and a color. Gauss-FWI uses the same primitive for a different amplitude, a velocity perturbation, and updates it with the adjoint of the wave equation. The practice worth borrowing is to keep those two amplitudes apart.</p>
+</section>
+<aside class="glance" aria-label="At a glance">
+  <div><div class="glance-label">Where the collider is sampled</div><p>75–87% of the color sensitivity lies within 0.15 export units of the contact surface. The picture and the physical surface share those primitives.</p></div>
+  <div><div class="glance-label">Over the whole picture</div><p>On four of the five exports, only 22–47% of the color sensitivity has a collider sample at all. The lane is the exception, at 82%. The rest of the update is appearance with no contact measurement.</p></div>
+</aside>
+
+<h2>What the publications already do</h2>
+<div class="grid g2">
+  <div class="card"><h3>Generation</h3><p class="small">3D Gaussian splatting densifies the set of primitives from the image gradient, splitting and cloning Gaussians so the picture improves. The amplitude being fit is color. <a href="https://arxiv.org/abs/2308.04079">Kerbl et al., 2023</a>.</p></div>
+  <div class="card"><h3>Full-waveform inversion</h3><p class="small">Gauss-FWI lets the same primitives move onto interfaces and stretch along layers. New primitives are inserted at zero amplitude, so they do not change the current velocity, and only where the waveform gradient asks for detail. The update is the adjoint state, combined with frequency continuation. <a href="https://arxiv.org/abs/2611.34441">Yang et al., 2026</a>.</p></div>
+</div>
+<p>Fichtner and Trampert (2011) separate a sensitivity diagonal from the resolution of a parameter. The color illumination used here, the sum of squared blending weights, is that diagonal for appearance. An earlier page found it ties plain visibility. It does not say whether the primitive carries a contact surface, a mass, or a wave speed. Graphics papers that do attach a simulator to Gaussians, such as <a href="https://arxiv.org/abs/2311.12198">PhysGaussian</a> and <a href="https://arxiv.org/abs/2404.13026">PhysDreamer</a>, still need a measurement that can see the physical amplitude. The picture is not that measurement.</p>
+
+<h2>Five World Labs examples</h2>
+<p>Each row uses the public Marble splat and its collider. A primitive is counted as contact when it paints a pixel where the collider was rasterized and its depth is within 0.15 of that surface. Fractions of color sensitivity are in <code>results/attribute_poc.json</code> under <code>primitives</code>.</p>
+<div class="card tablewrap"><table>
+<thead><tr><th>World Labs export</th><th>On the contact surface, given a collider sample</th><th>Off that surface, given a sample</th><th>Share of all color sensitivity with a collider sample</th></tr></thead>
+<tbody>
+<tr><td>Rustic kitchen</td><td>87%</td><td>13%</td><td>33%</td></tr>
+<tr><td>Warm kitchen</td><td>82%</td><td>18%</td><td>33%</td></tr>
+<tr><td>Library</td><td>87%</td><td>13%</td><td>47%</td></tr>
+<tr><td>Modern house</td><td>77%</td><td>23%</td><td>22%</td></tr>
+<tr><td>Cobblestone lane</td><td>75%</td><td>25%</td><td>82%</td></tr>
+</tbody>
+</table></div>
+
+<h2>The primitives that paint the picture</h2>
+<p>The left image is only the Gaussians that lie on the collider. The right image is only the Gaussians that fall on a measured collider pixel and sit farther than 0.15 from it. Where the right image is faint, the picture’s disagreement with the contact surface is a small part of the color. The larger gap is the color that never received a collider sample.</p>
+<div class="grid g2">
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-on-contact.png" alt="Rustic kitchen rendered from only the splats that lie on the collider."><figcaption><b>Rustic kitchen, on the contact surface.</b> 87% of the sampled color sensitivity.<span class="src">Derived from the public Marble export.</span></figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-off-contact.png" alt="Rustic kitchen rendered from splats that miss the collider by more than the tolerance."><figcaption><b>Rustic kitchen, off the contact surface.</b> 13% of the sampled color sensitivity.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-on-contact.png" alt="Warm kitchen from splats on the collider."><figcaption><b>Warm kitchen, on the contact surface.</b> 82%.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-off-contact.png" alt="Warm kitchen from splats off the collider."><figcaption><b>Warm kitchen, off the contact surface.</b> 18%.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-on-contact.png" alt="Library from splats on the collider."><figcaption><b>Library, on the contact surface.</b> 87%.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-off-contact.png" alt="Library from splats off the collider."><figcaption><b>Library, off the contact surface.</b> 13%.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-on-contact.png" alt="Modern house from splats on the collider."><figcaption><b>Modern house, on the contact surface.</b> 77%. Only 22% of all color sensitivity has a collider sample.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-off-contact.png" alt="Modern house from splats off the collider."><figcaption><b>Modern house, off the contact surface.</b> 23% of the sampled color.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-on-contact.png" alt="Cobblestone lane from splats on the collider."><figcaption><b>Cobblestone lane, on the contact surface.</b> 75%. Here 82% of the color sensitivity has a collider sample.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-off-contact.png" alt="Cobblestone lane from splats off the collider."><figcaption><b>Cobblestone lane, off the contact surface.</b> 25% of the sampled color.</figcaption></figure>
+</div>
+
+<h2>The practice this suggests</h2>
+<div class="callout"><strong>Give a new Gaussian a physical amplitude of zero until a measurement asks for one.</strong> Densify from the picture, as 3D Gaussian splatting does, when the goal is appearance. When the same primitive is meant to carry mass, friction, or a wave speed, follow Gauss-FWI: insert the finer primitive at zero physical amplitude, and let a contact experiment or a recorded wave set that amplitude. On these exports the collider is that second measurement, and it covers only part of the color. A wave equation belongs here only if a wave is recorded. The splat file does not contain one.</div>
+<p class="small muted">40,000 splats, seed 0, for the table. The figures use the full 500,000-splat export. Tolerance 0.15 export units. Script: <code>src/wmt/splat_attribute.py</code>.</p>
+<footer><p><a href="experiments.html">← Examples</a></p></footer>
+</main>
+<script>V.nav("splats.html");</script>
+</body>
+</html>

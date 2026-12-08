@@ -5,6 +5,7 @@ from pathlib import Path
 from wmt.attribute_survey import G, push, push_family, survey, wrong_friction_model
 from wmt.resolution import spike_test
 from wmt.export_surface import exports_available, measure_exports
+from wmt.splat_attribute import measure_primitives
 from wmt.world_example import available, measure_all
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,6 +35,7 @@ def main():
     }
     payload["worlds"] = measure_all() if available() else []
     payload["exports"] = measure_exports() if exports_available() else []
+    payload["primitives"] = measure_primitives() if exports_available() else []
     out = ROOT / "results" / "attribute_poc.json"
     out.write_text(json.dumps(payload, indent=2) + "\n")
     print(out)

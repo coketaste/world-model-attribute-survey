@@ -14,6 +14,7 @@ import numpy as np
 from wmt.export_surface import collider_depth, collider_path, read_collider
 from wmt.raster import intrinsics, render, yaw_camera
 from wmt.spz_io import read_spz
+from wmt.splat_attribute import classify_scene
 from wmt.world_example import DATA, WORLDS, _scaled, _subset
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -70,6 +71,14 @@ def _gap_rgb(visual, collision, alpha):
     return _ramp(gap, both, 0.0, 1.0)
 
 
+def _masked(scene, mask):
+    count = len(scene["centers"])
+    return {
+        key: (value[mask] if isinstance(value, np.ndarray) and len(value) == count else value)
+        for key, value in scene.items()
+    }
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rotation, translation = yaw_camera(0)
@@ -90,6 +99,14 @@ def main():
         write_png(OUT / f"{slug}-collider.png", _depth_rgb(collision, np.isfinite(collision)))
         write_png(OUT / f"{slug}-gap.png", _gap_rgb(view["depth_median"], collision, view["alpha"]))
         write_png(OUT / f"{slug}-gap-scaled.png", _gap_rgb(scaled["depth_median"], collision, scaled["alpha"]))
+        on_contact, tested, _fractions = classify_scene(
+            scene, collision, rotation, translation, k, WIDTH, HEIGHT, view["illum"],
+        )
+        blank = np.full_like(view["image"], 0.93)
+        contact_image = render(_masked(scene, on_contact), rotation, translation, k, WIDTH, HEIGHT)["image"] if on_contact.any() else blank
+        off_image = render(_masked(scene, tested & ~on_contact), rotation, translation, k, WIDTH, HEIGHT)["image"] if (tested & ~on_contact).any() else blank
+        write_png(OUT / f"{slug}-on-contact.png", _rgb(contact_image))
+        write_png(OUT / f"{slug}-off-contact.png", _rgb(off_image))
         print(label, "->", slug)
 
 

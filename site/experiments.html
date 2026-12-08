@@ -25,12 +25,12 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Examples</p>
   <h1>All examples</h1>
-  <p class="lede">One list. The first three measure what a picture leaves free, on public example worlds, and which contact experiment would determine mass and friction. The other four test looser analogies. Each card uses the same layout.</p>
+  <p class="lede">One list. Resolution, survey, discrepancy, and the Gaussian primitive are measured on the public Marble exports. The other four test looser analogies. Each card uses the same layout.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
   <div><div class="glance-label">What you will find</div><p>One card per experiment: the question in plain words, how it was tested, and what came out, with a link to the full page.</p></div>
-  <div><div class="glance-label">Key takeaway</div><p>Seven examples, one list. The first three have known answers. Scale is measured on public example worlds. Mass and friction are a rigid-body calculation. The other four record where a looser analogy stopped.</p></div>
+  <div><div class="glance-label">Key takeaway</div><p>Eight examples, one list. Four are measured on public Marble exports. The Gaussian one separates color from contact. The last four record where a looser analogy stopped.</p></div>
 </aside>
 
 <div class="grid g2" id="cards"></div>
@@ -55,6 +55,8 @@ const items = [
    res: "One photo sees 16–41% of the contact surface. 37–58% is behind the camera. Mass and friction are absent. A weight, a slide, or two pushes would be the survey that determines them.", badge: ["pass", "World Labs exports"], href: "survey.html", means: "Survey design on the acquisition World Labs actually shipped, plus the contact experiment the file does not contain." },
  { id: "Discrepancy", q: "Can the picture of a World Labs world fit while the contact surface is wrong?", how: "Scale only the splats by 25%. Leave the collider where the export put it. Compare the picture and the picture-to-collider gap.",
    res: "The picture change is zero on all five exports. The gap grows from about 0.04–0.06 to about 0.59–0.94. The collider is the tie the picture was not asked to match.", badge: ["pass", "World Labs exports"], href: "discrepancy.html", means: "Model discrepancy. A perfect visual fit is not evidence that the physical surface is right." },
+ { id: "Splats", q: "Does the color on a Gaussian also determine a physical attribute?", how: "The primitives in five Marble exports. Color sensitivity is the sum of squared blending weights. A primitive is on the contact surface when its depth is within 0.15 of the collider.",
+   res: "Where the collider is sampled, 75–87% of that color lies on the surface. Over the whole picture, only 22–47% of the color has a collider sample, except the lane at 82%.", badge: ["pass", "World Labs exports"], href: "splats.html", means: "The generation primitive can carry a physical amplitude, as Gauss-FWI does for velocity. On these exports the picture has not set one, except where the collider was actually measured." },
  { id: "Illumination", q: "Can we tell which parts of a generated 3D world the photo actually constrains?", how: "A public example 3D world plays the truth. A stand-in generator rebuilds it from one rendered photo, and every splat is graded against the truth.",
    res: `The seismic-style illumination score is practically equal to plain visibility (AUROC ${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}) and beats an in-frame test (${f.n(D.wp0.pooled.frustum, 3)}) in 12 of 12 cases.`, badge: ["mixed", "Matches a simple baseline"], href: "illumination.html", means: "The value is the framing (shadow zones, tiers), not a better score." },
  { id: "Robots", q: "Does a trust map keep a simulated robot safer?", how: "A 2D robot plans inside the generated world, then drives the same path in the true world; collisions and falls are counted.",
@@ -128,7 +130,9 @@ const THUMBS = { Illumination: thumbIllumination, Robots: thumbRobots, Shadows: 
   Survey: () => thumb("Three measurements: a weight, a slide, and a push.",
     U.rect(30, 50, 36, 10, "f-ink2", 2), U.rect(36, 30, 24, 20, "f-o3", 3), U.rect(110, 58, 40, 6, "f-s1", 2), U.arrow(160, 40, 160, 58, "s-ink2 mid round", "f-ink2", 4), U.rect(148, 58, 24, 16, "f-o3", 3)),
   Discrepancy: () => thumb("One fitted acceleration matches, and a second force does not.",
-    U.pl("30,70 70,40 120,40", "s-s3 thick round nofill"), U.pl("30,70 90,55 160,20", "s-s2 thick round nofill dash")) };
+    U.pl("30,70 70,40 120,40", "s-s3 thick round nofill"), U.pl("30,70 90,55 160,20", "s-s2 thick round nofill dash")),
+  Splats: () => thumb("Two kinds of Gaussian: one on the contact surface, one that only carries color.",
+    U.circ(70, 48, 16, "f-s3"), U.circ(130, 40, 10, "f-o3"), U.circ(150, 62, 7, "f-o1")) };
 
 const cards = document.getElementById("cards");
 items.forEach((i) => cards.append(E("a", { class: "card link idea", href: i.href },

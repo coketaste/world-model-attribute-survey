@@ -6,7 +6,7 @@ const path = require("path"), fs = require("fs");
 const SITE = path.resolve(__dirname, "..", "site");
 (async () => {
   let bad = 0;
-  for (const page of ["index", "chances", "resolution", "survey", "discrepancy", "compare", "ideas", "geophysics", "salt", "experiments", "illumination", "robots", "shadows", "alignment", "literature", "method"]) {
+  for (const page of ["index", "chances", "resolution", "survey", "discrepancy", "splats", "compare", "ideas", "geophysics", "salt", "experiments", "illumination", "robots", "shadows", "alignment", "literature", "method"]) {
     const errors = [];
     const vc = new VirtualConsole();
     vc.on("jsdomError", (e) => errors.push("jsdomError: " + (e.detail && e.detail.stack ? e.detail.stack.split("\n").slice(0, 3).join(" | ") : e.message)));
