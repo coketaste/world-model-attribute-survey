@@ -123,7 +123,17 @@
     mount.className = "nav";
     mount.append(el("div", { class: "wrap" }, el("a", { class: "brand", href: "index.html" }, "world-model-attribute-survey"),
       ...PAGES.map(([h, l]) => el("a", { class: "link", href: h, "aria-current": h === current ? "page" : ((h === "experiments.html" && inExp) || (h === "compare.html" && inBg) ? "true" : null) }, l)), el("span", { class: "spacer" }), btn));
-    if (inExp) mount.append(el("nav", { class: "subnav", "aria-label": "Examples" }, el("div", { class: "wrap" }, ...EXPERIMENTS.map(([h, l]) => el("a", { href: h, "aria-current": h === here || h === current ? "page" : null }, l)))));
+    if (inExp) {
+      const earlier = new Set(["illumination.html", "robots.html", "shadows.html", "alignment.html"]);
+      mount.append(el("nav", { class: "subnav", "aria-label": "Examples" }, el("div", { class: "wrap" }, ...EXPERIMENTS.flatMap(([h, l]) => [
+        h === "illumination.html" ? el("span", { class: "subsep" }, "Earlier") : null,
+        el("a", { href: h, "aria-current": h === here || h === current ? "page" : null }, l),
+      ]))));
+    }
+    if (current === "studies.html") {
+      const jumps = [["#velocity", "1 Kinematics"], ["#imaging", "2 Resolution"], ["#crosstalk", "3 Cross-talk"], ["#fwi", "4 Wave inversion"]];
+      mount.append(el("nav", { class: "subnav", "aria-label": "Studies" }, el("div", { class: "wrap" }, ...jumps.map(([h, l]) => el("a", { href: h }, l)))));
+    }
     if (inGeo) mount.append(el("nav", { class: "subnav", "aria-label": "Geophysics" }, el("div", { class: "wrap" }, ...GEOPHYSICS.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
     if (inBg) mount.append(el("nav", { class: "subnav", "aria-label": "Background" }, el("div", { class: "wrap" }, ...BACKGROUND.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));
     // Anchor targets must clear both navigation rows, including touch layouts.
