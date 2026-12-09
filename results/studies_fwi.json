@@ -1,0 +1,97 @@
+{
+  "world": "rustic_kitchen_with_natural_light",
+  "source": "World Labs public Marble example collider, sliced; the recording is simulated",
+  "assumptions": {
+    "units": "one export unit taken as one meter (the Study 1 tie)",
+    "physics": "2D constant-density acoustics, air 343 m/s, solid cells 1000 m/s",
+    "inverse_crime": "the same solver makes and inverts the data; 1% Gaussian noise added"
+  },
+  "slice_height": 0.3,
+  "grid": [
+    103,
+    205
+  ],
+  "dx": 0.04,
+  "sources": 4,
+  "receivers": 23,
+  "bands_hz": [
+    150.0,
+    300.0
+  ],
+  "basis": 490,
+  "target": {
+    "center": [
+      0.5,
+      -0.8
+    ],
+    "size": 0.3,
+    "velocity": 600.0
+  },
+  "gradient_check": [
+    {
+      "finite_difference": 0.034023160193258906,
+      "adjoint": 0.034029776910041304,
+      "relative_error": 0.00019447684297442972
+    },
+    {
+      "finite_difference": -0.036281300896878754,
+      "adjoint": -0.036279505233967474,
+      "relative_error": 4.94927928958243e-05
+    },
+    {
+      "finite_difference": 0.0667091874350767,
+      "adjoint": 0.06670605933966976,
+      "relative_error": 4.6891523150116654e-05
+    }
+  ],
+  "tied": {
+    "history": [
+      {
+        "f0_hz": 150.0,
+        "iterations": 30,
+        "start_misfit_over_data_energy": 0.004712744888198843,
+        "final_misfit_over_data_energy": 0.00010963651544424208
+      },
+      {
+        "f0_hz": 300.0,
+        "iterations": 30,
+        "start_misfit_over_data_energy": 0.0026392575096265097,
+        "final_misfit_over_data_energy": 0.00022483333536428977
+      }
+    ],
+    "peak_at": [
+      0.5,
+      -0.8199999999999994
+    ],
+    "peak_distance_to_target": 0.01999999999999935,
+    "mean_dv_in_target": 129.21808992625438,
+    "true_dv_in_target": 257.0,
+    "mean_abs_dv_outside_target": 2.306762584613411
+  },
+  "wrong_scale": {
+    "scale": 1.25,
+    "history": [
+      {
+        "f0_hz": 150.0,
+        "iterations": 30,
+        "start_misfit_over_data_energy": 0.1534041122519271,
+        "final_misfit_over_data_energy": 0.03728853778918073
+      },
+      {
+        "f0_hz": 300.0,
+        "iterations": 30,
+        "start_misfit_over_data_energy": 0.45132113995817125,
+        "final_misfit_over_data_energy": 0.23529783585558606
+      }
+    ],
+    "peak_at": [
+      -0.30000000000000004,
+      2.66
+    ],
+    "peak_distance_to_target": 3.5512814588539725,
+    "mean_dv_in_target": 143.82919222321695,
+    "true_dv_in_target": 257.0,
+    "mean_abs_dv_outside_target": 86.98472818747193
+  },
+  "seconds": 36.71929597854614
+}

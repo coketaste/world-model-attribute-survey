@@ -1,0 +1,265 @@
+{
+  "source": "World Labs public Marble example colliders; the pushes are simulated",
+  "assumptions": {
+    "units": "one export unit taken as one meter (the Study 1 tie)",
+    "gravity": "truth is normal to the fitted floor; the export y axis is the camera's down",
+    "noise": "acceleration 0.05 m/s^2, weight 0.5 N"
+  },
+  "floors": [
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "has_mass": false,
+      "has_friction": false,
+      "a": -0.0058071695142308056,
+      "b": -0.04338003092258902,
+      "c": 1.043665486373694,
+      "triangles": 2419,
+      "rms": 0.004339248042983252,
+      "rise_along_z_deg": 2.4839353558594364,
+      "tilt_deg": 2.5060650415680965
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "has_mass": false,
+      "has_friction": false,
+      "a": -0.003894628189209773,
+      "b": -0.006953132472512835,
+      "c": 0.9655354760670228,
+      "triangles": 4444,
+      "rms": 0.0031638107520330894,
+      "rise_along_z_deg": 0.3983787251403699,
+      "tilt_deg": 0.4566135399768133
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "has_mass": false,
+      "has_friction": false,
+      "a": -0.0008243012075988919,
+      "b": -0.001729207001209876,
+      "c": 0.7503641142417513,
+      "triangles": 544,
+      "rms": 0.0025534774230711035,
+      "rise_along_z_deg": 0.0990761643227875,
+      "tilt_deg": 0.10975724581229847
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "has_mass": false,
+      "has_friction": false,
+      "a": -0.001432761485271026,
+      "b": -0.00840070100485002,
+      "c": 0.7656455021904562,
+      "triangles": 282,
+      "rms": 0.0009427042502746164,
+      "rise_along_z_deg": 0.48131339036180837,
+      "tilt_deg": 0.48826314555668004
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "has_mass": false,
+      "has_friction": false,
+      "a": 0.0017356585323460283,
+      "b": 0.0008391143727229482,
+      "c": 0.6139801991724865,
+      "triangles": 172,
+      "rms": 0.0035744821087386673,
+      "rise_along_z_deg": -0.04807770080175094,
+      "tilt_deg": 0.1104577969260136
+    }
+  ],
+  "world": "rustic_kitchen_with_natural_light",
+  "truth": {
+    "m": 2.0,
+    "mu": 0.4,
+    "theta": 0.0
+  },
+  "task": {
+    "F": 15.0,
+    "T": 0.5,
+    "start_z": 0.6,
+    "free_run": 2.66,
+    "slice_height": 0.9176374678201406,
+    "allowed_stop": 2.5100000000000002,
+    "true_stop": 0.8543577981651375
+  },
+  "designs": {
+    "one push": {
+      "singular_values": [
+        281.9377236164969,
+        0.0,
+        0.0
+      ],
+      "rank": 1,
+      "null_vectors": [
+        [
+          -0.695898361812123,
+          0.5886720644487418,
+          -0.41132793555125824
+        ],
+        [
+          -0.695898361812123,
+          -0.41132793555125824,
+          0.5886720644487418
+        ]
+      ],
+      "stop_moves_along_null_forward": [
+        0.1263098984245339,
+        0.12630989836902276
+      ],
+      "stop_moves_along_null_backward": [
+        -3.558895946170952,
+        5.4003930445798725
+      ]
+    },
+    "two pushes": {
+      "singular_values": [
+        406.5875966782422,
+        34.12163863221659,
+        0.0
+      ],
+      "rank": 2,
+      "null_vectors": [
+        [
+          -9.727581279572465e-17,
+          -0.7071067811865476,
+          0.7071067811865475
+        ]
+      ],
+      "stop_moves_along_null_forward": [
+        -3.925190341334147e-11
+      ],
+      "stop_moves_along_null_backward": [
+        6.3351739999698875
+      ]
+    },
+    "push and weigh": {
+      "singular_values": [
+        281.95929476896254,
+        19.307524218104433,
+        0.0
+      ],
+      "rank": 2,
+      "null_vectors": [
+        [
+          -9.727581279572465e-17,
+          -0.7071067811865476,
+          0.7071067811865475
+        ]
+      ],
+      "stop_moves_along_null_forward": [
+        -3.925190341334147e-11
+      ],
+      "stop_moves_along_null_backward": [
+        6.3351739999698875
+      ]
+    },
+    "push, then release": {
+      "singular_values": [
+        394.00241991272713,
+        35.211547810466286,
+        0.0
+      ],
+      "rank": 2,
+      "null_vectors": [
+        [
+          -9.727581279572465e-17,
+          -0.7071067811865476,
+          0.7071067811865475
+        ]
+      ],
+      "stop_moves_along_null_forward": [
+        -3.925190341334147e-11
+      ],
+      "stop_moves_along_null_backward": [
+        6.3351739999698875
+      ]
+    },
+    "push and release, both ways": {
+      "singular_values": [
+        394.00241991272713,
+        277.4687009344324,
+        35.21154781046628
+      ],
+      "rank": 3,
+      "std": {
+        "m": 0.02828427124853268,
+        "mu": 0.0036040100978319226,
+        "theta": 0.0036040100978319213
+      },
+      "correlation": [
+        [
+          1.0,
+          -0.5000000000000004,
+          -0.49999999999999956
+        ],
+        [
+          -0.49999999999999994,
+          0.9999999999999999,
+          -2.2204460492503128e-16
+        ],
+        [
+          -0.5000000000000001,
+          4.356515148744289e-16,
+          1.0000000000000002
+        ]
+      ],
+      "stop_std_forward": 0.026709988861273633,
+      "stop_std_backward": 0.04383825999163335
+    }
+  },
+  "one_push_family": {
+    "mass": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0,
+      9.0
+    ],
+    "mu": [
+      0.9096839959225279,
+      0.4,
+      0.2301053346924907,
+      0.14515800203873602,
+      0.09418960244648321,
+      0.060210669384981354,
+      0.035940002912480014,
+      0.017737003058104012,
+      0.00357911428247824
+    ],
+    "stop": [
+      1.2766136261766026,
+      0.8543577981651375,
+      0.7593768458357941,
+      0.7656688904494379,
+      0.842532467532467,
+      1.0101580135440171,
+      1.360123871266495,
+      2.291217672413788,
+      9.68090717299566
+    ],
+    "fraction_that_hit": 0.13253012048192772,
+    "stop_range": [
+      0.752941361986954,
+      30.124223602483582
+    ]
+  },
+  "export_axis_as_gravity": {
+    "theta_deg": 2.4839353558594364,
+    "extra_acceleration": 0.42515825421527736,
+    "fit_m": 2.0000000000000004,
+    "fit_mu": 0.35699615759672737,
+    "predicted_stop": 0.854357798165137,
+    "stop_if_simulated_with_true_gravity": 1.070205416470357,
+    "predicted_backward_stop": 1.3500647474066334,
+    "true_backward_stop": 0.8543577981651375
+  }
+}

@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Studies · world-model-attribute-survey</title>
-<meta name="description" content="Four studies that use velocity-model building, imaging resolution, multi-parameter cross-talk, and full-waveform inversion on the problems World Labs has stated.">
+<meta name="description" content="Four studies that use velocity-model building, imaging resolution, multi-parameter cross-talk, and full-waveform inversion on the problems World Labs has stated, each with a proof of concept on public Marble exports.">
 <meta property="og:title" content="Studies · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/figures.css">
 <script src="assets/viz.js"></script>
 <script src="assets/icons.js"></script>
+<script src="assets/studies/data.js"></script>
 </head>
 <body>
 <div id="nav"></div>
@@ -18,137 +19,179 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">The research program</p>
   <h1>Four studies, in the order a velocity model is built</h1>
-  <p class="lede">Seismic imaging does not migrate reflections on a wrong velocity. Full-waveform inversion does not update a parameter the recording cannot see. The same order applies to a generated world. Tie the kinematic model, report which of it the cameras actually measured, separate parameters that trade off, and invert a wave only when a wave was recorded. The <a href="experiments.html">examples</a> are checks of pieces of this. They are not the studies.</p>
+  <p class="lede">Seismic imaging does not migrate reflections on a wrong velocity. Full-waveform inversion does not update a parameter the recording cannot see. The same order applies to a generated world. Tie the kinematic model, report which of it the cameras actually measured, separate parameters that trade off, and invert a wave only when a wave was recorded. Each study below has a proof of concept that runs on World Labs’ public Marble exports. The code is in <code>experiments/studies_poc/</code>, and every number on this page is read from <code>results/studies_*.json</code>.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">Already checked</div><p>Scale about the camera leaves the picture fixed. Picture depth and collider depth agree to about 0.04–0.06. A physical amplitude absent from the blend has derivative zero.</p></div>
-  <div><div class="glance-label">Not yet a result</div><p>A support mask against the cameras that built the world, the effect of the scale gauge on a robot’s success, an identifiability card for one object in the room, and a wave inversion on a tied mesh.</p></div>
+  <div><div class="glance-label">What the proofs of concept show</div><p>A camera baseline fixes the export’s scale, to about 0.25–2.6% at 40 cm when the room and the export differ. Splat color resolution is lost to cross-talk on edges, and more cameras recover it. Reversing a push separates friction from the gravity angle. A tied mesh lets a waveform inversion find an object the mesh lacks. A mesh scaled by 1.25 does not.</p></div>
+  <div><div class="glance-label">What they do not show</div><p>Each recording is simulated from the export. No real second photograph, no real push, and no real room impulse response was used. The studies prove the methods and the survey designs are feasible on real generated geometry. They are not yet results about the real rooms.</p></div>
 </aside>
-<div id="evidence"></div>
+<nav class="card" aria-label="Studies on this page"><p class="small"><a href="#velocity">1. Velocity building</a> · <a href="#imaging">2. Imaging resolution</a> · <a href="#crosstalk">3. Cross-talk</a> · <a href="#fwi">4. Waveform inversion</a> · <a href="#limits">Limits</a></p></nav>
+
 <h2>The five public exports</h2>
-<p>These are the rooms the checks were measured on. They are derived views of World Labs’ public Marble examples. The source splat and collider files are not in this site.</p>
+<p>These are the rooms the studies run on. They are derived views of World Labs’ public Marble examples. The source splat and collider files are not in this site.</p>
 <div class="grid g3">
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="Rustic kitchen, a rendered view across a counter toward a stove and a window."><figcaption><b>Rustic kitchen.</b></figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="Rustic kitchen, a rendered view across a counter toward a stove and a window."><figcaption><b>Rustic kitchen.</b> Studies 2, 3 and 4.</figcaption></figure>
 <figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-picture.png" alt="Warm kitchen, a rendered interior."><figcaption><b>Warm kitchen.</b></figcaption></figure>
 <figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-picture.png" alt="Library with bookshelves and a fireplace."><figcaption><b>Library.</b></figcaption></figure>
 <figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-picture.png" alt="Modern house entrance at dusk."><figcaption><b>Modern house.</b></figcaption></figure>
 <figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-picture.png" alt="Narrow cobblestone lane."><figcaption><b>Cobblestone lane.</b></figcaption></figure>
 </div>
 
-<h2 id="velocity">1. Velocity-model building: kinematics before appearance</h2>
-<p>In exploration seismology the smooth velocity is estimated before the reflections are migrated. A wrong background puts the image in the wrong place even when the reflections look geological. Virieux and Operto (2009) put long wavelengths first. World Labs’ taxonomy post names the same failure for a generated world: geometry can look correct while the scale is wrong or the mesh self-intersects, and then the physics is nonsense.</p>
-<div class="card"><p><code>x ↦ λx, &nbsp; s ↦ λs &nbsp; about the camera leaves every angle unchanged, so ∂I/∂λ = 0.</code></p>
-<p class="small">This is the projective gauge, checked on five public Marble exports: the picture change under λ = 1.25 is zero. It is not a discovery. The measurement beside it is that the picture depth and the collider depth agree to about 0.04–0.06 in export coordinates, and the files contain no metric scale factor. Those depths are the kinematic model. They are not yet meters.</p></div>
-<div class="grid g2">
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="The rustic kitchen as the splats paint it."><figcaption><b>Picture.</b> Appearance. Scaling it 25% about the camera does not move this view.<span class="src">Rustic kitchen export.</span></figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-collider.png" alt="Collider depth of the same kitchen. Near is blue, far is yellow."><figcaption><b>Collider depth.</b> The kinematic surface. Median depth 2.53, against 2.61 in the picture.<span class="src">Same camera. Blue is near, yellow is far.</span></figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-gap.png" alt="Small gap between picture and collider, mostly blue."><figcaption><b>Gap as shipped.</b> About 0.04. The two surfaces already agree.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-gap-scaled.png" alt="Large gap after scaling only the splats, mostly yellow."><figcaption><b>Gap after the gauge.</b> About 0.71. The picture did not change. The collider was not scaled.</figcaption></figure>
-</div>
-<div id="gauge"></div>
-<p>The study is the gate between stages. Accept appearance, and any physical amplitude hung on it, only after the kinematic model has been tied by a measurement the picture does not contain: a known length, or a second camera with a measured baseline. The <a href="resolution.html">resolution</a> and <a href="discrepancy.html">discrepancy</a> pages are the check that the gate is necessary. The study is retired if a shipped scale factor is already constrained by such a tie, rather than left at 1.0.</p>
-
-<h2 id="imaging">2. Imaging resolution: what the survey actually illuminated</h2>
-<p>A migrated section is not equally measured everywhere. Illumination is where rays contributed. Resolution is how a local change in the model appears in the data. Fichtner and Trampert (2011) show that the diagonal of a sensitivity matrix is not that resolution. World Labs’ own guide says parts the cameras never see, behind doors, around walls, up a staircase, are filled in plausibly and will not match a real floor plan of those places.</p>
-<div class="card"><p><code>Hᵢᵢ = Σₚ wᵢ(p)², &nbsp; wᵢ = αᵢ ∏_{j in front} (1 − αⱼ)</code></p>
-<p class="small">Hᵢᵢ is the color weight of Gaussian i. It is large where that primitive paints the picture. On the five exports, with every collider triangle included, 82–100% of this weight meets a collider pixel, and 75–90% of that part lies within 0.15 of the contact surface. So the appearance and the contact mesh mostly share primitives where both were sampled. Hᵢᵢ still says nothing about a parameter the renderer does not read. The <a href="splats.html">splat</a> page has the identity ∂I/∂aᵢ = 0.</p></div>
-<div class="grid g2">
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-on-contact.png" alt="Kitchen rebuilt from Gaussians whose centers lie on the collider."><figcaption><b>On the contact surface.</b> 90% of the kitchen’s color that meets the collider.<span class="src">Centers within 0.15 of the mesh.</span></figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-off-contact.png" alt="Thin remainder of the kitchen from Gaussians off the collider."><figcaption><b>Off the contact surface.</b> 10%. The picture’s disagreement with the mesh is the faint part.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-on-contact.png" alt="Library from Gaussians on the collider."><figcaption><b>Library, on the surface.</b> 87% of the sampled color.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-off-contact.png" alt="Library from Gaussians off the collider."><figcaption><b>Library, off the surface.</b> 13%.</figcaption></figure>
-</div>
-<p>The study is a support mask on an export: primitives with Hᵢᵢ above a threshold on the views that built the world, against primitives whose removal leaves those views unchanged. The public examples do not include those input cameras, only the export and, for four of them, a panorama, so the mask cannot be finished from the files alone. A published depth confidence retires the study if it already ranks the same primitives. Another illumination score does not. This notebook already found that such a score ties plain visibility.</p>
-
-<h2 id="crosstalk">3. Multi-parameter cross-talk: mass and friction</h2>
-<p>Full-waveform inversion often cannot update velocity and a second parameter, density or impedance, from one offset. The Hessian has a large off-diagonal, and the survey has to be redesigned to shrink it. World Labs’ real-to-sim post states the same kind of uncertainty for an object: shape, weight, and friction may all be uncertain. Estimators that fit those numbers from video already exist. The missing report is the rank of the actions in hand.</p>
-<div class="card"><p><code>a = F/m − μ g</code></p>
-<p class="small">One push is one scalar. The pairs (m, μ) that match it form a curve. For a 2 kg body with friction 0.4 and a 10 N push, that curve runs to 9.29 kg with friction 0. A second force, a weight, or a slide cuts it to a point. The <a href="survey.html">survey</a> page is this template. It is not yet a result about an object in a Marble room.</p></div>
-<div id="curve"></div>
+<h2 id="velocity">1. Velocity-model building: tie the scale before anything physical</h2>
+<p>In exploration seismology the smooth velocity is estimated before the reflections are migrated. A wrong background puts the image in the wrong place even when the reflections look geological (Virieux and Operto 2009). World Labs’ taxonomy post names the same failure for a generated world: geometry can look correct while the scale is wrong, and then the physics is nonsense. A Marble export has no metric scale factor, and scaling it about the camera leaves every pixel unchanged.</p>
+<h3>Proof of concept: a scale scan</h3>
+<div class="card"><p><code>x ↦ λx about the camera ⇒ ∂I/∂λ = 0. &nbsp; Export = k units per meter. A camera moved b meters sits at k·b units.</code></p>
+<p><code>J(k) = ⟨ (I(k·b) − I_rec)² ⟩, &nbsp; σ_k = σ_noise / √( Σ_p (∂I/∂k)² )</code></p>
+<p class="small">This is a velocity scan. Each trial k predicts the second view, the way each trial velocity predicts a moveout curve, and the minimum of the misfit picks k. With b = 0 every trial gives the same picture, so J is flat: the gauge. The recorded view is rendered from the export at a hidden k = 0.8. In a second test it comes from a copy of the export with independent errors of 0.02 units in every splat position and 0.05 in every color, standing in for a real room that the generator matched only approximately.</p></div>
+<div id="s1-scan"></div>
+<div id="s1-error"></div>
 <div class="grid g3">
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="The kitchen a robot would see. It contains no mass and no friction."><figcaption><b>The room.</b> Shape is in the export. Weight and friction are not.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-picture.png" alt="The modern house. One photograph of a scene with no recorded push."><figcaption><b>Another room.</b> The same absence. The curve below is not measured here.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-collider.png" alt="Collider depth of the lane, the contact surface without a mass."><figcaption><b>Contact surface.</b> A mesh for physics, still with no mass entry.</figcaption></figure>
+<figure class="fig"><img src="assets/studies/scale-parallax-rustic-kitchen-with-natural-light.png" alt="Pixels that change when the camera moves 20 cm sideways in the rustic kitchen; edges and near objects are orange."><figcaption><b>Rustic kitchen, parallax.</b> Where the picture changes for a 20 cm move at k = 0.8. This is the signal the scan reads.</figcaption></figure>
+<figure class="fig"><img src="assets/studies/scale-parallax-elegant-library-with-fireplace.png" alt="Parallax in the library."><figcaption><b>Library.</b></figcaption></figure>
+<figure class="fig"><img src="assets/studies/scale-parallax-narrow-european-cobblestone-lane.png" alt="Parallax in the cobblestone lane; the far street changes little."><figcaption><b>Cobblestone lane.</b> Distant facades move little. This world has the largest scale error.</figcaption></figure>
 </div>
-<p>The study places one rigid object on the floor of an exported room and publishes the Jacobian of the actions a robot will take, with columns mass and friction. The null vector is reported before any point estimate. Their evaluation is policy success on hardware as well as in simulation, so the study also reports whether success changes along that null vector. If it does not, the parameter was not required for the decision.</p>
+<div class="card"><p><b>What it shows.</b> On all five exports the scan has one minimum and picks k = 0.8 exactly at 10 cm and 40 cm, and it is exactly flat at b = 0. With pixel noise alone the predicted error is 0.004–0.06%, which is not a useful number: the export matches itself. With the stand-in room, the error is 1–16% at a 5 cm baseline and 0.25–2.6% at 40 cm. The error comes from the mismatch between room and export, not from noise, and in most worlds it falls as the baseline grows, as offset does in velocity analysis.</p>
+<p><b>What it does not show.</b> The real mismatch between a Marble world and a photograph of the same room. The next step is one real second photograph taken a measured distance from the first, with k picked by this scan and checked against a tape measure.</p></div>
+
+<h2 id="imaging">2. Imaging resolution: what the survey actually resolved</h2>
+<p>A migrated section is not equally resolved everywhere. Fichtner and Trampert (2011) show that the diagonal of the sensitivity matrix is not the resolution: two cells can be equally sensitive while one is resolved and the other trades off with its neighbours. World Labs’ own guide says parts the cameras never see are filled in plausibly. A support report should say which primitives the views determine.</p>
+<h3>Proof of concept: color resolution on the rustic kitchen</h3>
+<div class="card"><p><code>d = W c, &nbsp; W[p, i] = wᵢ(p) = αᵢ(p) ∏_{j in front}(1 − αⱼ(p)), &nbsp; H = WᵀW</code></p>
+<p><code>ĉ = (H + εI)⁻¹ Wᵀ d = R c, &nbsp; R = (H + εI)⁻¹ H, &nbsp; isolated value Hᵢᵢ / (Hᵢᵢ + ε) ≥ Rᵢᵢ</code></p>
+<p class="small">Geometry and opacity are held fixed, so the picture is exactly linear in the splat colors. W is the renderer’s own blending weights; it reproduces the render to 4 × 10⁻⁴. The window is a 20° view, 64 × 48 pixels, of the kitchen shelves at full density (all 500k splats loaded, about 5,000–8,700 involved). H is formed densely and diagonalized, so R is exact, not sampled. ε is 1% of the median color weight. A splat that shares no pixels with another has Rᵢᵢ = Hᵢᵢ/(Hᵢᵢ + ε). The gap between that value and Rᵢᵢ is the resolution lost to cross-talk.</p></div>
+<div id="s2-bars"></div>
+<div class="grid g2">
+<figure class="fig"><img src="assets/studies/imaging-window.png" alt="The window: kitchen shelves with pans, tiles and a counter."><figcaption><b>The window.</b> The 20° patch every survey looks at.</figcaption></figure>
+<figure class="fig"><img src="assets/studies/imaging-weight-one-camera.png" alt="Color weight per splat for one camera; edges are yellow."><figcaption><b>Color weight, one camera.</b> Hᵢᵢ, the sensitivity diagonal. Yellow is high.</figcaption></figure>
+<figure class="fig"><img src="assets/studies/imaging-crosstalk-one-camera.png" alt="Resolution lost to cross-talk with one camera; yellow on edges, overlapping objects and the frame border."><figcaption><b>Lost to cross-talk, one camera.</b> Hᵢᵢ/(Hᵢᵢ+ε) − Rᵢᵢ. Yellow is a loss of 0.5 or more: splats that paint the same pixels as their neighbours.</figcaption></figure>
+<figure class="fig"><img src="assets/studies/imaging-crosstalk-seven-cameras.png" alt="Resolution lost to cross-talk with seven cameras; almost all blue."><figcaption><b>Lost to cross-talk, seven cameras.</b> Offsets of up to 0.6 units separate what one view blends.</figcaption></figure>
+</div>
+<div class="card"><p><b>What it shows.</b> Here the sensitivity diagonal ranks resolution well (rank correlation 0.94–0.96), and almost no splat in the top quarter of weight is unresolved. That agreement is expected: Rᵢᵢ rises with Hᵢᵢ for an isolated splat. The off-diagonal part is real all the same. With one camera, 30% of the splats in the upper half of weight lose more than 0.2 of their resolution to cross-talk and 12% lose more than 0.5. The worst point-spread function has Rᵢᵢ = 0.03 and spreads over about 100 primitives. Three cameras cut those shares to 14% and 4%, and seven to 9% and 1.6%. The diagonal alone cannot say which splats those are. R can.</p>
+<p><b>What it does not show.</b> The support of a real Marble world. The cameras here are designed views around the export’s origin, not the views that built it, which the public files do not include. Only color is resolved. Geometry and opacity make the problem nonlinear. The next step is the same report with the generator’s input views, or with a capture whose cameras are known.</p></div>
+
+<h2 id="crosstalk">3. Multi-parameter cross-talk: mass, friction and the direction of gravity</h2>
+<p>Full-waveform inversion often cannot update velocity and density from one offset range. The Hessian has a large off-diagonal, and the survey is redesigned, with wider offsets or reversed shots, to shrink it. World Labs’ real-to-sim post states the same kind of uncertainty for an object: shape, weight and friction may all be uncertain. The export adds one more: its y axis is the camera’s down, not gravity.</p>
+<h3>Proof of concept: a box on the kitchen floor</h3>
+<div class="card"><p><code>push: a = F/m − μ g cos θ − g sin θ, &nbsp; release: d = μ g cos θ + g sin θ, &nbsp; reverse push: sin θ ↦ −sin θ</code></p>
+<p class="small">θ is the floor’s rise along the push. The floor is fitted to 2,419 upward-facing collider triangles in front of the camera (residual 4 mm). Its tilt from the export’s y axis is 2.5° in the rustic kitchen and 0.1–0.5° in the other four worlds. The truth is m = 2 kg, μ = 0.4, with gravity normal to the floor (θ = 0). Accelerations carry 0.05 m/s² of noise and a weighing 0.5 N. The export supplies the floor and the 2.66 m free run to the counter ahead. It has no mass and no friction entry. One export unit is taken as one meter, which is Study 1’s tie.</p></div>
+<div id="s3-designs"></div>
+<div id="s3-family"></div>
+<div class="grid g2">
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-collider.png" alt="Collider depth of the rustic kitchen. Near is blue, far is yellow."><figcaption><b>The contact surface.</b> The floor plane and the free run come from this mesh. Mass and friction do not.</figcaption></figure>
+<div class="card"><p><b>The export axis as gravity.</b> A simulator that takes the export’s y axis as gravity adds g sin 2.5° = 0.43 m/s² against the push, 40% of the true 1.08 m/s². A push-and-release fit under that assumption still finds m = 2.0 kg, but finds μ = 0.357. It predicts the forward stop correctly (0.85 m) because the wrong angle and the wrong friction compensate. Pushed the other way, it predicts 1.35 m where the truth is 0.85 m. Run in a simulator with true gravity, the same fit predicts 1.07 m forward.</p></div>
+</div>
+<div class="card"><p><b>What it shows.</b> One push leaves a two-dimensional null space. Along it the forward stopping distance ranges from 0.75 m to 30 m, and 13% of the bodies that match the push would hit the counter. Two pushes, a weighing, or a push and release each determine two combinations, never three. The direction they miss leaves the forward task’s stopping distance exactly unchanged, so for that task the missing parameter does not matter. It moves the reverse task by 6.3 m per unit along the null vector. Pushing and releasing in both directions, the split-spread survey, determines all three: σ_m = 0.03 kg, σ_μ = 0.004, σ_θ = 0.2°, and the stop is predicted to ±2.7 cm forward and ±4.4 cm back.</p>
+<p><b>What it does not show.</b> A real object. The pushes are simulated with rigid Coulomb friction. The next step is the same design card for a real box in a room whose export is known, with the reverse push included.</p></div>
 
 <h2 id="fwi">4. Full-waveform inversion, only where a wave is recorded</h2>
-<p>This is the part of the program that uses the wave equation. It does not run on a photograph, a splat, or a panorama. Those have angles and color. A wave inversion needs a source, receivers, a clock, and an equation. Atlas and Marble, as described in public, do not record a shot gather. A finite-difference solver placed on a mesh would be a new simulation, not an inversion of data they recorded.</p>
-<div class="card"><p><code>L(m) u = f, &nbsp; ∂J/∂aᵢ = −⟨ u† , (∂L/∂aᵢ) u ⟩</code></p>
-<p class="small">J is the waveform misfit. u is the forward wavefield and u† is the adjoint field run backward from the data residual. The derivative with respect to a Gaussian velocity coefficient aᵢ is nonzero when that primitive sits where the two fields overlap. It can be nonzero at aᵢ = 0, which is why a new primitive can be inserted at zero amplitude without changing the current model, and still receive an update. None of this derivative exists for a color photograph.</p></div>
-<div id="wave"></div>
-<p>The study waits for a recording that is a wave: a room impulse response, an impact, radar, or ultrasound, in a room whose metric scale has already been tied by Study 1. The exported mesh is the background geometry only after that tie. Source and receiver positions are designed for one attribute the cameras cannot see, and the resolution of that attribute is published with the result. The study is retired if the recording does not move when that attribute moves. Until there is a recording, this study has no data, and it should not be replaced by a picture.</p>
+<p>This is the part of the program that uses the wave equation. It does not run on a photograph, a splat or a panorama. A wave inversion needs a source, receivers, a clock and an equation. The export supplies geometry, which can be the background model once its scale is tied.</p>
+<h3>Proof of concept: acoustic inversion on the kitchen floor plan</h3>
+<div class="card"><p><code>m ∂ₜ²u − ∇²u = f, &nbsp; s = 1/m = v², &nbsp; u[n+1] = D ( 2u[n] − u[n−1] + Δt² s (L u[n] + f[n]) )</code></p>
+<p><code>J = ½ Σₙ ‖R u[n+1] − d[n]‖², &nbsp; v = v_mesh + Σᵢ aᵢ Gᵢ(x), &nbsp; ∂J/∂aᵢ = ⟨ 2v Gᵢ , ∂J/∂s ⟩</code></p>
+<p class="small">The collider is cut 0.3 units below the camera. Solid cells are 1,000 m/s, air is 343 m/s, and the grid is 4 cm. A 30 × 30 cm object at 600 m/s, which the mesh does not contain, is placed in the room. Four sources and 23 microphones lie along the room; the recording is simulated and 1% noise is added. The update is a sum of 490 Gaussian primitives, all inserted at zero amplitude, as in Gauss-FWI. The gradient is the exact discrete adjoint of the solver. It agrees with central differences to 0.005–0.02%. The bands are 150 Hz, then 300 Hz.</p></div>
+<div class="grid g2">
+<figure class="fig"><img src="assets/studies/fwi-true.png" alt="Floor plan of the kitchen with walls in black, microphones as white dots, sources as red dots, and the hidden object as a yellow square."><figcaption><b>Truth.</b> Mesh walls (black), the hidden object (yellow), microphones (white), sources (red).</figcaption></figure>
+<figure class="fig"><img src="assets/studies/fwi-first-gradient.png" alt="The first gradient, already concentrated at the hidden object."><figcaption><b>First gradient at zero amplitude.</b> Every primitive starts at aᵢ = 0. The update already points at the object.</figcaption></figure>
+<figure class="fig"><img src="assets/studies/fwi-recovered.png" alt="Recovered velocity with a blob at the hidden object."><figcaption><b>Recovered, tied mesh.</b> Peak 2 cm from the object’s center. Half of its contrast, smoothed by the band and the primitives.</figcaption></figure>
+<figure class="fig"><img src="assets/studies/fwi-wrong-scale.png" alt="Recovered velocity on a mesh scaled by 1.25: anomalies smeared across the room."><figcaption><b>Recovered, mesh scaled by 1.25.</b> The update fills the room trying to fix walls in the wrong place. Peak 3.55 m away.</figcaption></figure>
+</div>
+<div id="s4-misfit"></div>
+<div class="card"><p><b>What it shows.</b> With the tied mesh as background, the inversion drives the misfit to 1–2 × 10⁻⁴ of the data energy, the level the 1% noise sets, and places the object to within one cell. On the same data, a mesh scaled by 1.25 stalls at 0.24, about a thousand times higher, and puts its largest update 3.55 m from the object. That is migration on the wrong velocity, measured: the waveform step needs Study 1 first.</p>
+<p><b>What it does not show.</b> Real acoustics. The same solver makes and inverts the data (an inverse crime, softened only by noise). The model is 2D, constant-density, with a toy wall contrast. A room impulse response, an impact or radar in a room with a tied export is the next step. Until then this is a feasibility test on real geometry, not a result about any room.</p></div>
 
-<h2>What is deliberately not in the program</h2>
-<p>Migrating a photograph. Calling a shadow or a scale gauge a cycle skip. Treating the color weight Hᵢᵢ as a wave-speed resolution. Those are the mistakes that would make the note wrong for someone who knows either field. The <a href="chances.html">map</a> keeps the longer account of what does not transfer.</p>
+<h2 id="limits">What is deliberately not in the program</h2>
+<p>Migrating a photograph. Calling a shadow or a scale gauge a cycle skip. Treating the color weight Hᵢᵢ as a wave-speed resolution. Claiming a scale, a mass or a hidden object for a real room from recordings simulated out of its export. Those are the mistakes that would make the note wrong for someone who knows either field. The <a href="chances.html">map</a> keeps the longer account of what does not transfer.</p>
 <footer><p><a href="index.html">← Note</a> · <a href="experiments.html">Checks</a></p></footer>
 </main>
 <script>
 V.nav("studies.html");
-const E = V.el;
-(function () {
-  const worlds = [
-    { label: "Rustic kitchen", gap: 0.04, on: 90, sample: 88 },
-    { label: "Warm kitchen", gap: 0.06, on: 87, sample: 100 },
-    { label: "Library", gap: 0.04, on: 87, sample: 90 },
-    { label: "Modern house", gap: 0.06, on: 77, sample: 82 },
-    { label: "Cobblestone lane", gap: 0.05, on: 75, sample: 96 },
-  ];
-  const gap = V.card(document.getElementById("evidence"), { title: "Picture depth minus collider depth", sub: "Export coordinates, where both surfaces are present. About 0.04–0.06 on every world." });
-  V.hbars(gap, { items: worlds.map((w) => ({ label: w.label, value: w.gap, color: "var(--s1)" })), max: 0.1, valueFmt: (v) => v.toFixed(2), labelW: 150 });
-  V.addTable(gap, ["World", "Gap"], worlds.map((w) => [w.label, w.gap.toFixed(2)]));
-  const color = V.card(document.getElementById("evidence"), { title: "Color that meets the collider, and sits on it", sub: "Percent of color sensitivity. Sampled means the pixel has a collider depth. On surface means the Gaussian center is within 0.15." });
-  V.hbars(color, { items: worlds.map((w) => ({ label: w.label + ", on surface", value: w.on, color: "var(--s3)" })), max: 100, valueFmt: (v) => v + "%", labelW: 210 });
-  V.addTable(color, ["World", "On the surface, given a sample", "Meets a collider pixel"], worlds.map((w) => [w.label, w.on + "%", w.sample + "%"]));
-})();
-(function () {
+const E = V.el, S = window.STUDIES;
+const pct = (v, d = 1) => (100 * v).toFixed(d) + "%";
+
+function lineChart(mount, { title, sub, series, xDomain, yDomain, xLabel, yLabel, xTicks, yTicks, yFmt = (v) => v, marks = [] }) {
+  const c = V.card(mount, { title, sub, legend: series.map((s) => ({ label: s.label, color: s.color })) });
+  const W = 760, H = 320, L = 70, R = 24, T = 18, B = 50;
+  const sx = V.scale(xDomain[0], xDomain[1], L, W - R), sy = V.scale(yDomain[0], yDomain[1], H - B, T);
   const kids = [];
-  kids.push(E("text", { x: 200, y: 28, class: "t-strong", "text-anchor": "middle" }, "One camera"));
-  kids.push(E("text", { x: 560, y: 28, class: "t-strong", "text-anchor": "middle" }, "A measured baseline"));
-  kids.push(E("circle", { cx: 70, cy: 150, r: 8, class: "f-ink" }));
-  kids.push(E("line", { x1: 78, y1: 150, x2: 250, y2: 80, class: "s-s1 thin dash" }), E("line", { x1: 78, y1: 150, x2: 250, y2: 220, class: "s-s1 thin dash" }));
-  kids.push(E("rect", { x: 250, y: 110, width: 70, height: 80, rx: 6, class: "f-o3" }));
-  kids.push(E("circle", { cx: 430, cy: 200, r: 8, class: "f-s3" }));
-  kids.push(E("line", { x1: 438, y1: 196, x2: 620, y2: 90, class: "s-s3 thin dash" }), E("line", { x1: 438, y1: 196, x2: 620, y2: 210, class: "s-s3 thin dash" }));
-  kids.push(E("rect", { x: 600, y: 120, width: 50, height: 56, rx: 6, class: "f-s3" }));
-  kids.push(E("text", { x: 200, y: 280, class: "t-muted", "text-anchor": "middle" }, "Near-small and far-large share the angles"));
-  kids.push(E("text", { x: 560, y: 280, class: "t-muted", "text-anchor": "middle" }, "A second center makes scale a different angle"));
-  document.getElementById("gauge").append(V.figure(V.diagram(760, 310, kids),
-    E("span", {}, E("b", {}, "The gate. "), "Study 1 accepts the orange picture only after a measurement like the green camera has tied the scale.")));
-})();
-(function () {
-  const mass = [1, 2, 3.77, 5.15, 6.53, 7.91, 9.29];
-  const friction = [0.91, 0.40, 0.16, 0.09, 0.05, 0.02, 0.00];
-  const W = 760, H = 320, L = 64, R = 28, T = 28, B = 46;
-  const sx = V.scale(0.5, 10, L, W - R), sy = V.scale(0, 1, H - B, T);
-  const kids = [];
-  [0, 0.25, 0.5, 0.75, 1].forEach((f) => kids.push(E("line", { x1: L, x2: W - R, y1: sy(f), y2: sy(f), class: "s-grid thin" }), E("text", { x: L - 8, y: sy(f) + 4, class: "t-muted", "text-anchor": "end" }, f.toFixed(2))));
-  [2, 4, 6, 8, 10].forEach((m) => kids.push(E("text", { x: sx(m), y: H - 22, class: "t-muted", "text-anchor": "middle" }, String(m))));
+  yTicks.forEach((t) => kids.push(E("line", { x1: L, x2: W - R, y1: sy(t), y2: sy(t), class: "s-grid thin" }), E("text", { x: L - 8, y: sy(t) + 4, class: "t-muted", "text-anchor": "end" }, yFmt(t))));
+  xTicks.forEach((t) => kids.push(E("text", { x: sx(t), y: H - 28, class: "t-muted", "text-anchor": "middle" }, String(t))));
   kids.push(E("line", { x1: L, x2: L, y1: T, y2: H - B, class: "s-axis thin" }), E("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, class: "s-axis thin" }));
-  kids.push(E("path", { d: mass.map((m, i) => `${i ? "L" : "M"}${sx(m).toFixed(1)} ${sy(friction[i]).toFixed(1)}`).join(" "), class: "s-s2 thick round nofill" }));
-  mass.forEach((m, i) => kids.push(E("circle", { cx: sx(m), cy: sy(friction[i]), r: 5, class: "f-s2" })));
-  kids.push(E("circle", { cx: sx(2), cy: sy(0.4), r: 7, class: "f-s3" }));
-  kids.push(E("circle", { cx: sx(9.29), cy: sy(0), r: 7, class: "f-ink" }));
-  kids.push(E("text", { x: sx(2) + 12, y: sy(0.4) - 12, class: "t" }, "truth"));
-  kids.push(E("text", { x: sx(9.29) - 8, y: sy(0.05) - 8, class: "t", "text-anchor": "end" }, "friction left out"));
-  document.getElementById("curve").append(V.figure(V.diagram(W, H, kids),
-    E("span", {}, E("b", {}, "The null curve of one push. "), "Every point matches 10 N. Study 3 has not yet placed this curve on an object in one of the rooms above.")));
+  kids.push(E("text", { x: (L + W - R) / 2, y: H - 6, class: "t-muted", "text-anchor": "middle" }, xLabel), E("text", { x: 14, y: T + 4, class: "t-muted" }, yLabel));
+  marks.forEach((m) => kids.push(E("line", { x1: sx(m.x ?? xDomain[0]), x2: sx(m.x ?? xDomain[1]), y1: sy(m.y ?? yDomain[0]), y2: sy(m.y ?? yDomain[1]), class: "s-ink2 thin dash" }), E("text", { x: sx(m.x ?? xDomain[1]) - 4, y: sy(m.y ?? yDomain[1]) - 6, class: "t-muted", "text-anchor": "end" }, m.label)));
+  series.forEach((s) => {
+    const pts = s.x.map((x, i) => [x, s.y[i]]).filter(([, y]) => y != null && isFinite(y));
+    kids.push(E("path", { d: pts.map(([x, y], i) => `${i ? "L" : "M"}${sx(x).toFixed(1)} ${sy(Math.min(Math.max(y, yDomain[0]), yDomain[1])).toFixed(1)}`).join(" "), fill: "none", stroke: s.color, "stroke-width": 2.5, "stroke-linejoin": "round" }));
+    pts.forEach(([x, y]) => kids.push(E("circle", { cx: sx(x), cy: sy(Math.min(Math.max(y, yDomain[0]), yDomain[1])), r: 3, fill: s.color })));
+  });
+  c.body.replaceChildren(V.diagram(W, H, kids));
+  return c;
+}
+
+(function study1() {
+  const sc = S.scale, kitchen = sc.worlds[0];
+  const norm = (arr) => { const m = Math.max(...arr); return arr.map((v) => v / (m || 1)); };
+  const colors = { "0.0": "var(--ink2)", "0.1": "var(--s1)", "0.4": "var(--s3)" };
+  const c = lineChart(document.getElementById("s1-scan"), {
+    title: "The scale scan on the rustic kitchen",
+    sub: "Misfit between the predicted and recorded second view, divided by its largest value, for each trial k. The hidden k is 0.8. At zero baseline the curve is exactly flat.",
+    series: ["0.0", "0.1", "0.4"].map((b) => ({ label: b === "0.0" ? "no baseline" : `${+b * 100} cm baseline`, color: colors[b], x: sc.trials, y: kitchen.curves[b].every((v) => v === kitchen.curves[b][0]) ? sc.trials.map(() => 1) : norm(kitchen.curves[b]) })),
+    xDomain: [0.4, 1.6], yDomain: [0, 1.05], xTicks: [0.4, 0.6, 0.8, 1.0, 1.2, 1.4, 1.6], yTicks: [0, 0.25, 0.5, 0.75, 1], yFmt: (v) => v.toFixed(2),
+    xLabel: "trial k, export units per meter", yLabel: "relative misfit", marks: [{ x: 0.8, label: "true k" }],
+  });
+  V.addTable(c, ["World", "Pick at 10 cm", "Pick at 40 cm", "Flat at 0 cm"], sc.worlds.map((w) => [w.label, w.picks["0.1"].toFixed(2), w.picks["0.4"].toFixed(2), w.flat_at_zero_baseline === 0 ? "exactly" : w.flat_at_zero_baseline.toExponential(1)]));
+  const pal = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)", "var(--s5)"];
+  const bs = sc.baselines_m.slice(1);
+  const e = lineChart(document.getElementById("s1-error"), {
+    title: "Scale error when the room is not the export",
+    sub: "Relative error of the picked k against a recorded view from the perturbed copy (positions ±0.02, colors ±0.05), by baseline.",
+    series: sc.worlds.map((w, i) => ({ label: w.label, color: pal[i], x: bs.map((b) => b * 100), y: bs.map((b) => 100 * w.mismatch[String(b)].relative_error) })),
+    xDomain: [0, 42], yDomain: [0, 18], xTicks: [5, 10, 20, 40], yTicks: [0, 5, 10, 15], yFmt: (v) => v + "%",
+    xLabel: "baseline, cm", yLabel: "error in k",
+  });
+  V.addTable(e, ["World", "5 cm", "10 cm", "20 cm", "40 cm", "Noise-only σ at 40 cm"], sc.worlds.map((w) => [w.label, ...bs.map((b) => pct(w.mismatch[String(b)].relative_error)), pct(w.k_std["0.4"] / sc.k_true, 3)]));
 })();
-(function () {
-  const kids = [];
-  kids.push(E("text", { x: 190, y: 26, class: "t-strong", "text-anchor": "middle" }, "A photograph"));
-  kids.push(E("text", { x: 560, y: 26, class: "t-strong", "text-anchor": "middle" }, "A recorded wave"));
-  kids.push(E("rect", { x: 40, y: 50, width: 300, height: 160, rx: 12, class: "f-o1" }));
-  kids.push(E("circle", { cx: 70, cy: 180, r: 7, class: "f-ink" }));
-  kids.push(E("text", { x: 190, y: 130, class: "t", "text-anchor": "middle" }, "angles and color"));
-  kids.push(E("text", { x: 190, y: 240, class: "t-muted", "text-anchor": "middle" }, "No adjoint field"));
-  kids.push(E("rect", { x: 400, y: 70, width: 320, height: 120, rx: 8, class: "f-surface s-ink2 thin" }));
-  [[430, 160], [500, 175], [570, 160], [640, 175]].forEach(([x, y]) => kids.push(E("circle", { cx: x, cy: y, r: 6, class: "f-s1" })));
-  kids.push(E("circle", { cx: 520, cy: 90, r: 7, class: "f-s2" }));
-  kids.push(E("line", { x1: 520, y1: 97, x2: 500, y2: 160, class: "s-s2 thin" }), E("line", { x1: 520, y1: 97, x2: 570, y2: 150, class: "s-s2 thin" }));
-  kids.push(E("text", { x: 560, y: 240, class: "t-muted", "text-anchor": "middle" }, "Source, receivers, and a clock"));
-  document.getElementById("wave").append(V.figure(V.diagram(760, 270, kids),
-    E("span", {}, E("b", {}, "Study 4 has the right-hand survey only. "), "The mesh from an export can be the background after its scale is tied. The photograph on the left is not a shot record.")));
+
+(function study2() {
+  const sv = S.imaging.surveys, names = Object.keys(sv);
+  const c = V.card(document.getElementById("s2-bars"), { title: "Resolution by survey", sub: "Rustic kitchen window. Splats in the upper half of color weight whose resolution falls more than 0.2 below the isolated value, by number of cameras." });
+  V.hbars(c, { items: names.map((n) => ({ label: n, value: 100 * sv[n]["upper_half_weight_loss_over_0.2"], color: "var(--s2)" })), max: 40, valueFmt: (v) => v.toFixed(0) + "%", labelW: 150 });
+  V.addTable(c, ["Survey", "Splats involved", "R > 0.5", "Rank correlation H vs R", "Loss > 0.2", "Loss > 0.5", "Worst PSF: Rᵢᵢ", "Worst PSF: primitives"],
+    names.map((n) => { const s = sv[n], p = s.psf_examples[0]; return [n, s.primitives_touched, pct(s["resolved_over_0.5"]), s.spearman_weight_vs_resolution.toFixed(2), pct(s["upper_half_weight_loss_over_0.2"]), pct(s["upper_half_weight_loss_over_0.5"]), p.r_ii.toFixed(2), Math.round(p.effective_primitives)]; }));
+})();
+
+(function study3() {
+  const ct = S.crosstalk, d = ct.designs, names = Object.keys(d);
+  const c = V.card(document.getElementById("s3-designs"), { title: "Design card: what each set of actions determines", sub: "Rank of the noise-weighted Jacobian in (mass, friction, gravity angle). Three is all of them." });
+  V.hbars(c, { items: names.map((n) => ({ label: n, value: d[n].rank, color: d[n].rank === 3 ? "var(--s3)" : "var(--s1)" })), max: 3, valueFmt: (v) => String(v), labelW: 230 });
+  const stopNull = (x, k) => x[k] ? x[k].map((v) => Math.abs(v) < 1e-6 ? "0" : v.toFixed(2)).join(", ") : "n/a";
+  V.addTable(c, ["Design", "Rank", "σ mass (kg)", "σ friction", "Forward stop", "Backward stop"],
+    names.map((n) => { const x = d[n]; return [n, x.rank, x.std ? x.std.m.toFixed(3) : "n/a", x.std ? x.std.mu.toFixed(4) : "n/a",
+      x.stop_std_forward != null ? "±" + (100 * x.stop_std_forward).toFixed(1) + " cm" : "moves " + stopNull(x, "stop_moves_along_null_forward") + " m per unit null",
+      x.stop_std_backward != null ? "±" + (100 * x.stop_std_backward).toFixed(1) + " cm" : "moves " + stopNull(x, "stop_moves_along_null_backward") + " m per unit null"]; }));
+  const f = ct.one_push_family;
+  const lc = lineChart(document.getElementById("s3-family"), {
+    title: "Stopping distance along the one-push family",
+    sub: `Every body here gives the same 10 N acceleration as the truth. Task: push 15 N for 0.5 s, release. The counter is ${ct.task.free_run.toFixed(2)} m ahead.`,
+    series: [{ label: "stopping distance", color: "var(--s2)", x: f.mass, y: f.stop }],
+    xDomain: [1, 9], yDomain: [0, 4], xTicks: [1, 2, 3, 4, 5, 6, 7, 8, 9], yTicks: [0, 1, 2, 3, 4], yFmt: (v) => v + " m",
+    xLabel: "mass, kg (friction falls from 0.91 to 0)", yLabel: "stop", marks: [{ y: ct.task.allowed_stop, label: "box reaches the counter" }, { x: 2, label: "truth" }],
+  });
+  V.addTable(lc, ["Mass (kg)", "Friction", "Stop (m)"], f.mass.map((m, i) => [m.toFixed(1), f.mu[i].toFixed(3), f.stop[i].toFixed(2)]));
+  const fl = V.card(document.getElementById("s3-family"), { title: "Floor tilt from the export’s y axis", sub: "Plane fitted to upward-facing collider triangles in front of the camera. None of the files has a mass or friction entry." });
+  V.hbars(fl, { items: ct.floors.map((r) => ({ label: r.label, value: r.tilt_deg, color: "var(--s4)" })), max: 3, valueFmt: (v) => v.toFixed(2) + "°", labelW: 150 });
+  V.addTable(fl, ["World", "Tilt", "Rise along the push", "Triangles", "Residual", "Mass entry", "Friction entry"], ct.floors.map((r) => [r.label, r.tilt_deg.toFixed(2) + "°", r.rise_along_z_deg.toFixed(2) + "°", r.triangles, (1000 * r.rms).toFixed(1) + " mm", r.has_mass ? "yes" : "no", r.has_friction ? "yes" : "no"]));
+})();
+
+(function study4() {
+  const fw = S.fwi;
+  const rows = [["Tied mesh", fw.tied], ["Mesh scaled by 1.25", fw.wrong_scale]];
+  const c = V.card(document.getElementById("s4-misfit"), { title: "Final misfit, as a fraction of the data energy", sub: "300 Hz band, after 30 L-BFGS iterations per band. 1% noise sets a floor near 1 × 10⁻⁴." });
+  V.hbars(c, { items: rows.map(([l, r]) => ({ label: l, value: Math.log10(r.history[1].final_misfit_over_data_energy) + 5, color: l.startsWith("Tied") ? "var(--s3)" : "var(--s2)", extra: [{ value: r.history[1].final_misfit_over_data_energy.toExponential(1), label: "misfit / energy" }] })), max: 5, valueFmt: (v) => "1e" + (v - 5).toFixed(1), labelW: 190 });
+  V.addTable(c, ["Background", "150 Hz final", "300 Hz final", "Peak distance to object", "Mean Δv in object (true 257 m/s)", "Mean |Δv| elsewhere"],
+    rows.map(([l, r]) => [l, r.history[0].final_misfit_over_data_energy.toExponential(1), r.history[1].final_misfit_over_data_energy.toExponential(1), (100 * r.peak_distance_to_target).toFixed(0) + " cm", r.mean_dv_in_target.toFixed(0) + " m/s", r.mean_abs_dv_outside_target.toFixed(1) + " m/s"]));
+  const g = V.card(document.getElementById("s4-misfit"), { title: "Adjoint gradient against central differences", sub: "Three random directions in the 490 Gaussian amplitudes, at zero amplitude." });
+  V.hbars(g, { items: fw.gradient_check.map((r, i) => ({ label: "direction " + (i + 1), value: 100 * r.relative_error, color: "var(--s1)" })), max: 0.025, valueFmt: (v) => v.toFixed(3) + "%", labelW: 150 });
+  V.addTable(g, ["Direction", "Finite difference", "Adjoint", "Relative error"], fw.gradient_check.map((r, i) => [i + 1, r.finite_difference.toExponential(4), r.adjoint.toExponential(4), (100 * r.relative_error).toFixed(3) + "%"]));
 })();
 </script>
 </body>
