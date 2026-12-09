@@ -186,11 +186,8 @@ document.getElementById("gloss").append(...GLOSS.flatMap(([t, d]) => [E("dt", {}
 
 /* ---------- lessons, ledger, quotes ---------- */
 const L = document.getElementById("lessons-grid");
-[["Illumination", "mixed", "Matches a simple baseline", "The seismic score is practically equal to plain visibility. Its value is the framing: tiers, shadow zones and the depth-versus-appearance split.", "illumination.html"],
- ["Robots", "mixed", "Inconclusive", "A trust map must change a robot's outcome to matter. The benchmark was underpowered; the design flaws are listed.", "robots.html"],
- ["Alignment", "mixed", "Inconclusive at matched compute", "The first run made optimal transport look clearly worse than ICP, but it had a tenth of the update budget. At matched compute the comparison is inconclusive. Transport-based registration already exists.", "alignment.html"],
- ["Shadows", "mixed", "Simulation only", "A shadow can make depth locally identifiable, if it lands in frame. A multiples-style argument, shown only in idealised simulation.", "shadows.html"]]
- .forEach(([t, k, b, x, h]) => L.append(E("a", { class: "card link", href: h }, E("div", { style: "display:flex;justify-content:space-between;gap:10px;margin-bottom:8px" }, E("b", {}, t), V.badge(k, b)), E("p", { class: "small muted", style: "margin:0" }, x))));
+L.append(E("div", { class: "card" },
+  E("p", { class: "small", style: "margin:0" }, "Illumination, robots, shadows, and alignment were removed. The illumination score tied visibility, the robot benchmark did not test its question, the shadow study shares one forward model with its estimator and is not a seismic multiple, and the alignment test is not cycle skipping. The program is the ", E("a", { href: "studies.html" }, "four studies"), ".")));
 
 const LEDGER = [
  ["Illumination and null-space analysis of generated worlds", "Fisher and visibility maps in reconstruction; evidence tracking inside generators", "A post-hoc analysis of the exported splats of a world generated elsewhere", "Illumination experiment: practically equal to visibility"],

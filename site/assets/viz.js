@@ -101,10 +101,10 @@
   applyTheme();
 
   const PAGES = [["index.html", "Note"], ["studies.html", "Studies"], ["experiments.html", "Examples"], ["chances.html", "Map"], ["compare.html", "Background"]];
-  const EXPERIMENTS = [["experiments.html", "All"], ["resolution.html", "Resolution"], ["survey.html", "Survey"], ["discrepancy.html", "Discrepancy"], ["splats.html", "Splats"], ["illumination.html", "Illumination"], ["robots.html", "Robots"], ["shadows.html", "Shadows"], ["alignment.html", "Alignment"]];
+  const EXPERIMENTS = [["experiments.html", "All"], ["resolution.html", "Resolution"], ["survey.html", "Survey"], ["discrepancy.html", "Discrepancy"], ["splats.html", "Splats"]];
   const GEOPHYSICS = [["geophysics.html", "Methods & primer"], ["salt.html", "3D salt model"]];
   const BACKGROUND = [["compare.html", "Comparison"], ["ideas.html", "Working notes"], ["geophysics.html", "Primer"], ["literature.html", "Literature"], ["method.html", "Method"]];
-  const ORDER = ["index.html", "studies.html", "experiments.html", "resolution.html", "survey.html", "discrepancy.html", "splats.html", "illumination.html", "robots.html", "shadows.html", "alignment.html", "chances.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "literature.html", "method.html"];
+  const ORDER = ["index.html", "studies.html", "experiments.html", "resolution.html", "survey.html", "discrepancy.html", "splats.html", "chances.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "literature.html", "method.html"];
   const TITLES = { "index.html": "The note", "studies.html": "Studies", "experiments.html": "Examples", "resolution.html": "Resolution", "survey.html": "Survey", "discrepancy.html": "Discrepancy", "splats.html": "Splats", "chances.html": "The map", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "illumination.html": "Illumination", "robots.html": "Robots", "shadows.html": "Shadows", "alignment.html": "Alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
 
   function nav(current) {
@@ -123,13 +123,7 @@
     mount.className = "nav";
     mount.append(el("div", { class: "wrap" }, el("a", { class: "brand", href: "index.html" }, "world-model-attribute-survey"),
       ...PAGES.map(([h, l]) => el("a", { class: "link", href: h, "aria-current": h === current ? "page" : ((h === "experiments.html" && inExp) || (h === "compare.html" && inBg) ? "true" : null) }, l)), el("span", { class: "spacer" }), btn));
-    if (inExp) {
-      const earlier = new Set(["illumination.html", "robots.html", "shadows.html", "alignment.html"]);
-      mount.append(el("nav", { class: "subnav", "aria-label": "Examples" }, el("div", { class: "wrap" }, ...EXPERIMENTS.flatMap(([h, l]) => [
-        h === "illumination.html" ? el("span", { class: "subsep" }, "Earlier") : null,
-        el("a", { href: h, "aria-current": h === here || h === current ? "page" : null }, l),
-      ]))));
-    }
+    if (inExp) mount.append(el("nav", { class: "subnav", "aria-label": "Examples" }, el("div", { class: "wrap" }, ...EXPERIMENTS.map(([h, l]) => el("a", { href: h, "aria-current": h === here || h === current ? "page" : null }, l)))));
     if (current === "studies.html") {
       const jumps = [["#velocity", "1 Kinematics"], ["#imaging", "2 Resolution"], ["#crosstalk", "3 Cross-talk"], ["#fwi", "4 Wave inversion"]];
       mount.append(el("nav", { class: "subnav", "aria-label": "Studies" }, el("div", { class: "wrap" }, ...jumps.map(([h, l]) => el("a", { href: h }, l)))));

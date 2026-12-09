@@ -25,19 +25,16 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Examples</p>
   <h1>All examples</h1>
-  <p class="lede">One list. Resolution, survey, discrepancy, and the Gaussian primitive are measured on the public Marble exports. The other four test looser analogies. Each card uses the same layout.</p>
+  <p class="lede">Four checks, all measured on the public Marble exports. Illumination, robots, shadows, and alignment are not listed. They did not correctly demonstrate the geophysics idea they were named for.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
   <div><div class="glance-label">What you will find</div><p>One card per experiment: the question in plain words, how it was tested, and what came out, with a link to the full page.</p></div>
-  <div><div class="glance-label">Key takeaway</div><p>Eight examples, one list. Four are measured on public Marble exports. The Gaussian one separates color from contact. The last four record where a looser analogy stopped.</p></div>
+  <div><div class="glance-label">Key takeaway</div><p>Four checks. The zero image change is the projective gauge. The depth agreement and the color-versus-collider split are the measurements. Mass and friction are a calculation, not a property of the exports.</p></div>
 </aside>
 
 <h2>Checks on the public exports</h2>
 <div class="grid g2" id="checks"></div>
-<h2>Earlier analogies</h2>
-<p class="narrow">These four tried looser transfers. Several did not carry the method through. They stay so that path is visible.</p>
-<div class="grid g2" id="earlier"></div>
 
 <h2>How to read these results</h2>
 <div class="grid g2">
@@ -61,14 +58,6 @@ const items = [
    res: "The picture change is zero on all five exports, because scale about the camera is the projective gauge. The gap to the unscaled collider grows from about 0.04–0.06 to about 0.59–0.94.", badge: ["pass", "World Labs exports"], href: "discrepancy.html", means: "A constructed null-space check, not a trained fit. An unchanged picture can sit on the wrong scale relative to a surface that was not scaled with it." },
  { id: "Splats", q: "Does the color on a Gaussian also determine a physical attribute?", how: "The primitives in five Marble exports. Color sensitivity is the sum of squared blending weights. A primitive is on the contact surface when its depth is within 0.15 of the collider.",
    res: "With every collider triangle included, 75–90% of the color that meets the collider lies on that surface, and 82–100% of all color sensitivity meets a collider pixel. The fitted number is still color: a physical amplitude that is absent from the blend has derivative zero.", badge: ["pass", "World Labs exports"], href: "splats.html", means: "The generation primitive can hold a physical amplitude, as Gauss-FWI does for velocity. The picture does not set that amplitude. Zero opacity leaves the picture unchanged; zero color with positive opacity does not, because it still occludes." },
- { id: "Illumination", q: "Can we tell which parts of a generated 3D world the photo actually constrains?", how: "A public example 3D world plays the truth. A stand-in generator rebuilds it from one rendered photo, and every splat is graded against the truth.",
-   res: `The seismic-style illumination score is practically equal to plain visibility (AUROC ${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}) and beats an in-frame test (${f.n(D.wp0.pooled.frustum, 3)}) in 12 of 12 cases.`, badge: ["mixed", "Matches a simple baseline"], href: "illumination.html", means: "The value is the framing (shadow zones, tiers), not a better score." },
- { id: "Robots", q: "Does a trust map keep a simulated robot safer?", how: "A 2D robot plans inside the generated world, then drives the same path in the true world; collisions and falls are counted.",
-   res: "Inconclusive. As specified, the conservative policies completed nothing because of design artifacts. After post-hoc fixes they matched the standard \"unknown = obstacle\" rule but did not beat it.", badge: ["mixed", "Inconclusive"], href: "robots.html", means: "A trust map has to change outcomes to matter; this benchmark could not show that." },
- { id: "Shadows", q: "Can a cast shadow tell you how far away an object is?", how: "Fisher-information analysis of an occluder with and without a shadow, over 1,080 lighting setups.",
-   res: `In an idealised simulation, yes: without a shadow depth is exactly unobservable; with one it is locally identifiable (std of log depth about ${f.n(D.wp3.S2.std_logd, 3)}), if the shadow falls in frame. It weakens on textured floors.`, badge: ["mixed", "Simulation only"], href: "shadows.html", means: "An optical second view, shown only in simulation. It is not a seismic multiple." },
- { id: "Alignment", q: "Does an optimal-transport misfit line up generated and real geometry better than ICP?", how: "Eight held-out cases, perturbations up to ±40% scale, 30° and one unit, five methods compared.",
-   res: D.wp2 && D.wp2.sensitivity ? `Not as a firm result. At its original, smaller compute budget one formulation was far narrower than ICP (clean check ${f.n(D.wp2.C.basins.strict.ot, 3)} against ${f.n(D.wp2.C.basins.strict.icp, 3)}); with equal compute the two are about level (${f.n(D.wp2.sensitivity.strict.basins.ot100, 3)} against ${f.n(D.wp2.sensitivity.strict.basins.icp, 3)}, inconclusive).` : "Pending.", badge: ["mixed", "Inconclusive at matched compute"], href: "alignment.html", means: "The first negative result was largely a compute artefact. Optimal-transport registration exists elsewhere; this is one formulation, not a verdict." }
 ];
 
 /* ---- thumbnails: one per experiment, same size, drawn from the shared icon helpers ---- */
@@ -139,9 +128,7 @@ const THUMBS = { Illumination: thumbIllumination, Robots: thumbRobots, Shadows: 
     U.circ(70, 48, 16, "f-s3"), U.circ(130, 40, 10, "f-o3"), U.circ(150, 62, 7, "f-o1")) };
 
 const checks = document.getElementById("checks");
-const earlier = document.getElementById("earlier");
-const earlierIds = new Set(["Illumination", "Robots", "Shadows", "Alignment"]);
-items.forEach((i) => (earlierIds.has(i.id) ? earlier : checks).append(E("a", { class: "card link idea", href: i.href },
+items.forEach((i) => checks.append(E("a", { class: "card link idea", href: i.href },
   E("div", { class: "thumbwrap" }, THUMBS[i.id]()),
   E("div", { style: "display:flex;justify-content:space-between;align-items:center;gap:10px" }, E("span", { class: "muted small", style: "font-weight:600" }, i.id), V.badge(...i.badge)),
   E("h3", { style: "margin:0" }, i.q),

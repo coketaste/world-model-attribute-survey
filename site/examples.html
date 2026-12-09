@@ -3,96 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three examples · world-model-attribute-survey</title>
-<meta name="description" content="Three small examples that use resolution analysis, survey design, and model discrepancy on questions from spatial AI and physical AI.">
-<meta name="twitter:card" content="summary">
-<meta property="og:title" content="Three examples · world-model-attribute-survey">
+<title>Examples · world-model-attribute-survey</title>
+<meta name="description" content="The worked checks are resolution, survey, discrepancy, and splats. Older analogy pages were withdrawn.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/figures.css">
 <script src="assets/viz.js"></script>
-<script src="assets/icons.js"></script>
 </head>
-<body data-autotoc>
+<body>
 <div id="nav"></div>
 <main class="wrap">
-<section class="hero" style="padding-bottom:8px">
-  <p class="eyebrow">Examples · known answers · no wave equation</p>
-  <h1>Three questions a measurement can answer</h1>
-  <p class="lede">A world model is asked to do two jobs. For spatial AI it should say where surfaces are. For physical AI it should say how an object will move when something pushes it. A photograph and a contact experiment do not answer the same questions. The measurements on five public example worlds are on the <a href="resolution.html">resolution</a>, <a href="survey.html">survey</a>, and <a href="discrepancy.html">discrepancy</a> pages. The notes below are the controlled versions of the same three questions. They do not solve a wave equation, because a picture is not a shot record.</p>
+<section class="hero">
+  <p class="eyebrow">Checks</p>
+  <h1>The examples that remain</h1>
+  <p class="lede">Read the <a href="studies.html">studies</a> first. The checks that still hold are <a href="resolution.html">resolution</a>, <a href="survey.html">survey</a>, <a href="discrepancy.html">discrepancy</a>, and <a href="splats.html">splats</a>. Illumination, robots, shadows, and alignment were withdrawn: they did not correctly demonstrate the geophysics idea they were named for.</p>
 </section>
-
-<h2>Why these three</h2>
-<p>In seismic work, a survey is useful when you can say, before you invert, which part of the earth it can determine and which part it cannot. The same question is useful for a generated world. We kept the examples small, with the right answer known, so the point is the design of the measurement rather than a score on a product.</p>
-<div class="card tablewrap">
-<table>
-<thead><tr><th>Example</th><th>Habit it borrows</th><th>Question it answers</th></tr></thead>
-<tbody>
-<tr><td><a href="#picture">One picture</a></td><td>A spike test: change the model and see whether the data move</td><td>Which geometric changes a silhouette leaves free</td></tr>
-<tr><td><a href="#survey">Three experiments</a></td><td>Survey design: pick the measurement for the parameter</td><td>Which experiment determines mass, and which determines friction</td></tr>
-<tr><td><a href="#fit">A perfect fit</a></td><td>Model discrepancy: a small misfit can sit on the wrong parameter</td><td>When a matched motion is still the wrong mass</td></tr>
-</tbody>
-</table>
-</div>
-
-<h2 id="picture">One picture leaves some geometry free</h2>
-<p>Seismic resolution analysis asks what happens to the data if one piece of the model is changed. On five public example worlds, scaling the room about the camera leaves the picture unchanged, and a camera 0.7 m to the side sees that scale. The silhouette here is the same null with every number known exactly. Scaling an object's distance and its size by the same factor does not change any angle. A surface hidden behind another can move without changing the picture. A surface that sticks out cannot.</p>
-<div id="picture-chart"></div>
-<p>Depth alone, or size alone, does change the silhouette. What one picture cannot separate is the combination of the two. That is the same kind of statement a seismic survey makes about velocity and depth: each may be visible, and a particular trade between them may not be.</p>
-<p class="small muted">Code: <code>src/wmt/resolution.py</code>. The checks are in <code>tests/test_attribute_examples.py</code>.</p>
-
-<h2 id="survey">Mass and friction need different experiments</h2>
-<p>In full-waveform inversion, a single offset does not determine every elastic parameter. Some angles inform one parameter and leave another free. The same arithmetic applies to a rigid body, with no wave equation involved.</p>
-<ul>
-<li>A weight tells you the mass. It does not tell you the friction.</li>
-<li>How far an object slides after it is released tells you the friction. It does not tell you the mass.</li>
-<li>The acceleration while a known force is still pushing depends on both. One such number leaves a trade: a heavier object with less friction can accelerate the same way.</li>
-</ul>
-<p>Weight and slide together determine both parameters, and they do not trade off. One push does not. Choosing the experiment is the contribution. Estimating both numbers from whichever video happens to be available is a different, and already crowded, problem.</p>
-<div id="survey-chart"></div>
-<p class="small muted">Code: <code>src/wmt/attribute_survey.py</code>, function <code>survey</code>.</p>
-
-<h2 id="fit">A motion can match and the mass can still be wrong</h2>
-<p>A common lesson in waveform inversion is that the traces can fit while the velocity is biased, because the equation that was inverted left something out. Here the true push includes friction. If the explanation ignores friction, one measured acceleration can be matched exactly by adjusting the mass alone. The residual on that measurement is zero. The mass is more than twice the true mass. A second, stronger push, which was not used in the fit, is then badly predicted. Using both pushes, and allowing friction, recovers the mass and the friction.</p>
-<p>The earlier beam note on the primer page is the same shape of result for stiffness. This example puts it on mass and friction, which are the attributes a physical-AI simulator has to get right.</p>
-<div id="fit-chart"></div>
-<p class="small muted">Code: <code>src/wmt/attribute_survey.py</code>, function <code>wrong_friction_model</code>.</p>
-
-<h2>What these examples are not</h2>
-<p>They are not a seismic image and not a full-waveform inversion. Those need a recorded wave. They are also not a judgment of any world-model system. They are the reason the later, larger notes exist: once you can say what a measurement leaves free, it is easier to see what a generated world still has to be told by some other measurement.</p>
-<p>The illumination, robot, shadow, and alignment tests stay in the same list. They tried looser analogies, and several of those did not carry the geophysics method through. They are kept so that path stays visible.</p>
-<footer><p><a href="index.html">← Note</a> · <a href="chances.html">Map</a> · <a href="experiments.html">All examples</a></p></footer>
 </main>
-<script>
-V.nav("examples.html");
-(function () {
-  const mount = (id, title, sub, items, max, fmt) => {
-    const node = document.getElementById(id);
-    const card = V.card(node, { title, sub });
-    V.hbars(card, { items, max, valueFmt: fmt, labelW: 210 });
-    V.addTable(card, ["Direction", "Value"], items.map((it) => [it.label, fmt(it.value)]));
-  };
-  mount("picture-chart", "Does the silhouette move?", "1 means the picture changes. 0 means that direction is free.", [
-    { label: "Scale distance and size", value: 0, color: "var(--s2)" },
-    { label: "Depth and size together", value: 0, color: "var(--s2)" },
-    { label: "Hidden surface", value: 0, color: "var(--s2)" },
-    { label: "Depth alone", value: 1, color: "var(--s1)" },
-    { label: "Size alone", value: 1, color: "var(--s1)" },
-    { label: "Surface that sticks out", value: 1, color: "var(--s1)" },
-    { label: "Second camera, scale", value: 1, color: "var(--s3)" },
-  ], 1, (v) => v === 0 ? "free" : "seen");
-  mount("survey-chart", "How many parameters each experiment leaves free", "One observation and two parameters leaves one direction free. Two different experiments can leave none.", [
-    { label: "Weight", value: 1, color: "var(--s2)", tipLabel: "mass only" },
-    { label: "Slide", value: 1, color: "var(--s2)", tipLabel: "friction only" },
-    { label: "One push", value: 1, color: "var(--s4)", tipLabel: "mass and friction trade" },
-    { label: "Weight and slide", value: 0, color: "var(--s3)", tipLabel: "both determined" },
-  ], 1, (v) => v === 0 ? "none free" : "one free");
-  mount("fit-chart", "Mass, in kilograms", "The frictionless explanation matches the one push and misses the true mass. Two pushes, with friction allowed, recover it.", [
-    { label: "True mass", value: 2, color: "var(--s3)" },
-    { label: "Mass that fits one push", value: 9.29, color: "var(--s2)" },
-    { label: "Mass from both pushes", value: 2, color: "var(--s1)" },
-  ], 10, (v) => v.toFixed(2) + " kg");
-})();
-</script>
+<script>V.nav("examples.html");</script>
 </body>
 </html>

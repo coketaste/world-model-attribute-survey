@@ -17,12 +17,12 @@
 <main class="wrap">
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · model discrepancy</p>
-  <h1>The picture fits. The contact surface does not.</h1>
-  <p class="lede">On the five free World Labs Marble exports, the splat picture and the collider agree to about 0.04–0.06 in the export’s coordinates. The next step is not a trained fit. It applies the projective gauge on purpose: scale the splats by 25% about the camera, and leave the collider fixed. Angles do not change, so the picture does not change. The gap to the collider grows to about 0.6–0.9. A picture that is unchanged can sit on the wrong scale relative to a surface that was not scaled with it.</p>
+  <h1>The picture stays fixed. The scale does not.</h1>
+  <p class="lede">On the five free World Labs Marble exports, the splat picture and the collider agree to about 0.04–0.06 in the export’s coordinates. The next step is not a trained fit. It applies the projective gauge on purpose: scale the splats by 25% about the camera, and leave the collider fixed. Angles do not change, so the picture does not change. The gap to the collider grows to about 0.6–0.9. The shipped surfaces agree. The gap appears only because one of them was scaled and the other was not.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">Training picture</div><p>Change after a 25% scale of the splats: zero, on every export, including a second view from the same point.</p></div>
-  <div><div class="glance-label">Contact gap</div><p>About 0.04–0.06 before that scale. About 0.59–0.94 after it. The collider is the tie. It was not used to accept the picture.</p></div>
+  <div><div class="glance-label">The picture</div><p>Change after a 25% scale of the splats: zero, on every export, including a second view from the same point. That is the projective gauge.</p></div>
+  <div><div class="glance-label">The constructed gap</div><p>About 0.04–0.06 before that scale. About 0.59–0.94 after it, because the collider was left fixed. The shipped world is not in disagreement with itself.</p></div>
 </aside>
 <h2>Five World Labs examples</h2>
 <div class="card tablewrap"><table>
@@ -78,8 +78,8 @@ const E = V.el;
     { label: "Cobblestone lane", origin: 0, offset: 1.27 },
   ];
   const card = V.card(document.getElementById("worlds"), {
-    title: "Training view versus a tie",
-    sub: "Picture change when the room is 25% too large. The origin camera was the view you could have trained on. The camera to the side was held out.",
+    title: "Picture change when the room is scaled 25%",
+    sub: "The origin camera is the projective gauge. The camera to the side is a different center, so the same scale moves its picture.",
     legend: [{ label: "Camera at the origin", color: "var(--s2)" }, { label: "Camera 0.7 m to the side", color: "var(--s3)" }],
   });
   const rowH = 44, labelW = 156, R = 28, T = 6, W = 720, max = 1.6;
