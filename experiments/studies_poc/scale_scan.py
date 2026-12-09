@@ -19,7 +19,8 @@ K_TRUE = 0.8
 BASELINES = (0.0, 0.05, 0.1, 0.2, 0.4)
 SCANS = (0.0, 0.1, 0.4)
 TRIALS = np.round(np.arange(0.4, 1.61, 0.04), 2)
-FINE = np.round(np.arange(0.6, 1.001, 0.01), 2)
+FINE = np.round(np.arange(0.6, 1.001, 0.02), 2)
+MISMATCH_SEEDS = (2, 3, 4, 5, 6)
 MISMATCH = {"position": 0.02, "color": 0.05}
 
 
@@ -30,11 +31,14 @@ def one(world):
     std = {str(b): scale_std(scene, K_TRUE, b)[0] for b in BASELINES}
     curves = {str(b): scan(scene, K_TRUE, b, TRIALS, rng) for b in SCANS}
     picks = {b: float(TRIALS[int(np.argmin(c))]) for b, c in curves.items()}
-    real = jittered(scene, np.random.default_rng(2), **MISMATCH)
-    mismatch = {}
-    for b in BASELINES[1:]:
-        k_hat, _curve = pick_with_mismatch(scene, real, K_TRUE, b, FINE)
-        mismatch[str(b)] = {"k_pick": k_hat, "relative_error": abs(k_hat - K_TRUE) / K_TRUE}
+    errors = {str(b): [] for b in BASELINES[1:]}
+    for seed in MISMATCH_SEEDS:
+        real = jittered(scene, np.random.default_rng(seed), **MISMATCH)
+        for b in BASELINES[1:]:
+            k_hat, _curve = pick_with_mismatch(scene, real, K_TRUE, b, FINE)
+            errors[str(b)].append(abs(k_hat - K_TRUE) / K_TRUE)
+    mismatch = {b: {"relative_error": float(np.median(e)), "min": float(min(e)), "max": float(max(e)), "all": e}
+                for b, e in errors.items()}
     local_minima = {b: int(np.sum((np.diff(np.sign(np.diff(c))) > 0))) for b, c in curves.items()}
     slug = name.replace("_", "-")
     near, far = view(scene, 0.0), view(scene, K_TRUE * 0.2)
@@ -51,7 +55,7 @@ def main():
         rows = pool.map(one, worlds)
     result = {
         "source": "World Labs public Marble example exports; the second view is rendered from the export",
-        "k_true": K_TRUE, "noise": NOISE, "baselines_m": list(BASELINES), "mismatch_model": MISMATCH,
+        "k_true": K_TRUE, "noise": NOISE, "baselines_m": list(BASELINES), "mismatch_model": MISMATCH, "mismatch_seeds": list(MISMATCH_SEEDS),
         "trials": TRIALS.tolist(), "worlds": rows,
     }
     (ROOT / "results").mkdir(exist_ok=True)

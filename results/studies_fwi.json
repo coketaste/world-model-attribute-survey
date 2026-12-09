@@ -93,5 +93,107 @@
     "true_dv_in_target": 257.0,
     "mean_abs_dv_outside_target": 86.98472818747193
   },
-  "seconds": 36.71929597854614
+  "scale_sweep": [
+    {
+      "scale": 0.98,
+      "history": [
+        {
+          "f0_hz": 150.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.006898683492667819,
+          "final_misfit_over_data_energy": 0.0009440190362654271
+        },
+        {
+          "f0_hz": 300.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.06598717061603729,
+          "final_misfit_over_data_energy": 0.025808386884453537
+        }
+      ],
+      "peak_at": [
+        0.54,
+        -0.8199999999999994
+      ],
+      "peak_distance_to_target": 0.04472135954999554,
+      "mean_dv_in_target": 133.55223232725575,
+      "true_dv_in_target": 257.0,
+      "mean_abs_dv_outside_target": 13.896566655501426
+    },
+    {
+      "scale": 1.02,
+      "history": [
+        {
+          "f0_hz": 150.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.008190674259393826,
+          "final_misfit_over_data_energy": 0.0007432960284383066
+        },
+        {
+          "f0_hz": 300.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.05912296480458378,
+          "final_misfit_over_data_energy": 0.02587369200254127
+        }
+      ],
+      "peak_at": [
+        0.5,
+        -0.7799999999999998
+      ],
+      "peak_distance_to_target": 0.02000000000000024,
+      "mean_dv_in_target": 126.34765771991877,
+      "true_dv_in_target": 257.0,
+      "mean_abs_dv_outside_target": 14.523328780606736
+    },
+    {
+      "scale": 1.05,
+      "history": [
+        {
+          "f0_hz": 150.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.021136148956766247,
+          "final_misfit_over_data_energy": 0.00374265769810426
+        },
+        {
+          "f0_hz": 300.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.2236493467191287,
+          "final_misfit_over_data_energy": 0.0836479207507051
+        }
+      ],
+      "peak_at": [
+        0.30000000000000004,
+        2.7
+      ],
+      "peak_distance_to_target": 3.505709628591621,
+      "mean_dv_in_target": 149.45710083810033,
+      "true_dv_in_target": 257.0,
+      "mean_abs_dv_outside_target": 38.41314448426124
+    },
+    {
+      "scale": 1.1,
+      "history": [
+        {
+          "f0_hz": 150.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.07860149236267282,
+          "final_misfit_over_data_energy": 0.017086239505107792
+        },
+        {
+          "f0_hz": 300.0,
+          "iterations": 30,
+          "start_misfit_over_data_energy": 0.3590607574244571,
+          "final_misfit_over_data_energy": 0.13832729389441753
+        }
+      ],
+      "peak_at": [
+        0.45999999999999996,
+        2.9800000000000004
+      ],
+      "peak_distance_to_target": 3.78021163428716,
+      "mean_dv_in_target": 149.53370986589266,
+      "true_dv_in_target": 257.0,
+      "mean_abs_dv_outside_target": 59.2600622400085
+    }
+  ],
+  "seconds": 214.42205429077148
 }

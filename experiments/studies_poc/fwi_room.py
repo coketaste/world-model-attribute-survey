@@ -32,6 +32,7 @@ DURATION = 0.035
 NOISE = 0.01
 ITERS = 30
 WRONG_SCALE = 1.25
+SWEEP = (0.98, 1.02, 1.05, 1.1)
 
 
 def build(scale=1.0):
@@ -169,6 +170,15 @@ def main():
         a, hist = invert(v_bg, G, sv_bands, obs_bands, pool)
         print("mesh under the scale gauge", flush=True)
         aw, hist_w = invert(v_wrong, Gw, sv_bands, obs_bands, pool)
+        sweep = []
+        for sc in SWEEP:
+            _gs, solid_s = build(scale=sc)
+            rmask_s = region_mask(grid, solid_s)
+            Gs, _cs = gaussian_basis(grid, rmask_s, spacing=0.12, width=0.08)
+            print(f"mesh scaled by {sc}", flush=True)
+            a_s, hist_s = invert(velocity(solid_s), Gs, sv_bands, obs_bands, pool)
+            sweep.append({"scale": sc, "history": hist_s,
+                          **summarize(grid, (Gs @ a_s).reshape(grid.shape), tmask, rmask_s)})
     dv = (G @ a).reshape(grid.shape)
     dvw = (Gw @ aw).reshape(grid.shape)
     first = (G @ -g0).reshape(grid.shape)
@@ -191,6 +201,7 @@ def main():
         "gradient_check": check,
         "tied": {"history": hist, **summarize(grid, dv, tmask, rmask)},
         "wrong_scale": {"scale": WRONG_SCALE, "history": hist_w, **summarize(grid, dvw, tmask, rmask_w)},
+        "scale_sweep": sweep,
         "seconds": time.time() - start,
     }
     (ROOT / "results").mkdir(exist_ok=True)

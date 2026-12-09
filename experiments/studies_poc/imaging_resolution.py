@@ -12,7 +12,7 @@ from figures import write_png
 from wmt.raster import covariances, intrinsics, look_at, render
 from wmt.spz_io import read_spz
 from wmt.study_imaging import psf, resolution_diagonal, weight_matrix
-from wmt.world_example import DATA
+from wmt.world_example import DATA, WORLDS
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "site" / "assets" / "studies"
@@ -20,6 +20,7 @@ WORLD = "rustic_kitchen_with_natural_light"
 TARGET = (0.0, 0.0, 2.5)
 W, H, FOV = 64, 48, 20.0
 EPS_FRACTION = 0.01
+EPS_SWEEP = (0.001, 0.01, 0.1)
 SURVEYS = {
     "one camera": [(0.0, 0.0, 0.0)],
     "three cameras": [(0.0, 0.0, 0.0), (-0.3, 0.0, 0.0), (0.3, 0.0, 0.0)],
@@ -33,7 +34,7 @@ def ramp(t):
     return np.stack([0.15 + 0.85 * t, 0.25 + 0.55 * t, 0.85 - 0.70 * t], -1).astype(np.float32)
 
 
-def analyse(scene, eyes, k):
+def analyse(scene, eyes, k, eps_fraction=EPS_FRACTION):
     Ws = [weight_matrix(scene, *look_at(e, TARGET), k, W, H) for e in eyes]
     Wall = Ws[0]
     for extra in Ws[1:]:
@@ -43,7 +44,7 @@ def analyse(scene, eyes, k):
     Ws_t = Wall[:, touched].tocsc()
     Hm = (Ws_t.T @ Ws_t).toarray()
     diag_h = np.diag(Hm).copy()
-    eps = EPS_FRACTION * float(np.median(diag_h))
+    eps = eps_fraction * float(np.median(diag_h))
     diag_r, _lam, V, filt = resolution_diagonal(Hm, eps)
     return touched, diag_h, diag_r, V, filt, eps
 
@@ -99,9 +100,25 @@ def main():
         write_png(OUT / f"imaging-weight-{slug}.png", (np.clip(render(scene, *cam, k_fig, 192, 144, colors=colors_h, bg=0.9)["image"], 0, 1) * 255).astype(np.uint8))
         print(label, {key: val for key, val in rows[label].items() if key not in ("scatter", "psf_examples")}, flush=True)
         print("  psf", rows[label]["psf_examples"], flush=True)
+    worlds = []
+    for name, label in WORLDS:
+        sc = read_spz(DATA / f"{name}_500k.spz")
+        sc["cov3d"] = covariances(sc["scales"], sc["quats"])
+        for survey in ("one camera", "seven cameras"):
+            for frac in EPS_SWEEP:
+                _t, dh, dr, _V, _f, eps = analyse(sc, SURVEYS[survey], k, frac)
+                loss = dh / (dh + eps) - dr
+                upper = dh >= np.median(dh)
+                worlds.append({"world": name, "label": label, "survey": survey, "eps_fraction": frac,
+                               "primitives_touched": int(len(dh)),
+                               "resolved_over_0.5": float((dr > 0.5).mean()),
+                               "spearman_weight_vs_resolution": float(spearmanr(dh, dr).statistic),
+                               "upper_half_weight_loss_over_0.2": float((loss[upper] > 0.2).mean())})
+                print(label, survey, frac, {k2: round(v, 3) for k2, v in worlds[-1].items() if isinstance(v, float)}, flush=True)
     result = {"world": WORLD, "source": "World Labs public Marble example export",
               "window": {"target": TARGET, "fov_deg": FOV, "pixels": [W, H]},
-              "eps_rule": f"{EPS_FRACTION} x median color weight", "surveys": rows}
+              "eps_rule": f"{EPS_FRACTION} x median color weight", "surveys": rows,
+              "eps_sweep": list(EPS_SWEEP), "worlds": worlds}
     (ROOT / "results").mkdir(exist_ok=True)
     (ROOT / "results" / "studies_imaging.json").write_text(json.dumps(result, indent=2))
 

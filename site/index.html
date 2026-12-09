@@ -32,10 +32,10 @@
   <h2>Read this first</h2>
   <p class="narrow">The studies are the proposal. Each has a proof of concept on public Marble exports, with the recording simulated from the export, so it shows feasibility rather than a result about a real room. The examples below them are checks with known answers. A reviewer can stop at the four cards.</p>
   <div class="grid g2">
-    <a class="card link" href="studies.html#velocity"><span class="tag part">Proof of concept</span><h3>1. Tie the scale first</h3><p class="small">A scale scan picks the hidden scale on all five exports and is flat at zero baseline. When the room differs from the export, 40 cm of baseline gives 0.25–2.6% error.</p></a>
-    <a class="card link" href="studies.html#imaging"><span class="tag part">Proof of concept</span><h3>2. What the cameras resolved</h3><p class="small">The exact resolution matrix on a kitchen window. With one camera, 30% of well-weighted splats lose more than 0.2 of their resolution to cross-talk. With seven, 9%.</p></a>
+    <a class="card link" href="studies.html#velocity"><span class="tag part">Proof of concept</span><h3>1. Tie the scale first</h3><p class="small">A scale scan picks the hidden scale on all five exports and is flat at zero baseline. When the room differs from the export, 40 cm of baseline gives 0.8–2.6% error, near the 2% that Study 4 needs.</p></a>
+    <a class="card link" href="studies.html#imaging"><span class="tag part">Proof of concept</span><h3>2. What the cameras resolved</h3><p class="small">The exact resolution matrix on a kitchen window. With one camera, 30% of well-weighted splats lose more than 0.2 of their resolution to cross-talk. With seven, 9%. Seven cameras help in all five worlds.</p></a>
     <a class="card link" href="studies.html#crosstalk"><span class="tag part">Proof of concept</span><h3>3. Mass, friction, gravity</h3><p class="small">The kitchen floor is 2.5° off the export’s vertical. Of five push designs tested, only pushing and releasing in both directions determines all three parameters.</p></a>
-    <a class="card link" href="studies.html#fwi"><span class="tag part">Simulated recording</span><h3>4. Wave inversion</h3><p class="small">On the tied kitchen floor plan, an adjoint inversion places a hidden object to within 2 cm. On a mesh scaled by 1.25 the misfit stays about 1,000 times higher.</p></a>
+    <a class="card link" href="studies.html#fwi"><span class="tag part">Simulated recording</span><h3>4. Wave inversion</h3><p class="small">On the tied kitchen floor plan, an adjoint inversion places a hidden object to within 2 cm. A 2% scale error still finds it; at 5% the largest update lands 3.5 m away.</p></a>
   </div>
   <div class="callout"><strong>For a reviewer.</strong> The zero image change is the projective gauge, checked numerically. A parameter the picture renderer does not read has derivative zero by construction. Those two facts are correct, and they are already standard. They are not offered as a new generator. Full-waveform inversion is proposed only where a wave is recorded, after the scale has been tied.</div>
 </section>
@@ -62,7 +62,7 @@
 
 <p class="small muted">Background, if you want it: <a href="compare.html">how the systems differ</a>, <a href="ideas.html">working notes</a>, <a href="geophysics.html">a geophysics primer</a>, <a href="literature.html">what already exists</a>, <a href="method.html">method and limits</a>. Comments and corrections are welcome.</p>
 
-<footer><p>The geometry numbers and the pictures on the example pages are derived from five public Marble exports. Mass and friction are a rigid-body calculation, because those exports do not record a push. Illumination, robots, and alignment use a stand-in generator on top of the public geometry. <a href="method.html">Method and limits</a>.</p></footer>
+<footer><p>The geometry numbers and the pictures on the example pages are derived from five public Marble exports. Mass and friction are a rigid-body calculation, because those exports do not record a push. The studies simulate their recordings from the same exports. <a href="method.html">Method and limits</a>.</p></footer>
 </main>
 <script>
 V.nav("index.html");

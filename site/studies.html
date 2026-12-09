@@ -22,7 +22,7 @@
   <p class="lede">Seismic imaging does not migrate reflections on a wrong velocity. Full-waveform inversion does not update a parameter the recording cannot see. The same order applies to a generated world. Tie the kinematic model, report which of it the cameras actually measured, separate parameters that trade off, and invert a wave only when a wave was recorded. Each study below has a proof of concept that runs on World Labs’ public Marble exports. The code is in <code>experiments/studies_poc/</code>, and every number on this page is read from <code>results/studies_*.json</code>.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">What the proofs of concept show</div><p>A camera baseline fixes the export’s scale, to about 0.25–2.6% at 40 cm when the room and the export differ. Splat color resolution is lost to cross-talk on edges, and more cameras recover it. Reversing a push separates friction from the gravity angle. A tied mesh lets a waveform inversion find an object the mesh lacks. A mesh scaled by 1.25 does not.</p></div>
+  <div><div class="glance-label">What the proofs of concept show</div><p>A camera baseline fixes the export’s scale, to 0.8–2.6% at 40 cm (median over five stand-in rooms per world) when the room and the export differ. Splat color resolution is lost to cross-talk on edges, more in cluttered rooms than in open scenes, and more cameras recover it in all five worlds. Reversing a push separates friction from the gravity angle. A tied mesh lets a waveform inversion find an object the mesh lacks. With a 2% scale error it still finds it. With 5% or more it does not, so Study 1 must deliver about 2%.</p></div>
   <div><div class="glance-label">What they do not show</div><p>Each recording is simulated from the export. No real second photograph, no real push, and no real room impulse response was used. The studies prove the methods and the survey designs are feasible on real generated geometry. They are not yet results about the real rooms.</p></div>
 </aside>
 <nav class="card" aria-label="Studies on this page"><p class="small"><a href="#velocity">1. Velocity building</a> · <a href="#imaging">2. Imaging resolution</a> · <a href="#crosstalk">3. Cross-talk</a> · <a href="#fwi">4. Waveform inversion</a> · <a href="#limits">Limits</a></p></nav>
@@ -42,7 +42,7 @@
 <h3>Proof of concept: a scale scan</h3>
 <div class="card"><p><code>x ↦ λx about the camera ⇒ ∂I/∂λ = 0. &nbsp; Export = k units per meter. A camera moved b meters sits at k·b units.</code></p>
 <p><code>J(k) = ⟨ (I(k·b) − I_rec)² ⟩, &nbsp; σ_k = σ_noise / √( Σ_p (∂I/∂k)² )</code></p>
-<p class="small">This is a velocity scan. Each trial k predicts the second view, the way each trial velocity predicts a moveout curve, and the minimum of the misfit picks k. With b = 0 every trial gives the same picture, so J is flat: the gauge. The recorded view is rendered from the export at a hidden k = 0.8. In a second test it comes from a copy of the export with independent errors of 0.02 units in every splat position and 0.05 in every color, standing in for a real room that the generator matched only approximately.</p></div>
+<p class="small">This is a velocity scan. Each trial k predicts the second view, the way each trial velocity predicts a moveout curve, and the minimum of the misfit picks k. With b = 0 every trial gives the same picture, so J is flat: the gauge. The recorded view is rendered from the export at a hidden k = 0.8. In a second test it comes from a copy of the export with independent errors of 0.02 units in every splat position and 0.05 in every color, standing in for a real room that the generator matched only approximately. Five independent copies are drawn per world, and the scan is refined on a 0.02 grid with a parabola through the minimum.</p></div>
 <div id="s1-scan"></div>
 <div id="s1-error"></div>
 <div class="grid g3">
@@ -50,16 +50,17 @@
 <figure class="fig"><img src="assets/studies/scale-parallax-elegant-library-with-fireplace.png" alt="Parallax in the library."><figcaption><b>Library.</b></figcaption></figure>
 <figure class="fig"><img src="assets/studies/scale-parallax-narrow-european-cobblestone-lane.png" alt="Parallax in the cobblestone lane; the far street changes little."><figcaption><b>Cobblestone lane.</b> Distant facades move little. This world has the largest scale error.</figcaption></figure>
 </div>
-<div class="card"><p><b>What it shows.</b> On all five exports the scan has one minimum and picks k = 0.8 exactly at 10 cm and 40 cm, and it is exactly flat at b = 0. With pixel noise alone the predicted error is 0.004–0.06%, which is not a useful number: the export matches itself. With the stand-in room, the error is 1–16% at a 5 cm baseline and 0.25–2.6% at 40 cm. The error comes from the mismatch between room and export, not from noise, and in most worlds it falls as the baseline grows, as offset does in velocity analysis.</p>
+<div class="card"><p><b>What it shows.</b> On all five exports the scan has one minimum and picks k = 0.8 exactly at 10 cm and 40 cm, and it is exactly flat at b = 0. With pixel noise alone the predicted error is 0.004–0.06%, which is not a useful number: the export matches itself. With the stand-in rooms, the median error is 1.9–16% at a 5 cm baseline and 0.8–2.6% at 40 cm; the worst single draw is 18% and 2.7%. The error comes from the mismatch between room and export, not from noise. In every world it is lower at 40 cm than at 5 cm, though not always steadily in between, as offset helps velocity analysis without guaranteeing each step. Study 4 sets the accuracy needed: its inversion still finds the object at a 2% scale error and loses it at 5%. The rustic kitchen at 40 cm (median 1.5%, worst draw 2.2%) is at that limit; a 5 cm baseline is not enough in any world.</p>
 <p><b>What it does not show.</b> The real mismatch between a Marble world and a photograph of the same room. The next step is one real second photograph taken a measured distance from the first, with k picked by this scan and checked against a tape measure.</p></div>
 
 <h2 id="imaging">2. Imaging resolution: what the survey actually resolved</h2>
 <p>A migrated section is not equally resolved everywhere. Fichtner and Trampert (2011) show that the diagonal of the sensitivity matrix is not the resolution: two cells can be equally sensitive while one is resolved and the other trades off with its neighbours. World Labs’ own guide says parts the cameras never see are filled in plausibly. A support report should say which primitives the views determine.</p>
-<h3>Proof of concept: color resolution on the rustic kitchen</h3>
+<h3>Proof of concept: color resolution on the rustic kitchen, then all five worlds</h3>
 <div class="card"><p><code>d = W c, &nbsp; W[p, i] = wᵢ(p) = αᵢ(p) ∏_{j in front}(1 − αⱼ(p)), &nbsp; H = WᵀW</code></p>
 <p><code>ĉ = (H + εI)⁻¹ Wᵀ d = R c, &nbsp; R = (H + εI)⁻¹ H, &nbsp; isolated value Hᵢᵢ / (Hᵢᵢ + ε) ≥ Rᵢᵢ</code></p>
 <p class="small">Geometry and opacity are held fixed, so the picture is exactly linear in the splat colors. W is the renderer’s own blending weights; it reproduces the render to 4 × 10⁻⁴. The window is a 20° view, 64 × 48 pixels, of the kitchen shelves at full density (all 500k splats loaded, about 5,000–8,700 involved). H is formed densely and diagonalized, so R is exact, not sampled. ε is 1% of the median color weight. A splat that shares no pixels with another has Rᵢᵢ = Hᵢᵢ/(Hᵢᵢ + ε). The gap between that value and Rᵢᵢ is the resolution lost to cross-talk.</p></div>
 <div id="s2-bars"></div>
+<div id="s2-worlds"></div>
 <div class="grid g2">
 <figure class="fig"><img src="assets/studies/imaging-window.png" alt="The window: kitchen shelves with pans, tiles and a counter."><figcaption><b>The window.</b> The 20° patch every survey looks at.</figcaption></figure>
 <figure class="fig"><img src="assets/studies/imaging-weight-one-camera.png" alt="Color weight per splat for one camera; edges are yellow."><figcaption><b>Color weight, one camera.</b> Hᵢᵢ, the sensitivity diagonal. Yellow is high.</figcaption></figure>
@@ -67,6 +68,7 @@
 <figure class="fig"><img src="assets/studies/imaging-crosstalk-seven-cameras.png" alt="Resolution lost to cross-talk with seven cameras; almost all blue."><figcaption><b>Lost to cross-talk, seven cameras.</b> Offsets of up to 0.6 units separate what one view blends.</figcaption></figure>
 </div>
 <div class="card"><p><b>What it shows.</b> Here the sensitivity diagonal ranks resolution well (rank correlation 0.94–0.96), and almost no splat in the top quarter of weight is unresolved. That agreement is expected: Rᵢᵢ rises with Hᵢᵢ for an isolated splat. The off-diagonal part is real all the same. With one camera, 30% of the splats in the upper half of weight lose more than 0.2 of their resolution to cross-talk and 12% lose more than 0.5. The worst point-spread function has Rᵢᵢ = 0.03 and spreads over about 100 primitives. Three cameras cut those shares to 14% and 4%, and seven to 9% and 1.6%. The diagonal alone cannot say which splats those are. R can.</p>
+<p><b>Across worlds and damping.</b> The same window ahead of each export’s camera gives the same ordering in all five worlds. With one camera the three indoor rooms lose more than 0.2 on 29–35% of their upper-half splats, the modern house and the lane on 5–7%; seven cameras lower the share in every world. The absolute shares depend on ε: at 0.1% of the median weight the kitchen’s one-camera share is 21%, at 10% it is 44%. Seven cameras beat one at every ε tried, in every world. A support report should therefore quote its damping, as a resolution analysis in tomography does.</p>
 <p><b>What it does not show.</b> The support of a real Marble world. The cameras here are designed views around the export’s origin, not the views that built it, which the public files do not include. Only color is resolved. Geometry and opacity make the problem nonlinear. The next step is the same report with the generator’s input views, or with a capture whose cameras are known.</p></div>
 
 <h2 id="crosstalk">3. Multi-parameter cross-talk: mass, friction and the direction of gravity</h2>
@@ -96,7 +98,9 @@
 <figure class="fig"><img src="assets/studies/fwi-wrong-scale.png" alt="Recovered velocity on a mesh scaled by 1.25: anomalies smeared across the room."><figcaption><b>Recovered, mesh scaled by 1.25.</b> The update fills the room trying to fix walls in the wrong place. Peak 3.55 m away.</figcaption></figure>
 </div>
 <div id="s4-misfit"></div>
+<div id="s4-sweep"></div>
 <div class="card"><p><b>What it shows.</b> With the tied mesh as background, the inversion drives the misfit to 1–2 × 10⁻⁴ of the data energy, the level the 1% noise sets, and places the object to within one cell. On the same data, a mesh scaled by 1.25 stalls at 0.24, about a thousand times higher, and puts its largest update 3.55 m from the object. That is migration on the wrong velocity, measured: the waveform step needs Study 1 first.</p>
+<p><b>How good the tie must be.</b> Rerun on meshes scaled by 0.98, 1.02, 1.05 and 1.1, the inversion still places the object within 2–4.5 cm at a 2% error either way, with about the same recovered contrast, but with six times more spurious update elsewhere (a mean |Δv| of 14 m/s against 2.3). Its misfit stays at 0.026, a hundred times the noise floor, so the residual flags the wrong background even when the image is right. At 5% the largest update moves 3.5 m from the object, and at 10% 3.8 m. The tolerance lies between 2% and 5%. Study 1’s 40 cm baseline reaches it (0.8–2.6%), and its 5 cm baseline does not.</p>
 <p><b>What it does not show.</b> Real acoustics. The same solver makes and inverts the data (an inverse crime, softened only by noise). The model is 2D, constant-density, with a toy wall contrast. A room impulse response, an impact or radar in a room with a tied export is the next step. Until then this is a feasibility test on real geometry, not a result about any room.</p></div>
 
 <h2 id="limits">What is deliberately not in the program</h2>
@@ -143,12 +147,12 @@ function lineChart(mount, { title, sub, series, xDomain, yDomain, xLabel, yLabel
   const bs = sc.baselines_m.slice(1);
   const e = lineChart(document.getElementById("s1-error"), {
     title: "Scale error when the room is not the export",
-    sub: "Relative error of the picked k against a recorded view from the perturbed copy (positions ±0.02, colors ±0.05), by baseline.",
+    sub: "Median relative error of the picked k over five perturbed copies (positions ±0.02, colors ±0.05), by baseline. The table gives the range over the five.",
     series: sc.worlds.map((w, i) => ({ label: w.label, color: pal[i], x: bs.map((b) => b * 100), y: bs.map((b) => 100 * w.mismatch[String(b)].relative_error) })),
     xDomain: [0, 42], yDomain: [0, 18], xTicks: [5, 10, 20, 40], yTicks: [0, 5, 10, 15], yFmt: (v) => v + "%",
     xLabel: "baseline, cm", yLabel: "error in k",
   });
-  V.addTable(e, ["World", "5 cm", "10 cm", "20 cm", "40 cm", "Noise-only σ at 40 cm"], sc.worlds.map((w) => [w.label, ...bs.map((b) => pct(w.mismatch[String(b)].relative_error)), pct(w.k_std["0.4"] / sc.k_true, 3)]));
+  V.addTable(e, ["World", "5 cm", "10 cm", "20 cm", "40 cm", "Noise-only σ at 40 cm"], sc.worlds.map((w) => [w.label, ...bs.map((b) => { const m = w.mismatch[String(b)]; return `${pct(m.relative_error)} (${pct(m.min)}–${pct(m.max)})`; }), pct(w.k_std["0.4"] / sc.k_true, 3)]));
 })();
 
 (function study2() {
@@ -157,6 +161,12 @@ function lineChart(mount, { title, sub, series, xDomain, yDomain, xLabel, yLabel
   V.hbars(c, { items: names.map((n) => ({ label: n, value: 100 * sv[n]["upper_half_weight_loss_over_0.2"], color: "var(--s2)" })), max: 40, valueFmt: (v) => v.toFixed(0) + "%", labelW: 150 });
   V.addTable(c, ["Survey", "Splats involved", "R > 0.5", "Rank correlation H vs R", "Loss > 0.2", "Loss > 0.5", "Worst PSF: Rᵢᵢ", "Worst PSF: primitives"],
     names.map((n) => { const s = sv[n], p = s.psf_examples[0]; return [n, s.primitives_touched, pct(s["resolved_over_0.5"]), s.spearman_weight_vs_resolution.toFixed(2), pct(s["upper_half_weight_loss_over_0.2"]), pct(s["upper_half_weight_loss_over_0.5"]), p.r_ii.toFixed(2), Math.round(p.effective_primitives)]; }));
+  const ws = S.imaging.worlds, eps = S.imaging.eps_sweep, labels = [...new Set(ws.map((w) => w.label))];
+  const at = (l, s, e) => ws.find((w) => w.label === l && w.survey === s && w.eps_fraction === e);
+  const w = V.card(document.getElementById("s2-worlds"), { title: "The same report on all five worlds", sub: "Share of upper-half-weight splats losing more than 0.2 to cross-talk, one camera against seven, for each damping ε (a fraction of the median color weight)." });
+  V.hbars(w, { items: labels.flatMap((l) => ["one camera", "seven cameras"].map((s) => ({ label: `${l}, ${s === "one camera" ? "1" : "7"} cam`, value: 100 * at(l, s, 0.01)["upper_half_weight_loss_over_0.2"], color: s === "one camera" ? "var(--s2)" : "var(--s3)" }))), max: 40, valueFmt: (v) => v.toFixed(0) + "%", labelW: 210 });
+  V.addTable(w, ["World", "Survey", "Splats involved", "Rank correlation H vs R at ε = 1%", ...eps.map((e) => `Loss > 0.2, ε = ${100 * e}%`)],
+    labels.flatMap((l) => ["one camera", "seven cameras"].map((s) => [l, s, at(l, s, 0.01).primitives_touched, at(l, s, 0.01).spearman_weight_vs_resolution.toFixed(2), ...eps.map((e) => pct(at(l, s, e)["upper_half_weight_loss_over_0.2"]))])));
 })();
 
 (function study3() {
@@ -192,6 +202,16 @@ function lineChart(mount, { title, sub, series, xDomain, yDomain, xLabel, yLabel
   const g = V.card(document.getElementById("s4-misfit"), { title: "Adjoint gradient against central differences", sub: "Three random directions in the 490 Gaussian amplitudes, at zero amplitude." });
   V.hbars(g, { items: fw.gradient_check.map((r, i) => ({ label: "direction " + (i + 1), value: 100 * r.relative_error, color: "var(--s1)" })), max: 0.025, valueFmt: (v) => v.toFixed(3) + "%", labelW: 150 });
   V.addTable(g, ["Direction", "Finite difference", "Adjoint", "Relative error"], fw.gradient_check.map((r, i) => [i + 1, r.finite_difference.toExponential(4), r.adjoint.toExponential(4), (100 * r.relative_error).toFixed(3) + "%"]));
+  const sw = [{ scale: 1, ...fw.tied }, ...fw.scale_sweep, fw.wrong_scale].sort((a, b) => a.scale - b.scale);
+  const s = lineChart(document.getElementById("s4-sweep"), {
+    title: "How good the scale tie must be",
+    sub: "Distance from the hidden object to the largest velocity update, for meshes scaled by 0.98–1.25 on the same data. A scale of 1 is the tied mesh.",
+    series: [{ label: "peak distance to object", color: "var(--s2)", x: sw.map((r) => r.scale), y: sw.map((r) => r.peak_distance_to_target) }],
+    xDomain: [0.96, 1.27], yDomain: [0, 4], xTicks: [0.98, 1, 1.02, 1.05, 1.1, 1.25], yTicks: [0, 1, 2, 3, 4], yFmt: (v) => v + " m",
+    xLabel: "mesh scale", yLabel: "peak distance",
+  });
+  V.addTable(s, ["Mesh scale", "300 Hz final misfit / energy", "Peak distance to object", "Mean Δv in object (true 257 m/s)", "Mean |Δv| elsewhere"],
+    sw.map((r) => [r.scale.toFixed(2), r.history[1].final_misfit_over_data_energy.toExponential(1), (100 * r.peak_distance_to_target).toFixed(0) + " cm", r.mean_dv_in_target.toFixed(0) + " m/s", r.mean_abs_dv_outside_target.toFixed(1) + " m/s"]));
 })();
 </script>
 </body>

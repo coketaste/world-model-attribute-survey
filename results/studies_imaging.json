@@ -3880,5 +3880,312 @@
         ]
       }
     }
-  }
+  },
+  "eps_sweep": [
+    0.001,
+    0.01,
+    0.1
+  ],
+  "worlds": [
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "survey": "one camera",
+      "eps_fraction": 0.001,
+      "primitives_touched": 5044,
+      "resolved_over_0.5": 0.5578905630452022,
+      "spearman_weight_vs_resolution": 0.9126730580263137,
+      "upper_half_weight_loss_over_0.2": 0.20856463124504362
+    },
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "survey": "one camera",
+      "eps_fraction": 0.01,
+      "primitives_touched": 5044,
+      "resolved_over_0.5": 0.48334655035685964,
+      "spearman_weight_vs_resolution": 0.9410643621981589,
+      "upper_half_weight_loss_over_0.2": 0.295796986518636
+    },
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "survey": "one camera",
+      "eps_fraction": 0.1,
+      "primitives_touched": 5044,
+      "resolved_over_0.5": 0.3921490880253767,
+      "spearman_weight_vs_resolution": 0.9668835871751968,
+      "upper_half_weight_loss_over_0.2": 0.4401268834258525
+    },
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "survey": "seven cameras",
+      "eps_fraction": 0.001,
+      "primitives_touched": 8654,
+      "resolved_over_0.5": 0.7312225560434481,
+      "spearman_weight_vs_resolution": 0.9251081339016334,
+      "upper_half_weight_loss_over_0.2": 0.03975040443725445
+    },
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "survey": "seven cameras",
+      "eps_fraction": 0.01,
+      "primitives_touched": 8654,
+      "resolved_over_0.5": 0.6304599029350589,
+      "spearman_weight_vs_resolution": 0.9559083769556008,
+      "upper_half_weight_loss_over_0.2": 0.09198058701178646
+    },
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "survey": "seven cameras",
+      "eps_fraction": 0.1,
+      "primitives_touched": 8654,
+      "resolved_over_0.5": 0.496071180956783,
+      "spearman_weight_vs_resolution": 0.9771422247895406,
+      "upper_half_weight_loss_over_0.2": 0.24797781372775596
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "survey": "one camera",
+      "eps_fraction": 0.001,
+      "primitives_touched": 5372,
+      "resolved_over_0.5": 0.5279225614296351,
+      "spearman_weight_vs_resolution": 0.9171873760490765,
+      "upper_half_weight_loss_over_0.2": 0.26209977661950856
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "survey": "one camera",
+      "eps_fraction": 0.01,
+      "primitives_touched": 5372,
+      "resolved_over_0.5": 0.4584884586746091,
+      "spearman_weight_vs_resolution": 0.938395521858561,
+      "upper_half_weight_loss_over_0.2": 0.3536857781087118
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "survey": "one camera",
+      "eps_fraction": 0.1,
+      "primitives_touched": 5372,
+      "resolved_over_0.5": 0.36932241250930753,
+      "spearman_weight_vs_resolution": 0.9604984552024013,
+      "upper_half_weight_loss_over_0.2": 0.4959046909903202
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "survey": "seven cameras",
+      "eps_fraction": 0.001,
+      "primitives_touched": 11630,
+      "resolved_over_0.5": 0.6385210662080826,
+      "spearman_weight_vs_resolution": 0.8856342028046233,
+      "upper_half_weight_loss_over_0.2": 0.13912295786758383
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "survey": "seven cameras",
+      "eps_fraction": 0.01,
+      "primitives_touched": 11630,
+      "resolved_over_0.5": 0.5564918314703353,
+      "spearman_weight_vs_resolution": 0.929608604217015,
+      "upper_half_weight_loss_over_0.2": 0.19931212381771282
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "survey": "seven cameras",
+      "eps_fraction": 0.1,
+      "primitives_touched": 11630,
+      "resolved_over_0.5": 0.43774720550300944,
+      "spearman_weight_vs_resolution": 0.9634175347214639,
+      "upper_half_weight_loss_over_0.2": 0.3427343078245916
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "survey": "one camera",
+      "eps_fraction": 0.001,
+      "primitives_touched": 4131,
+      "resolved_over_0.5": 0.6245461147421931,
+      "spearman_weight_vs_resolution": 0.9188920075431563,
+      "upper_half_weight_loss_over_0.2": 0.1510164569215876
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "survey": "one camera",
+      "eps_fraction": 0.01,
+      "primitives_touched": 4131,
+      "resolved_over_0.5": 0.5182764463810215,
+      "spearman_weight_vs_resolution": 0.9426852244256115,
+      "upper_half_weight_loss_over_0.2": 0.2933204259438529
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "survey": "one camera",
+      "eps_fraction": 0.1,
+      "primitives_touched": 4131,
+      "resolved_over_0.5": 0.40159767610748004,
+      "spearman_weight_vs_resolution": 0.9636796421772889,
+      "upper_half_weight_loss_over_0.2": 0.4801548886737657
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "survey": "seven cameras",
+      "eps_fraction": 0.001,
+      "primitives_touched": 7700,
+      "resolved_over_0.5": 0.7316883116883117,
+      "spearman_weight_vs_resolution": 0.9271069777709907,
+      "upper_half_weight_loss_over_0.2": 0.04051948051948052
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "survey": "seven cameras",
+      "eps_fraction": 0.01,
+      "primitives_touched": 7700,
+      "resolved_over_0.5": 0.6264935064935065,
+      "spearman_weight_vs_resolution": 0.9545300576604133,
+      "upper_half_weight_loss_over_0.2": 0.09090909090909091
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "survey": "seven cameras",
+      "eps_fraction": 0.1,
+      "primitives_touched": 7700,
+      "resolved_over_0.5": 0.4879220779220779,
+      "spearman_weight_vs_resolution": 0.9735268977098199,
+      "upper_half_weight_loss_over_0.2": 0.26051948051948054
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "survey": "one camera",
+      "eps_fraction": 0.001,
+      "primitives_touched": 2372,
+      "resolved_over_0.5": 0.7436762225969646,
+      "spearman_weight_vs_resolution": 0.9392673939558961,
+      "upper_half_weight_loss_over_0.2": 0.011804384485666104
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "survey": "one camera",
+      "eps_fraction": 0.01,
+      "primitives_touched": 2372,
+      "resolved_over_0.5": 0.6454468802698144,
+      "spearman_weight_vs_resolution": 0.955492964606441,
+      "upper_half_weight_loss_over_0.2": 0.05227655986509275
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "survey": "one camera",
+      "eps_fraction": 0.1,
+      "primitives_touched": 2372,
+      "resolved_over_0.5": 0.5269814502529511,
+      "spearman_weight_vs_resolution": 0.9719671046086221,
+      "upper_half_weight_loss_over_0.2": 0.22344013490725126
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "survey": "seven cameras",
+      "eps_fraction": 0.001,
+      "primitives_touched": 4699,
+      "resolved_over_0.5": 0.7708022983613535,
+      "spearman_weight_vs_resolution": 0.961820093934062,
+      "upper_half_weight_loss_over_0.2": 0.005531914893617021
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "survey": "seven cameras",
+      "eps_fraction": 0.01,
+      "primitives_touched": 4699,
+      "resolved_over_0.5": 0.6692913385826772,
+      "spearman_weight_vs_resolution": 0.9735371264760464,
+      "upper_half_weight_loss_over_0.2": 0.020851063829787235
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "survey": "seven cameras",
+      "eps_fraction": 0.1,
+      "primitives_touched": 4699,
+      "resolved_over_0.5": 0.5586294956373696,
+      "spearman_weight_vs_resolution": 0.983680968563667,
+      "upper_half_weight_loss_over_0.2": 0.09574468085106383
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "survey": "one camera",
+      "eps_fraction": 0.001,
+      "primitives_touched": 2394,
+      "resolved_over_0.5": 0.7351712614870509,
+      "spearman_weight_vs_resolution": 0.92177090044581,
+      "upper_half_weight_loss_over_0.2": 0.018379281537176273
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "survey": "one camera",
+      "eps_fraction": 0.01,
+      "primitives_touched": 2394,
+      "resolved_over_0.5": 0.6495405179615706,
+      "spearman_weight_vs_resolution": 0.9434970308343289,
+      "upper_half_weight_loss_over_0.2": 0.07351712614870509
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "survey": "one camera",
+      "eps_fraction": 0.1,
+      "primitives_touched": 2394,
+      "resolved_over_0.5": 0.5150375939849624,
+      "spearman_weight_vs_resolution": 0.9655084028797366,
+      "upper_half_weight_loss_over_0.2": 0.23893065998329155
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "survey": "seven cameras",
+      "eps_fraction": 0.001,
+      "primitives_touched": 4267,
+      "resolved_over_0.5": 0.7846262010780408,
+      "spearman_weight_vs_resolution": 0.9630692235768548,
+      "upper_half_weight_loss_over_0.2": 0.00046860356138706655
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "survey": "seven cameras",
+      "eps_fraction": 0.01,
+      "primitives_touched": 4267,
+      "resolved_over_0.5": 0.7051792828685259,
+      "spearman_weight_vs_resolution": 0.9710417841959043,
+      "upper_half_weight_loss_over_0.2": 0.007497656982193065
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "survey": "seven cameras",
+      "eps_fraction": 0.1,
+      "primitives_touched": 4267,
+      "resolved_over_0.5": 0.5936254980079682,
+      "spearman_weight_vs_resolution": 0.9796763802168745,
+      "upper_half_weight_loss_over_0.2": 0.09044048734770384
+    }
+  ]
 }
