@@ -20,7 +20,7 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Background</p>
   <h1>How world models and seismic imaging differ</h1>
-  <p class="lede">Read the <a href="index.html">note</a> and the <a href="examples.html">examples</a> first. This page is background: how a camera survey and a seismic survey recover different attributes, with public descriptions of world models as illustration.</p>
+  <p class="lede">Read the <a href="index.html">note</a> and the <a href="experiments.html">examples</a> first. This page is background: how a camera survey and a seismic survey recover different attributes, with public descriptions of world models as illustration.</p>
 </section>
 
 <aside class="glance" aria-label="At a glance">
@@ -115,7 +115,7 @@
 <h2>Feasible work from a geophysics background</h2>
 <p class="narrow">Each line below uses one piece of seismic practice on the observation that actually supports it. None of them requires a Marble account, and none of them ranks a company's product.</p>
 <div class="grid g3">
-  <div class="card"><h3>1. A resolution card for cameras</h3><p class="small">On a synthetic room with known truth, spike-test four modes: global scale, a wall behind an occluder, depth versus size, and a penetration. Publish the smear of each mode. This is a point-spread function for the kinematic quantities the taxonomy post flags. It replaces another visibility score. The illumination experiment already showed that a color-Hessian diagonal ties plain visibility.</p>
+  <div class="card"><h3>1. A resolution card for cameras</h3><p class="small">On a synthetic room with known truth, spike-test four modes: global scale, a wall behind an occluder, depth versus size, and a penetration. Publish the smear of each mode. This is a point-spread function for the kinematic quantities the taxonomy post flags. It replaces another visibility score: a color-Hessian diagonal is a sensitivity, not a point-spread function.</p>
     <p class="small">Later, and only after reading the current Atlas terms: on a room you measured, ask whether the published depth confidence asset grows where those geometric errors grow. Report the calibration. Do not publish a leaderboard.</p></div>
   <div class="card"><h3>2. A survey for mass and friction</h3><p class="small">In a public rigid-body simulator, run a drop, a slide, and a push. Report the cross-talk matrix of shape, mass, and friction: which experiment moves which parameter. Include one wrong contact model, so the trajectory error stays small while the intrinsic parameter is wrong. The beam figure already sketches this (about 2% held-out waveform error, about 25% stiffness error under a wrong support). Put a reproducible version in the repository.</p>
     <p class="small">This is the acquisition-design contribution, aimed at the sentence in the real-to-sim-to-real post. It is multi-parameter experimental design. It is not acoustic inversion of a photograph.</p></div>

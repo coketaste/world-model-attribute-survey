@@ -74,7 +74,7 @@
 
 <h2 id="fwi">4. Full-waveform inversion, only where a wave is recorded</h2>
 <p>This is the part of the program that uses the wave equation. It does not run on a photograph, a splat, or a panorama. Those have angles and color. A wave inversion needs a source, receivers, a clock, and an equation. Atlas and Marble, as described in public, do not record a shot gather. A finite-difference solver placed on a mesh would be a new simulation, not an inversion of data they recorded.</p>
-<div class="card"><p><code>∂J/∂aᵢ = ⟨ u† , ∂L/∂aᵢ u ⟩</code></p>
+<div class="card"><p><code>L(m) u = f, &nbsp; ∂J/∂aᵢ = −⟨ u† , (∂L/∂aᵢ) u ⟩</code></p>
 <p class="small">J is the waveform misfit. u is the forward wavefield and u† is the adjoint field run backward from the data residual. The derivative with respect to a Gaussian velocity coefficient aᵢ is nonzero when that primitive sits where the two fields overlap. It can be nonzero at aᵢ = 0, which is why a new primitive can be inserted at zero amplitude without changing the current model, and still receive an update. None of this derivative exists for a color photograph.</p></div>
 <div id="wave"></div>
 <p>The study waits for a recording that is a wave: a room impulse response, an impact, radar, or ultrasound, in a room whose metric scale has already been tied by Study 1. The exported mesh is the background geometry only after that tie. Source and receiver positions are designed for one attribute the cameras cannot see, and the resolution of that attribute is published with the result. The study is retired if the recording does not move when that attribute moves. Until there is a recording, this study has no data, and it should not be replaced by a picture.</p>

@@ -97,7 +97,7 @@ const E = V.el;
 const cards = document.getElementById("cards");
 [
   ["photo", "Resolution", "pass", "World Labs exports", "Five Marble examples. Picture depth and collider depth agree. A 25% scale does not move the picture.", "resolution.html"],
-  ["params", "Survey", "pass", "World Labs exports", "One photo sees 16–41% of the collider. The files contain no mass and no friction.", "survey.html"],
+  ["params", "Survey", "pass", "World Labs exports", "16–41% of the collider is inside one photo’s frame. The files contain no mass and no friction.", "survey.html"],
   ["grade", "Discrepancy", "pass", "World Labs exports", "Scaling the splats leaves the picture unchanged and moves the contact gap from about 0.05 to about 0.7.", "discrepancy.html"],
   ["world", "Splats", "pass", "World Labs exports", "Most of the color that meets the collider already sits on that surface. The picture still does not set a physical amplitude.", "splats.html"],
 ].forEach(([icon, title, kind, badge, text, href]) => cards.append(E("a", { class: "card link", href },

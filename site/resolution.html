@@ -36,7 +36,7 @@
 <tr><td>Cobblestone lane</td><td>2.20</td><td>2.17</td><td>0.05</td><td>0</td><td>yes</td></tr>
 </tbody>
 </table></div>
-<p class="small muted">Depths are medians, in the export’s coordinates, on pixels where both surfaces are present. A second view from the same camera position, 90° around, also leaves the scaled picture unchanged. A camera moved 0.7 m sideways does see the scale; that measurement is the chart further down.</p>
+<p class="small muted">Depths are medians, in the export’s coordinates, on pixels where both surfaces are present. A second view from the same camera position, 90° around, also leaves the scaled picture unchanged. A camera moved 0.7 export units sideways does see the scale; that measurement is the chart further down. The exports carry no metric scale, so these offsets are not meters.</p>
 <h2>The picture and the collider</h2>
 <p>Blue in the depth image is near and yellow is far. The two views are the same camera. The picture is what the splats paint. The depth image is the collider, the surface shipped for contact.</p>
 <div class="grid g2">
@@ -81,7 +81,7 @@ const worlds = [
   const kids = [];
   const ray = (x1, y1, x2, y2) => E("line", { x1, y1, x2, y2, class: "s-s1 thin dash" });
   kids.push(E("text", { x: 200, y: 28, class: "t-strong", "text-anchor": "middle" }, "One camera center"));
-  kids.push(E("text", { x: 580, y: 28, class: "t-strong", "text-anchor": "middle" }, "A second center, 0.7 m away"));
+  kids.push(E("text", { x: 580, y: 28, class: "t-strong", "text-anchor": "middle" }, "A second center, 0.7 units away"));
   [[80, 160], [460, 160]].forEach(([x]) => {
     kids.push(E("circle", { cx: x, cy: 170, r: 8, class: "f-ink" }));
     kids.push(ray(x, 170, x + 90, 70), ray(x, 170, x + 90, 250));
@@ -92,7 +92,7 @@ const worlds = [
   kids.push(E("text", { x: 200, y: 300, class: "t-muted", "text-anchor": "middle" }, "Scale, and depth with size, stay inside the angles"));
   kids.push(E("text", { x: 580, y: 300, class: "t-muted", "text-anchor": "middle" }, "The baseline makes scale a different angle"));
   document.getElementById("scene").append(V.figure(V.diagram(780, 320, kids),
-    E("span", {}, E("b", {}, "Two centers, two rows of the card. "), "The export camera sits at the origin. Scaling the whole room about that point leaves its picture unchanged. A camera shifted 0.7 m sideways, still looking the same way, sees that scale. Color and depth of a surface inside the first picture are a separate row.")));
+    E("span", {}, E("b", {}, "Two centers, two rows of the card. "), "The export camera sits at the origin. Scaling the whole room about that point leaves its picture unchanged. A camera shifted 0.7 units sideways, still looking the same way, sees that scale. Color and depth of a surface inside the first picture are a separate row.")));
 })();
 function grouped(mount, title, sub, series) {
   const card = V.card(mount, { title, sub, legend: series.map((s) => ({ label: s.name, color: s.color })) });
@@ -127,12 +127,12 @@ const surface = grouped(document.getElementById("chart"),
     { key: "depth", name: "Depth alone", color: "var(--s1)", cls: "f-s1" },
     { key: "color", name: "Color of that surface", color: "var(--s3)", cls: "f-s3" },
   ]);
-V.addTable(surface, ["World", "Depth and size", "Depth alone", "Color", "Global scale", "Unseen color", "Sideways 0.4 m", "Scale from the side"],
+V.addTable(surface, ["World", "Depth and size", "Depth alone", "Color", "Global scale", "Unseen color", "Sideways 0.4 units", "Scale from the side"],
   worlds.map((w) => [w.label, w.both.toFixed(2), w.depth.toFixed(2), w.color.toFixed(2), "0", "0", w.shift.toFixed(2), w.offset.toFixed(2)]));
 grouped(document.getElementById("offset"),
   "Global scale, from the camera that was not used",
   "Same 25% scale of the whole room. The origin camera is a hairline at zero. The offset camera is not.",
-  [{ key: "offset", name: "Scale, seen from 0.7 m to the side", color: "var(--s3)", cls: "f-s3" }]);
+  [{ key: "offset", name: "Scale, seen from 0.7 units to the side", color: "var(--s3)", cls: "f-s3" }]);
 </script>
 </body>
 </html>

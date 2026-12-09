@@ -18,7 +18,7 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · survey design</p>
   <h1>Which part of a World Labs world does one photo see?</h1>
-  <p class="lede">The input is the same five free Marble exports. The collider is the surface World Labs ships for contact. One forward photograph sees between 16% and 41% of that surface. Between 37% and 58% of it sits behind the camera. The panorama, where the export includes one, is still a single camera position, so it does not turn the depths into meters. The files contain no mass and no friction.</p>
+  <p class="lede">The input is the same five free Marble exports. The collider is the surface World Labs ships for contact. Between 16% and 41% of that surface lies inside one forward photograph’s field of view. Occlusion is not removed, so the part actually visible is smaller. Between 37% and 58% sits behind the camera. The panorama, where the export includes one, is still a single camera position, so it does not turn the depths into meters. The files contain no mass and no friction.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
   <div><div class="glance-label">From the Marble collider</div><p>One photo determines a contact depth that matches the picture to about 0.04–0.06. Most of the collider is outside that photo.</p></div>
@@ -26,7 +26,7 @@
 </aside>
 <h2>Five World Labs examples</h2>
 <div class="card tablewrap"><table>
-<thead><tr><th>World Labs export</th><th>Collider seen by one photo</th><th>Collider behind the camera</th><th>Mass in the file</th><th>Friction in the file</th></tr></thead>
+<thead><tr><th>World Labs export</th><th>Collider inside one photo’s field of view</th><th>Collider behind the camera</th><th>Mass in the file</th><th>Friction in the file</th></tr></thead>
 <tbody>
 <tr><td>Rustic kitchen</td><td>26%</td><td>53%</td><td>no</td><td>no</td></tr>
 <tr><td>Warm kitchen</td><td>39%</td><td>37%</td><td>no</td><td>no</td></tr>
@@ -38,11 +38,11 @@
 <p class="small muted">Areas are triangle areas of the collider mesh. The panorama does not add a second camera position. Numbers from <code>src/wmt/export_surface.py</code>, recorded in <code>results/attribute_poc.json</code>.</p>
 <h2>The photograph that was measured</h2>
 <div class="grid g3">
-<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="The forward photograph of the rustic kitchen used as the survey."><figcaption><b>Rustic kitchen.</b> This view sees 26% of the collider. 53% is behind the camera.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-picture.png" alt="The forward photograph of the warm kitchen."><figcaption><b>Warm kitchen.</b> 39% seen, 37% behind the camera.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-picture.png" alt="The forward photograph of the library."><figcaption><b>Library.</b> 16% seen, 58% behind the camera.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-picture.png" alt="The forward photograph of the modern house."><figcaption><b>Modern house.</b> 27% seen, 40% behind the camera.</figcaption></figure>
-<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-picture.png" alt="The forward photograph of the cobblestone lane."><figcaption><b>Cobblestone lane.</b> 41% seen, 49% behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/rustic-kitchen-with-natural-light-picture.png" alt="The forward photograph of the rustic kitchen used as the survey."><figcaption><b>Rustic kitchen.</b> 26% of the collider is inside this view’s frame, before occlusion. 53% is behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/warm-traditional-kitchen-interior-picture.png" alt="The forward photograph of the warm kitchen."><figcaption><b>Warm kitchen.</b> 39% in frame, 37% behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/elegant-library-with-fireplace-picture.png" alt="The forward photograph of the library."><figcaption><b>Library.</b> 16% in frame, 58% behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/modern-house-with-lush-landscaping-picture.png" alt="The forward photograph of the modern house."><figcaption><b>Modern house.</b> 27% in frame, 40% behind the camera.</figcaption></figure>
+<figure class="fig"><img src="assets/marble-demo/narrow-european-cobblestone-lane-picture.png" alt="The forward photograph of the cobblestone lane."><figcaption><b>Cobblestone lane.</b> 41% in frame, 49% behind the camera.</figcaption></figure>
 </div>
 <h2>The measurement these files do not contain</h2>
 <div id="curve"></div>
@@ -90,7 +90,7 @@ const E = V.el;
   const card = V.card(document.getElementById("cameras"), {
     title: "Who can see a 25% scale?",
     sub: "Picture change on the public example worlds. Zero means that camera does not determine scale.",
-    legend: [{ label: "Camera at the origin", color: "var(--s2)" }, { label: "Camera 0.7 m to the side", color: "var(--s3)" }],
+    legend: [{ label: "Camera at the origin", color: "var(--s2)" }, { label: "Camera 0.7 units to the side", color: "var(--s3)" }],
   });
   const rowH = 44, labelW = 156, R = 28, T = 6, W = 720, max = 1.6;
   const H = T + worlds.length * rowH + 22;

@@ -29,7 +29,7 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Background · primer</p>
   <h1>Seismic methods, in pictures</h1>
-  <p class="lede">This is a primer for the geophysics itself. The research question is on the <a href="index.html">note</a>, and the worked examples are on the <a href="examples.html">examples page</a>. The pictures below are simplified on purpose.</p>
+  <p class="lede">This is a primer for the geophysics itself. The research question is on the <a href="index.html">note</a>, and the worked examples are on the <a href="experiments.html">examples page</a>. The pictures below are simplified on purpose.</p>
   <nav class="primer-toc" aria-label="On this page"><a href="#documented">Open problems</a><a href="#methods-in-pictures">Methods in pictures</a><a href="#toolkit">Your toolkit, mapped</a><a href="#glossary">Plain-language glossary</a><a href="#lessons">What the experiments taught</a><a href="#niches">Open niches</a></nav>
 </section>
 
@@ -115,28 +115,28 @@ const SKILLS = [
    hyp: "For sensors that do record time or phase (transient light, radar, sonar, ultrasound), iterative migration and velocity-model building could help when data are sparse or noisy. Relevance to RGB world models is indirect.", ev: "Low" },
  { name: "Imaging with multiples", rows: ["multiples"], link: "#w-multiples",
    seismic: "A multiple is a wave that bounces more than once. Multiples are usually removed as noise, but they also travel paths that primary reflections do not, so some methods use them to light up areas the primaries miss.",
-   tested: `Shadows experiment: a cast shadow is a second optical viewpoint, not a recorded multiple. Without it the depth–size direction is exactly unobservable (smallest-to-largest eigenvalue ratio ${f.sci(D.wp3.S1.ratio)}). With it, depth is locally identifiable (std of log depth about ${f.n(D.wp3.S2.std_logd, 3)}), but only if the shadow falls in frame. Idealised simulation only.`,
-   hyp: "Keep multiples for recordings that contain them. For cameras, ask when a second light path adds a constraint.", ev: "Low–medium (simulation)", page: "shadows.html" },
+   tested: "Not tested. An earlier shadow example was withdrawn: a cast shadow is a second optical viewpoint, not a recorded multiple.",
+   hyp: "Keep multiples for recordings that contain them. For cameras, ask when a second light path adds a constraint.", ev: "Low" },
  { name: "Full-waveform inversion and the adjoint", rows: ["adjoint_rendering", "second_order", "b1a", "b1b"], link: "#w-fwi",
    seismic: "Adjust a model until simulated waveforms match the recorded ones, using an adjoint calculation to learn which way to change the model.",
    tested: "A synthetic beam-inversion study recovers stiffness and damping from vibration data and predicts held-out responses. It does not use World Labs and is not full 3D elastic FWI.",
    hyp: "Identifiability and survey design for contact parameters. Acoustic full-waveform inversion starts only when a wave is recorded. Estimation from video is heavily covered.", ev: "Low–medium" },
  { name: "Illumination and resolution analysis", rows: ["illumination_fisher"], link: "#w-tomo",
    seismic: "Report, with every image, how strongly the data constrain each point (illumination) and how a single point would look after imaging (resolution, or the point-spread function).",
-   tested: `Illumination experiment: the per-splat illumination score is practically equal to plain visibility, differing by about 0.003 (pooled AUROC ${f.n(D.wp0.pooled.ours, 3)} against ${f.n(D.wp0.pooled.visibility, 3)}), and it clearly beats an in-frame test (${f.n(D.wp0.pooled.frustum, 3)}).`,
-   hyp: "Resolution matrices and point-spread functions as deliverables rather than diagonal scores; target-oriented Hessians for a task region.", ev: "Medium (synthetic)", page: "illumination.html" },
+   tested: "The resolution and splats pages, on five public Marble exports: the global scale and color behind the camera leave the picture exactly unchanged, and the color-weight diagonal Σ w² is a sensitivity, not a point-spread function.",
+   hyp: "Resolution matrices and point-spread functions as deliverables rather than diagonal scores; target-oriented Hessians for a task region.", ev: "Medium (public exports)", page: "resolution.html" },
  { name: "Velocity–depth ambiguity and null spaces", rows: ["ambiguity"], link: "#w-moveout",
    seismic: "A reflection time gives only depth divided by velocity: a shallower reflector in slower rock looks like a deeper one in faster rock. Recording at wider offsets resolves it.",
-   tested: "The shadows experiment shows a camera null space: near-and-small versus far-and-large. That trade-off is perspective. Velocity–depth ambiguity is the traveltime trade-off, and it needs a recorded wave.",
-   hyp: "Trade-off and resolution-curve practice for multi-parameter ambiguity. In bundle adjustment the same idea appears as gauge freedom.", ev: "Medium (simulation)", page: "shadows.html" },
+   tested: "The resolution page shows a camera null space on public exports: scaling the world about one camera center leaves the picture unchanged. That trade-off is perspective. Velocity–depth ambiguity is the traveltime trade-off, and it needs a recorded wave.",
+   hyp: "Trade-off and resolution-curve practice for multi-parameter ambiguity. In bundle adjustment the same idea appears as gauge freedom.", ev: "Medium (public exports)", page: "resolution.html" },
  { name: "Misfit design and cycle skipping", rows: ["cycle_skipping_ot"], link: "#w-fwi",
    seismic: "If the first guess is too far off, matching waveforms can lock onto the wrong wiggle (cycle skipping). Misfits built on envelopes, optimal transport or multiple scales are used to avoid it.",
    tested: sens ? `Alignment experiment: the first run made one point-cloud optimal-transport formulation look far worse than ICP (clean-check basin ${f.n(D.wp2.C.basins.strict.ot, 3)} against ${f.n(D.wp2.C.basins.strict.icp, 3)}), but optimal transport had a tenth of ICP's update budget. At matched compute (100 updates each) the basins are ${f.n(sens.basins.ot100, 3)} against ${f.n(sens.basins.icp, 3)}, a difference of ${f.signed(sens.vs_icp.ot100.diff, 3)} with a 95% interval from ${f.signed(sens.vs_icp.ot100.diff_lo, 3)} to ${f.signed(sens.vs_icp.ot100.diff_hi, 3)}: inconclusive. Optimal-transport registration already exists in vision, so this is one formulation, not a verdict.` : `WP2: a point-cloud optimal-transport formulation had a narrower convergence basin than ICP in the first run (clean check ${f.n(D.wp2 ? D.wp2.C.basins.strict.ot : NaN, 3)} against ${f.n(D.wp2 ? D.wp2.C.basins.strict.icp : NaN, 3)}), at a smaller compute budget; a matched-compute rerun is pending. Optimal-transport registration already exists in vision, so this is one formulation, not a verdict.`,
-   hyp: "Trace-wise waveform misfits remain untried, because the alignment experiment had no traces. Basin width for point clouds is a registration question.", ev: "Inconclusive at matched compute", page: "alignment.html" },
+   hyp: "Trace-wise waveform misfits remain untried, because the alignment experiment had no traces. Basin width for point clouds is a registration question.", ev: "Withdrawn (inconclusive)" },
  { name: "Uncertainty quantification", rows: ["uq", "b4", "b3"],
    seismic: "Estimate not only one answer but how many other answers would also fit the data, through sampling, ensembles or approximations.",
-   tested: "The robot experiment is inconclusive: underpowered, with post-hoc fixes. Ensembles of a commercial generator were not run. Marble's API is shutting down; any later Atlas study needs the current terms first.",
-   hyp: "External ensembles of a black-box generator with shared-error accounting; calibration discipline.", ev: "Low (not run)", page: "robots.html" },
+   tested: "Not tested. An earlier robot example was withdrawn as underpowered. Ensembles of a commercial generator were not run.",
+   hyp: "External ensembles of a black-box generator with shared-error accounting; calibration discipline.", ev: "Low (not run)" },
  { name: "Survey and experimental design", rows: ["survey_design", "b1h"],
    seismic: "Choose where to put sources and receivers before acquiring data, so the survey learns as much as possible about a target.",
    tested: "Not tested. Next-best-view selection with Fisher information is a crowded area.",
@@ -190,7 +190,7 @@ L.append(E("div", { class: "card" },
   E("p", { class: "small", style: "margin:0" }, "Illumination, robots, shadows, and alignment were removed. The illumination score tied visibility, the robot benchmark did not test its question, the shadow study shares one forward model with its estimator and is not a seismic multiple, and the alignment test is not cycle skipping. The program is the ", E("a", { href: "studies.html" }, "four studies"), ".")));
 
 const LEDGER = [
- ["Illumination and null-space analysis of generated worlds", "Fisher and visibility maps in reconstruction; evidence tracking inside generators", "A post-hoc analysis of the exported splats of a world generated elsewhere", "Illumination experiment: practically equal to visibility"],
+ ["Illumination and null-space analysis of generated worlds", "Fisher and visibility maps in reconstruction; evidence tracking inside generators", "A post-hoc analysis of the exported splats of a world generated elsewhere", "Resolution page: exact null modes on five public exports"],
  ["Ensembles of generated worlds", "Multi-hypothesis sampling inside generators", "An external ensemble test with shared-error analysis (needs credits and permission)", "Not run"],
  ["Wave-physics sensors on generated geometry", "Acoustic, radar, sonar and ultrasound rendering", "Phase-aware modelling with geometry-uncertainty propagation", "Not run"],
  ["Hidden-structure inspection by robots", "Impact-echo, GPR and vibration robots, at component level", "Joint visual and geophysical active inspection with a proper evaluation", "Not run"],
