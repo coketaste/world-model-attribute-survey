@@ -18,7 +18,7 @@
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Example · model discrepancy</p>
   <h1>The picture fits. The contact surface does not.</h1>
-  <p class="lede">On the five free World Labs Marble exports, the splat picture and the collider agree to about 0.04–0.06 in the export’s coordinates. Scale only the splats by 25%, about the camera. The picture does not change. The gap between that picture and the collider, which was not scaled, grows to about 0.6–0.9. The training view is a perfect fit, and the physical surface a simulator would use has moved.</p>
+  <p class="lede">On the five free World Labs Marble exports, the splat picture and the collider agree to about 0.04–0.06 in the export’s coordinates. The next step is not a trained fit. It applies the projective gauge on purpose: scale the splats by 25% about the camera, and leave the collider fixed. Angles do not change, so the picture does not change. The gap to the collider grows to about 0.6–0.9. A picture that is unchanged can sit on the wrong scale relative to a surface that was not scaled with it.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
   <div><div class="glance-label">Training picture</div><p>Change after a 25% scale of the splats: zero, on every export, including a second view from the same point.</p></div>

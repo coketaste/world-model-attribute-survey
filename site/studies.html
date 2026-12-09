@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studies · world-model-attribute-survey</title>
+<meta name="description" content="Four studies that use velocity-model building, imaging resolution, multi-parameter cross-talk, and full-waveform inversion on the problems World Labs has stated.">
+<meta property="og:title" content="Studies · world-model-attribute-survey">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/figures.css">
+<script src="assets/viz.js"></script>
+<script src="assets/icons.js"></script>
+</head>
+<body>
+<div id="nav"></div>
+<main class="wrap">
+<section class="hero" style="padding-bottom:8px">
+  <p class="eyebrow">The research program</p>
+  <h1>Four studies, in the order a velocity model is built</h1>
+  <p class="lede">Seismic imaging does not migrate reflections on a wrong velocity. Full-waveform inversion does not update a parameter the recording cannot see. The same order applies to a generated world. Tie the kinematic model, report which of it the cameras actually measured, separate parameters that trade off, and invert a wave only when a wave was recorded. The <a href="experiments.html">examples</a> are checks of pieces of this. They are not the studies.</p>
+</section>
+<aside class="glance" aria-label="At a glance">
+  <div><div class="glance-label">Already checked</div><p>Scale about the camera leaves the picture fixed. Picture depth and collider depth agree to about 0.04–0.06. A physical amplitude absent from the blend has derivative zero.</p></div>
+  <div><div class="glance-label">Not yet a result</div><p>A support mask against the cameras that built the world, the effect of the scale gauge on a robot’s success, an identifiability card for one object in the room, and a wave inversion on a tied mesh.</p></div>
+</aside>
+
+<h2 id="velocity">1. Velocity-model building: kinematics before appearance</h2>
+<p>In exploration seismology the smooth velocity is estimated before the reflections are migrated. A wrong background puts the image in the wrong place even when the reflections look geological. Virieux and Operto (2009) put long wavelengths first. World Labs’ taxonomy post names the same failure for a generated world: geometry can look correct while the scale is wrong or the mesh self-intersects, and then the physics is nonsense.</p>
+<div class="card"><p><code>x ↦ λx, &nbsp; s ↦ λs &nbsp; about the camera leaves every angle unchanged, so ∂I/∂λ = 0.</code></p>
+<p class="small">This is the projective gauge, checked on five public Marble exports: the picture change under λ = 1.25 is zero. It is not a discovery. The measurement beside it is that the picture depth and the collider depth agree to about 0.04–0.06 in export coordinates, and the files contain no metric scale factor. Those depths are the kinematic model. They are not yet meters.</p></div>
+<p>The study is the gate between stages. Accept appearance, and any physical amplitude hung on it, only after the kinematic model has been tied by a measurement the picture does not contain: a known length, or a second camera with a measured baseline. The <a href="resolution.html">resolution</a> and <a href="discrepancy.html">discrepancy</a> pages are the check that the gate is necessary. The study is retired if a shipped scale factor is already constrained by such a tie, rather than left at 1.0.</p>
+
+<h2 id="imaging">2. Imaging resolution: what the survey actually illuminated</h2>
+<p>A migrated section is not equally measured everywhere. Illumination is where rays contributed. Resolution is how a local change in the model appears in the data. Fichtner and Trampert (2011) show that the diagonal of a sensitivity matrix is not that resolution. World Labs’ own guide says parts the cameras never see, behind doors, around walls, up a staircase, are filled in plausibly and will not match a real floor plan of those places.</p>
+<div class="card"><p><code>Hᵢᵢ = Σₚ wᵢ(p)², &nbsp; wᵢ = αᵢ ∏_{j in front} (1 − αⱼ)</code></p>
+<p class="small">Hᵢᵢ is the color weight of Gaussian i. It is large where that primitive paints the picture. On the five exports, with every collider triangle included, 82–100% of this weight meets a collider pixel, and 75–90% of that part lies within 0.15 of the contact surface. So the appearance and the contact mesh mostly share primitives where both were sampled. Hᵢᵢ still says nothing about a parameter the renderer does not read. The <a href="splats.html">splat</a> page has the identity ∂I/∂aᵢ = 0.</p></div>
+<p>The study is a support mask on an export: primitives with Hᵢᵢ above a threshold on the views that built the world, against primitives whose removal leaves those views unchanged. The public examples do not include those input cameras, only the export and, for four of them, a panorama, so the mask cannot be finished from the files alone. A published depth confidence retires the study if it already ranks the same primitives. Another illumination score does not. This notebook already found that such a score ties plain visibility.</p>
+
+<h2 id="crosstalk">3. Multi-parameter cross-talk: mass and friction</h2>
+<p>Full-waveform inversion often cannot update velocity and a second parameter, density or impedance, from one offset. The Hessian has a large off-diagonal, and the survey has to be redesigned to shrink it. World Labs’ real-to-sim post states the same kind of uncertainty for an object: shape, weight, and friction may all be uncertain. Estimators that fit those numbers from video already exist. The missing report is the rank of the actions in hand.</p>
+<div class="card"><p><code>a = F/m − μ g</code></p>
+<p class="small">One push is one scalar. The pairs (m, μ) that match it form a curve. For a 2 kg body with friction 0.4 and a 10 N push, that curve runs to 9.29 kg with friction 0. A second force, a weight, or a slide cuts it to a point. The <a href="survey.html">survey</a> page is this template. It is not yet a result about an object in a Marble room.</p></div>
+<p>The study places one rigid object on the floor of an exported room and publishes the Jacobian of the actions a robot will take, with columns mass and friction. The null vector is reported before any point estimate. Their evaluation is policy success on hardware as well as in simulation, so the study also reports whether success changes along that null vector. If it does not, the parameter was not required for the decision.</p>
+
+<h2 id="fwi">4. Full-waveform inversion, only where a wave is recorded</h2>
+<p>This is the part of the program that uses the wave equation. It does not run on a photograph, a splat, or a panorama. Those have angles and color. A wave inversion needs a source, receivers, a clock, and an equation. Atlas and Marble, as described in public, do not record a shot gather. A finite-difference solver placed on a mesh would be a new simulation, not an inversion of data they recorded.</p>
+<div class="card"><p><code>∂J/∂aᵢ = ⟨ u† , ∂L/∂aᵢ u ⟩</code></p>
+<p class="small">J is the waveform misfit. u is the forward wavefield and u† is the adjoint field run backward from the data residual. The derivative with respect to a Gaussian velocity coefficient aᵢ is nonzero when that primitive sits where the two fields overlap. It can be nonzero at aᵢ = 0, which is why a new primitive can be inserted at zero amplitude without changing the current model, and still receive an update. None of this derivative exists for a color photograph.</p></div>
+<p>The study waits for a recording that is a wave: a room impulse response, an impact, radar, or ultrasound, in a room whose metric scale has already been tied by Study 1. The exported mesh is the background geometry only after that tie. Source and receiver positions are designed for one attribute the cameras cannot see, and the resolution of that attribute is published with the result. The study is retired if the recording does not move when that attribute moves. Until there is a recording, this study has no data, and it should not be replaced by a picture.</p>
+
+<h2>What is deliberately not in the program</h2>
+<p>Migrating a photograph. Calling a shadow or a scale gauge a cycle skip. Treating the color weight Hᵢᵢ as a wave-speed resolution. Those are the mistakes that would make the note wrong for someone who knows either field. The <a href="chances.html">map</a> keeps the longer account of what does not transfer.</p>
+<footer><p><a href="index.html">← Note</a> · <a href="experiments.html">Checks</a></p></footer>
+</main>
+<script>V.nav("studies.html");</script>
+</body>
+</html>

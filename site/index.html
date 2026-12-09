@@ -23,21 +23,22 @@
   <h1>Which measurement can determine which attribute?</h1>
   <p class="workname">world-model-attribute-survey</p>
   <p class="lede">World models are asked to support spatial AI and physical AI together: where surfaces are, and how an object moves when it is pushed. A photograph and a contact experiment do not determine the same things. Seismic imaging and full-waveform inversion are careful about this, because a survey is chosen for the parameter it can see. These notes bring that care to generated worlds. They do not invert a wave equation on a picture, because a picture is not a recording of a wave.</p>
-  <p class="narrow">The worked examples measure five public Marble worlds: a resolution card, a survey of the collider, a tie between the picture and the contact surface, and a split between color and contact on the Gaussian primitives. All eight examples are in one list under <a href="experiments.html">Examples</a>. The <a href="chances.html">map</a> says which habit each one borrows.</p>
+  <p class="narrow">The proposal is four <a href="studies.html">studies</a>, in the order a velocity model is built: tie the kinematic model, report what the cameras actually illuminated, separate mass from friction, and invert a wave only when a wave was recorded. The <a href="experiments.html">examples</a> are the checks underneath those studies. The <a href="chances.html">map</a> says what does not transfer.</p>
 </section>
 
 <div id="compare-fig"></div>
 
 <section id="bridge">
-  <h2>Why the examples are these three</h2>
-  <p class="narrow">Each row is a question about a generated world, the habit borrowed from seismic practice, and where to read the example.</p>
+  <h2>What the examples check</h2>
+  <p class="narrow">Each row is a question about a generated world, the habit borrowed from seismic practice, and where to read the example. These are checks with known answers. They are not a method for generating a world.</p>
   <div class="card tablewrap bridge"><table>
     <thead><tr><th>Question</th><th>Habit borrowed</th><th>Example</th></tr></thead>
     <tbody>
       <tr><td>Which modes of a generated world do the cameras leave free?</td><td>A resolution card: named spikes, not a confidence score.</td><td><a href="resolution.html">Resolution</a></td></tr>
       <tr><td>Which second measurement cuts a trade the first one leaves open?</td><td>Survey design, with the null curve written down first.</td><td><a href="survey.html">Survey</a></td></tr>
-      <tr><td>Can the training view match while the attribute is wrong?</td><td>A tie the training loss does not include.</td><td><a href="discrepancy.html">Discrepancy</a></td></tr>
-      <tr><td>A sensor records a real wave.</td><td>Then seismic imaging and full-waveform inversion apply directly.</td><td><a href="chances.html#wave">Only with a recording</a></td></tr>
+      <tr><td>Can the picture stay fixed while the contact gap changes?</td><td>The projective gauge: scale about the camera is invisible.</td><td><a href="discrepancy.html">Discrepancy</a></td></tr>
+      <tr><td>Does color sensitivity determine a physical amplitude?</td><td>Only a parameter the renderer reads can have a photometric derivative.</td><td><a href="splats.html">Splats</a></td></tr>
+      <tr><td>A sensor records a real wave.</td><td>Then seismic imaging and full-waveform inversion apply directly.</td><td><a href="studies.html#fwi">Study 4</a></td></tr>
     </tbody>
   </table></div>
 </section>
@@ -49,7 +50,7 @@
 
 <p class="small muted">Background, if you want it: <a href="compare.html">how the systems differ</a>, <a href="ideas.html">working notes</a>, <a href="geophysics.html">a geophysics primer</a>, <a href="literature.html">what already exists</a>, <a href="method.html">method and limits</a>. Comments and corrections are welcome.</p>
 
-<footer><p>The resolution numbers are image changes on five public example exports. The pictures themselves are not in this site. Mass and friction are a rigid-body calculation, because those exports do not record a push. Illumination, robots, and alignment use a stand-in generator on top of the public geometry. <a href="method.html">Method and limits</a>.</p></footer>
+<footer><p>The geometry numbers and the pictures on the example pages are derived from five public Marble exports. Mass and friction are a rigid-body calculation, because those exports do not record a push. Illumination, robots, and alignment use a stand-in generator on top of the public geometry. <a href="method.html">Method and limits</a>.</p></footer>
 </main>
 <script>
 V.nav("index.html");
