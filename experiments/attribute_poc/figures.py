@@ -1,7 +1,7 @@
 """Small research figures from the public Marble exports.
 
-Writes PNGs under site/assets/marble-demo/. The source splat, collider, and
-panorama files stay in data/ and are not copied. Run from the repo root:
+Writes PNGs under site/assets/marble-demo/ from the exports in
+data/marble_examples/. Run from the repo root:
 
     PYTHONPATH=src python3 experiments/attribute_poc/figures.py
 """

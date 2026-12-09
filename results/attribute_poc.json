@@ -125,7 +125,7 @@
     {
       "world": "rustic_kitchen_with_natural_light",
       "label": "Rustic kitchen",
-      "source": "public example export, not redistributed",
+      "source": "World Labs public Marble example export",
       "splats_used": 8000,
       "splats_behind_camera": 2017,
       "splats_on_near_surface": 200,
@@ -142,7 +142,7 @@
     {
       "world": "warm_traditional_kitchen_interior",
       "label": "Warm kitchen",
-      "source": "public example export, not redistributed",
+      "source": "World Labs public Marble example export",
       "splats_used": 8000,
       "splats_behind_camera": 1709,
       "splats_on_near_surface": 200,
@@ -159,7 +159,7 @@
     {
       "world": "elegant_library_with_fireplace",
       "label": "Library",
-      "source": "public example export, not redistributed",
+      "source": "World Labs public Marble example export",
       "splats_used": 8000,
       "splats_behind_camera": 2388,
       "splats_on_near_surface": 200,
@@ -176,7 +176,7 @@
     {
       "world": "modern_house_with_lush_landscaping",
       "label": "Modern house",
-      "source": "public example export, not redistributed",
+      "source": "World Labs public Marble example export",
       "splats_used": 8000,
       "splats_behind_camera": 3692,
       "splats_on_near_surface": 200,
@@ -193,7 +193,7 @@
     {
       "world": "narrow_european_cobblestone_lane",
       "label": "Cobblestone lane",
-      "source": "public example export, not redistributed",
+      "source": "World Labs public Marble example export",
       "splats_used": 8000,
       "splats_behind_camera": 3613,
       "splats_on_near_surface": 200,

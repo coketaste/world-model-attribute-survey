@@ -11,12 +11,15 @@ __pycache__/
 .ipynb_checkpoints/
 node_modules/
 
-# data fetched by scripts (never commit third-party assets)
-data/
+# data fetched by scripts; only the public Marble examples are committed (see NOTICE.md)
+data/*
+!data/marble_examples/
 *.spz
 *.ply
 *.glb
 *.npz
+!data/marble_examples/*.spz
+!data/marble_examples/*.glb
 
 # large outputs; keep small summary tables in results/
 out/

@@ -10,9 +10,13 @@ This project is not affiliated with, sponsored by, or endorsed by World Labs Tec
 
 The project starts from open problems that World Labs describes on its own public pages and offers complementary ideas from geophysics. It does not evaluate or compare any company's products.
 
+## World Labs example files
+
+`data/marble_examples/` holds World Labs' public Marble example exports (splats, collider meshes and panoramas for five worlds), unmodified, as listed at https://docs.worldlabs.ai/marble/export/specs. They are World Labs content. No licence is stated for them. They are included at the repository owner's request, for research and so the results can be reproduced, and they are not covered by this project's licences. Check World Labs' terms before any reuse. `SHA256SUMS` in that directory identifies each file, and `scripts/fetch_data.py` downloads the same files from World Labs.
+
 ## What is not included
 
-- No World Labs or Spark source files are included. `scripts/fetch_data.py` downloads the public example exports on demand; check World Labs' terms before reuse. No licence is stated for those files.
+- No Spark source files are included.
 - `site/assets/marble-demo/` holds small derived figures for the resolution, survey, and discrepancy pages. The repository owner asked for them so the research note can show the measurement. The scenes are World Labs' public Marble examples. This project is not affiliated with World Labs, and the figures are not a product evaluation.
 - No model weights are included.
 - Other figures are inline SVG drawn in `site/assets/*.js`, plots from this project's own results, renders of a procedurally generated synthetic room, and the SEG/EAGE-derived salt visualisations credited below. The site's icons are drawn for this project; no logos are used.
@@ -83,8 +87,6 @@ Licences were read from package metadata; check each project for the current ter
 ## Models and data used but not redistributed
 
 - Depth Anything V2 Metric Indoor Small (Hugging Face: `depth-anything/Depth-Anything-V2-Metric-Indoor-Small-hf`), downloaded on demand. The model card states no licence. The project's repository (https://github.com/DepthAnything/Depth-Anything-V2) states that the Small model is Apache-2.0 and the Base, Large and Giant models are CC-BY-NC-4.0; the metric-depth checkpoints are not addressed there. The indoor metric model was fine-tuned on the Hypersim dataset (CC BY-SA 3.0). Check the current licence terms before any reuse.
-- Public example files (splats, collider meshes, panoramas) listed at https://docs.worldlabs.ai/marble/export/specs and downloaded by `scripts/fetch_data.py`. They are World Labs content; no licence is stated for them, and they are not included here.
-
 ## Licences of this project
 
 - Code (`src/`, `experiments/`, `scripts/`, `tests/`, and the JavaScript and CSS in `site/assets/`): MIT License, see `LICENSE`.

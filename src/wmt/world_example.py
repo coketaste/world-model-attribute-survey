@@ -1,7 +1,7 @@
 """Resolution spikes on public example worlds.
 
-The splat files are downloaded by scripts/fetch_data.py and are not stored in
-this repository. Only scalar image differences are returned. No render is saved.
+The splat files are in data/marble_examples/ (also fetched by scripts/fetch_data.py).
+Only scalar image differences are returned. No render is saved.
 """
 import pathlib
 
@@ -13,7 +13,7 @@ from .spz_io import read_spz
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DATA = ROOT / "data" / "marble_examples"
 
-# Public Marble example exports. Labels are for the notes; the files stay local.
+# Public Marble example exports. Labels are for the notes.
 WORLDS = (
     ("rustic_kitchen_with_natural_light", "Rustic kitchen"),
     ("warm_traditional_kitchen_interior", "Warm kitchen"),
@@ -122,7 +122,7 @@ def measure_world(name, label, n=8000):
     return {
         "world": name,
         "label": label,
-        "source": "public example export, not redistributed",
+        "source": "World Labs public Marble example export",
         "splats_used": int(len(scene["centers"])),
         "splats_behind_camera": int(behind.sum()),
         "splats_on_near_surface": int(near.sum()),

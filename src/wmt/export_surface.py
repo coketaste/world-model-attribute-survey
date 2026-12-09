@@ -1,7 +1,7 @@
 """Physical attributes of a public Marble example export.
 
 Each export is a Gaussian splat, a collider mesh, and sometimes a panorama,
-fetched by scripts/fetch_data.py and not stored in this repository. The
+kept in data/marble_examples/ (also fetched by scripts/fetch_data.py). The
 picture is a camera measurement. The collider is the surface contact would
 use. No render is written. Lengths are in the export's own coordinates:
 these files do not carry metric_scale_factor, mass, or friction.
