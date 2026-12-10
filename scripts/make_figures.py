@@ -18,7 +18,7 @@ from wmt.raster import covariances, intrinsics, look_at, render, yaw_camera  # n
 
 OUT = os.path.join(ROOT, "site", "assets", "figs")
 SURFACE, INK, INK2, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#898781", "#e1e0d9"
-TIER_IMAGINED, TIER_SEEN, TIER_PARALLAX = "#86b6ef", "#3987e5", "#0d366b"
+TIER_IMAGINED, TIER_SEEN = "#86b6ef", "#3987e5"
 
 # Room geometry (OpenCV-style axes: x right, y DOWN, z forward). The prompt camera sits at the origin looking +z,
 # 1.2 m above the floor.
