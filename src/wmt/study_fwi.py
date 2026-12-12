@@ -1,8 +1,8 @@
-"""Study 4: 2D acoustic full-waveform inversion on a floor plan cut from a Marble collider.
+"""Waveform study: 2D acoustic full-waveform inversion on a floor plan cut from a Marble collider.
 
 The background model is the collider sliced at one height, with solid cells at a
 toy contrast. One unit of the export is taken as one meter, which is the tie
-Study 1 has to supply. The recording is simulated with the same solver (an
+the scale study has to supply. The recording is simulated with the same solver (an
 inverse crime, softened with noise), so this tests the machinery and the survey
 design on real room geometry. It is not an inversion of data World Labs recorded.
 

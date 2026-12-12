@@ -1,4 +1,4 @@
-"""Study 2 proof of concept: color resolution versus color weight on a Marble export.
+"""Resolution study proof of concept: color resolution versus color weight on a Marble export.
 
     PYTHONPATH=src:experiments/attribute_poc python3 experiments/studies_poc/imaging_resolution.py
 """
@@ -88,16 +88,15 @@ def main():
             "psf_examples": [psf_stats(V, filt, i, scene["centers"][touched]) for i in examples_idx],
             "scatter": {"weight": dh[::max(1, len(dh) // 600)].tolist(), "resolution": dr[::max(1, len(dr) // 600)].tolist()},
         }
-        colors_r = np.full((len(scene["centers"]), 3), 0.9, np.float32)
-        colors_h = colors_r.copy()
-        colors_l = colors_r.copy()
-        colors_r[touched] = ramp(dr)
-        colors_l[touched] = ramp(loss / 0.5)
-        write_png(OUT / f"imaging-crosstalk-{label.replace(' ', '-')}.png", (np.clip(render(scene, *cam, k_fig, 192, 144, colors=colors_l, bg=0.9)["image"], 0, 1) * 255).astype(np.uint8))
-        colors_h[touched] = ramp(dh / np.quantile(dh, 0.98))
         slug = label.replace(" ", "-")
-        write_png(OUT / f"imaging-resolution-{slug}.png", (np.clip(render(scene, *cam, k_fig, 192, 144, colors=colors_r, bg=0.9)["image"], 0, 1) * 255).astype(np.uint8))
-        write_png(OUT / f"imaging-weight-{slug}.png", (np.clip(render(scene, *cam, k_fig, 192, 144, colors=colors_h, bg=0.9)["image"], 0, 1) * 255).astype(np.uint8))
+        if label in ("one camera", "seven cameras"):
+            colors_l = np.full((len(scene["centers"]), 3), 0.9, np.float32)
+            colors_l[touched] = ramp(loss / 0.5)
+            write_png(OUT / f"imaging-crosstalk-{slug}.png", (np.clip(render(scene, *cam, k_fig, 192, 144, colors=colors_l, bg=0.9)["image"], 0, 1) * 255).astype(np.uint8))
+        if label == "one camera":
+            colors_h = np.full((len(scene["centers"]), 3), 0.9, np.float32)
+            colors_h[touched] = ramp(dh / np.quantile(dh, 0.98))
+            write_png(OUT / f"imaging-weight-{slug}.png", (np.clip(render(scene, *cam, k_fig, 192, 144, colors=colors_h, bg=0.9)["image"], 0, 1) * 255).astype(np.uint8))
         print(label, {key: val for key, val in rows[label].items() if key not in ("scatter", "psf_examples")}, flush=True)
         print("  psf", rows[label]["psf_examples"], flush=True)
     worlds = []

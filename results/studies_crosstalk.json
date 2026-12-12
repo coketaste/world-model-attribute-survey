@@ -1,7 +1,7 @@
 {
   "source": "World Labs public Marble example colliders; the pushes are simulated",
   "assumptions": {
-    "units": "one export unit taken as one meter (the Study 1 tie)",
+    "units": "one export unit taken as one meter (the scale study tie)",
     "gravity": "truth is normal to the fitted floor; the export y axis is the camera's down",
     "noise": "acceleration 0.05 m/s^2, weight 0.5 N"
   },

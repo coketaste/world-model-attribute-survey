@@ -14,7 +14,7 @@ import numpy as np
 
 from .raster import intrinsics, render, yaw_camera
 from .spz_io import read_spz
-from .world_example import DATA, SCALE, WORLDS, _change, _scaled, _subset
+from .world_example import DATA, WORLDS, _change, _scaled, _subset
 
 WIDTH, HEIGHT, FOV = 80, 60, 65.0
 MAX_TRIANGLES = 40000

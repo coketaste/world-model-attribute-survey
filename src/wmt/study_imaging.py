@@ -1,4 +1,4 @@
-"""Study 2: resolution of splat colors under a camera survey.
+"""Resolution study: resolution of splat colors under a camera survey.
 
 With geometry and opacity fixed, each pixel is linear in the colors,
 d = W c, W[p, i] = w_i(p). The color-weight diagonal is H_ii = sum_p W[p, i]^2.

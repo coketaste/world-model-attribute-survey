@@ -1,4 +1,4 @@
-"""Study 1 proof of concept: a scale scan on five public Marble exports.
+"""Scale study proof of concept: a scale scan on five public Marble exports.
 
     PYTHONPATH=src:experiments/attribute_poc python3 experiments/studies_poc/scale_scan.py
 """
@@ -22,6 +22,7 @@ TRIALS = np.round(np.arange(0.4, 1.61, 0.04), 2)
 FINE = np.round(np.arange(0.6, 1.001, 0.02), 2)
 MISMATCH_SEEDS = (2, 3, 4, 5, 6)
 MISMATCH = {"position": 0.02, "color": 0.05}
+PARALLAX_FIGURES = ("rustic_kitchen_with_natural_light", "elegant_library_with_fireplace", "narrow_european_cobblestone_lane")
 
 
 def one(world):
@@ -40,10 +41,10 @@ def one(world):
     mismatch = {b: {"relative_error": float(np.median(e)), "min": float(min(e)), "max": float(max(e)), "all": e}
                 for b, e in errors.items()}
     local_minima = {b: int(np.sum((np.diff(np.sign(np.diff(c))) > 0))) for b, c in curves.items()}
-    slug = name.replace("_", "-")
-    near, far = view(scene, 0.0), view(scene, K_TRUE * 0.2)
-    diff = np.clip(np.abs(far - near).mean(-1) * 4, 0, 1)
-    write_png(OUT / f"scale-parallax-{slug}.png", (np.stack([1 - 0.2 * diff, 1 - 0.6 * diff, 1 - 0.85 * diff], -1) * 255).astype(np.uint8))
+    if name in PARALLAX_FIGURES:
+        near, far = view(scene, 0.0), view(scene, K_TRUE * 0.2)
+        diff = np.clip(np.abs(far - near).mean(-1) * 4, 0, 1)
+        write_png(OUT / f"scale-parallax-{name.replace('_', '-')}.png", (np.stack([1 - 0.2 * diff, 1 - 0.6 * diff, 1 - 0.85 * diff], -1) * 255).astype(np.uint8))
     return {"world": name, "label": label, "k_std": std, "curves": curves, "picks": picks, "mismatch": mismatch,
             "local_minima": local_minima, "flat_at_zero_baseline": float(np.ptp(curves["0.0"]))}
 

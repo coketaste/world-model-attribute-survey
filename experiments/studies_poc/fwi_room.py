@@ -1,4 +1,4 @@
-"""Study 4 proof of concept: acoustic FWI on the rustic kitchen floor plan.
+"""Waveform study proof of concept: acoustic FWI on the rustic kitchen floor plan.
 
     PYTHONPATH=src:experiments/attribute_poc python3 experiments/studies_poc/fwi_room.py
 
@@ -186,7 +186,7 @@ def main():
         "world": WORLD,
         "source": "World Labs public Marble example collider, sliced; the recording is simulated",
         "assumptions": {
-            "units": "one export unit taken as one meter (the Study 1 tie)",
+            "units": "one export unit taken as one meter (the scale study tie)",
             "physics": "2D constant-density acoustics, air 343 m/s, solid cells 1000 m/s",
             "inverse_crime": "the same solver makes and inverts the data; 1% Gaussian noise added",
         },

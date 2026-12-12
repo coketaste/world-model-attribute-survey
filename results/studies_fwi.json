@@ -2,7 +2,7 @@
   "world": "rustic_kitchen_with_natural_light",
   "source": "World Labs public Marble example collider, sliced; the recording is simulated",
   "assumptions": {
-    "units": "one export unit taken as one meter (the Study 1 tie)",
+    "units": "one export unit taken as one meter (the scale study tie)",
     "physics": "2D constant-density acoustics, air 343 m/s, solid cells 1000 m/s",
     "inverse_crime": "the same solver makes and inverts the data; 1% Gaussian noise added"
   },

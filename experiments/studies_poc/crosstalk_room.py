@@ -1,4 +1,4 @@
-"""Study 3 proof of concept: identifiability of mass, friction and gravity angle on a Marble floor.
+"""Push study proof of concept: identifiability of mass, friction and gravity angle on a Marble floor.
 
     PYTHONPATH=src:experiments/attribute_poc python3 experiments/studies_poc/crosstalk_room.py
 """
@@ -75,7 +75,7 @@ def main():
     m_w, mu_w = wrong_gravity_fit(theta_export)
     result = {
         "source": "World Labs public Marble example colliders; the pushes are simulated",
-        "assumptions": {"units": "one export unit taken as one meter (the Study 1 tie)",
+        "assumptions": {"units": "one export unit taken as one meter (the scale study tie)",
                         "gravity": "truth is normal to the fitted floor; the export y axis is the camera's down",
                         "noise": "acceleration 0.05 m/s^2, weight 0.5 N"},
         "floors": floors,

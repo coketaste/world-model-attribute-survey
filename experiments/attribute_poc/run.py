@@ -1,4 +1,4 @@
-"""Proof of concept for the three attribute examples. Writes results/attribute_poc.json."""
+"""Proof of concept for the attribute examples (resolution, survey, discrepancy, splats). Writes results/attribute_poc.json."""
 import json
 from pathlib import Path
 

@@ -19,13 +19,12 @@
 |------|------|
 | 首页 `index.html` | 研究问题、三个结果的卡片(各自引用 World Labs 原话)、四个例子的索引 |
 | 研究 `studies.html` | 三部分研究及其概念验证(PoC)、已有工作对照表,本说明第四节详述 |
-| 例子 `experiments.html` / `examples.html` | 四个仍然成立的检验,本说明第三节详述 |
+| 例子 `experiments.html` | 四个仍然成立的检验,本说明第三节详述 |
 | 分辨率 `resolution.html`、观测 `survey.html`、差异 `discrepancy.html`、泼溅 `splats.html` | 四个例子各自的完整页面 |
 | 对比 `compare.html`、可借鉴之处 `chances.html` | 世界模型与地震成像的异同,哪些能迁移、哪些不能 |
 | 地球物理 `geophysics.html`、盐丘 `salt.html` | 地震方法入门(层析、偏移、速度-深度模糊、多次波、FWI 循环),以及可交互的 SEG/EAGE 三维盐丘模型 |
 | 文献 `literature.html` | 每个地震概念在视觉和机器人领域最接近的已有工作,避免把已有的东西当成新东西 |
-| 方法 `method.html`、想法 `ideas.html` | 预注册的判定标准、基线、置信区间;尝试过的想法记录 |
-| 已撤回 `illumination.html`、`robots.html`、`shadows.html`、`alignment.html` | 四个被撤回的例子及撤回原因 |
+| 方法 `method.html`、想法 `ideas.html` | 研究遵循的规则、每个结论的适用范围、术语表与复现命令;尝试过的想法记录 |
 
 建议的阅读顺序:首页,然后是研究页,再看例子;对地球物理不熟悉的读者可以先看 `geophysics.html`。
 
@@ -71,7 +70,7 @@
 
 ### 已撤回的四个例子
 
-为了避免向专家展示错误的类比,下面四个例子被撤回,原因都写在各自的页面上。
+为了避免向专家展示错误的类比,下面四个例子已从网站撤下;它们的记录保留在仓库的 `results/` 和 `prereg/` 中。
 
 - **光照**:光度对角线与普通可见性的 AUROC 几乎相同(0.835 对 0.832)。按 Fichtner 和 Trampert 的区分,这个对角线不是点扩散函数,不能当作地震照明结果来读。
 - **机器人**:大多数情况下地板高度是错的,水平相机也看不到起点附近的地板,保守策略从未出发。这是一个坏的基准测试,不是结论。

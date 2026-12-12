@@ -1,8 +1,8 @@
 """Download public Marble example exports into data/marble_examples/ and verify SHA-256.
 
-World Labs assets are NOT redistributed in this repository; this script fetches them from the
-public locations listed at https://docs.worldlabs.ai/marble/export/specs. Check World Labs'
-terms before reuse; no licence is stated for these files. Usage: python scripts/fetch_data.py [--force]
+The same files are committed in data/marble_examples/ (see NOTICE.md); this script fetches them
+again from the public locations listed at https://docs.worldlabs.ai/marble/export/specs. Check
+World Labs' terms before reuse; no licence is stated for these files. Usage: python scripts/fetch_data.py [--force]
 """
 import hashlib
 import pathlib

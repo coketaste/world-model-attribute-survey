@@ -8,7 +8,6 @@ import json
 import os
 import time
 
-import numpy as np
 import torch
 
 from wmt.wp3_shadow_model import ShadowModel, analyze, marginal_fisher

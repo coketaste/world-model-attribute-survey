@@ -1,4 +1,4 @@
-"""Study 1: tie the scale of an export with a measured camera baseline.
+"""Scale study: tie the scale of an export with a measured camera baseline.
 
 The export is k units per meter, with k unknown. A camera that moves b meters
 sideways sits at k*b export units. A scan over trial k compares the view

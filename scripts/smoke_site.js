@@ -30,12 +30,8 @@ const SITE = path.resolve(__dirname, "..", "site");
     errors.forEach((e) => console.log("   ", e));
     bad += errors.length;
     // exercise controls
-    if (page === "robots") { const b = d.querySelectorAll("#run-filters button")[1]; b.click(); console.log("   robots after toggle: bars=", d.querySelectorAll("#bars svg").length, "forests=", d.querySelectorAll("#forests svg").length); }
-    if (page === "shadows") { d.querySelectorAll("#heat-controls .seg button").forEach((b) => b.click()); d.querySelectorAll("input[type=range]").forEach((i) => { i.value = i.max; i.dispatchEvent(new dom.window.Event("input")); }); console.log("   shadows heat rects=", d.querySelectorAll("#heat rect.mark").length, "stats=", d.getElementById("heat-stats").textContent.slice(0, 80)); console.log("   geo stats:", d.getElementById("geo-stats").textContent); }
-    if (page === "illumination") { d.querySelectorAll("#demo-controls .seg button")[1].click(); console.log("   demo stats:", d.getElementById("demo-stats").textContent.slice(0, 160)); console.log("   dots:", d.querySelectorAll("#demo circle").length); }
     if (page === "geophysics") { const bs = d.querySelectorAll("#skills button"); bs.forEach((b) => b.click()); console.log("   skills:", bs.length, "| ledger rows:", d.querySelectorAll("#ledger tr").length, "quotes:", d.querySelectorAll("#quotes .card").length, "lessons:", d.querySelectorAll("#lessons-grid .card").length); }
     if (page === "literature") { console.log("   rows:", d.querySelectorAll("#rows details").length, "refs:", d.querySelectorAll("#reftable tbody tr").length, d.getElementById("count").textContent); }
-    if (page === "alignment") { d.querySelectorAll("#rfilters .seg button").forEach((b) => b.click()); console.log("   wp2 cards:", d.querySelectorAll("#rcharts .chartcard, #rforest .chartcard").length, "notes:", d.querySelectorAll("#rnotes .card").length, "gate:", d.getElementById("gate-text").textContent.slice(0, 140)); console.log("   minima:", d.getElementById("minima").textContent); }
     dom.window.close();
   }
   console.log(bad ? "ERRORS FOUND" : "all pages ran without errors");

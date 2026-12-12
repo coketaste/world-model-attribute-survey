@@ -3,9 +3,8 @@
 Similarity convention (same as wmt.align): x' = s R x + t, sim = (s, R, t).
 """
 import numpy as np
-from scipy.spatial import cKDTree
 
-from .align import apply, compose, icp_similarity
+from .align import apply, compose
 
 IDENTITY = (1.0, np.eye(3), np.zeros(3))
 

@@ -4,130 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Method · world-model-attribute-survey</title>
-<meta name="description" content="How the experiments were run, the research commitments, a glossary, and the limits and permissions.">
+<meta name="description" content="How the studies were run, what they do and do not show, a glossary, how to reproduce them, and the limits.">
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="Method · world-model-attribute-survey">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/figures.css">
 <script src="assets/viz.js"></script>
-<script src="assets/icons.js"></script>
-<style>
-.flow6 { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; align-items: start; }
-.flow6 li { position: relative; text-align: center; padding: 10px 6px 8px; background: var(--surface); border: 1px solid var(--grid); border-radius: 10px; }
-.flow6 .fi { width: 64px; margin: 0 auto 4px; }
-.flow6 b { display: block; font-size: .86rem; }
-.flow6 span.fc { display: block; font-size: .76rem; color: var(--muted); line-height: 1.35; margin-top: 2px; }
-.flow6 svg.farr { position: absolute; right: -9px; top: 28px; width: 12px; height: 12px; z-index: 1; }
-.tiers { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: .86rem; margin: 0 0 16px; }
-.tiers .tt { display: inline-flex; align-items: center; gap: 7px; }
-.tiers svg { width: 18px; height: 18px; flex: none; }
-@media (max-width: 900px) { .flow6 { grid-template-columns: repeat(3, 1fr); gap: 10px 8px; } .flow6 li:nth-child(3) svg.farr { display: none; } }
-@media (max-width: 480px) { .flow6 { grid-template-columns: repeat(2, 1fr); } .flow6 li:nth-child(3) svg.farr { display: block; } .flow6 li:nth-child(even) svg.farr { display: none; } }
-</style>
 </head>
 <body data-autotoc>
 <div id="nav"></div>
 <main class="wrap">
-<noscript><div class="callout warn"><strong>JavaScript is off</strong>The charts, filters and demos on these pages need JavaScript. The text, tables and links still work, but some sections will be empty.</div></noscript>
 <section class="hero" style="padding-bottom:8px">
   <p class="eyebrow">Method, rigour and reproduction</p>
-  <h1>How this was done, and how to check it</h1>
-  <p class="lede">Each research question was pre-specified with a numeric success criterion, compared against the strongest simple baseline, and reported with confidence intervals, including when it fails. Extra analyses are labelled exploratory.</p>
+  <h1>How the studies were done, and how to check them</h1>
+  <p class="lede">Every study runs on five public Marble exports, simulates its recording from the same export, and checks its machinery against a known answer before it reports a number.</p>
 </section>
 <aside class="glance" aria-label="At a glance">
-  <div><div class="glance-label">What you will learn</div><p>How the experiments were run, what the results do and do not show, a glossary of terms, and what is and is not permitted or claimed.</p></div>
-  <div><div class="glance-label">Key takeaway</div><p>Criteria written down before each run, strong baselines, honest negative results; but a stand-in generator and small samples.</p></div>
+  <div><div class="glance-label">What you will learn</div><p>The rules the studies follow, each claim and how far it goes, a glossary, the commands that reproduce every number, and the limits.</p></div>
+  <div><div class="glance-label">Key takeaway</div><p>Real generated geometry, exact computations and known-answer tests; but simulated recordings, one camera position per world, and five worlds.</p></div>
 </aside>
-
 
 <h2 style="margin-top:1.2em">Research commitments</h2>
 <div class="grid g2">
-  <div class="card"><h3>Pre-specification</h3><p class="small">Hypothesis, baselines, metrics and a numeric success criterion are written in <code>prereg/</code> before each run, with a locally recorded hash and timestamp. The files were not committed beforehand, so the record is self-attested, not independently verifiable. Changes go in dated amendments.</p></div>
-  <div class="card"><h3>Strong baselines first</h3><p class="small">Our own illumination score came out practically equal to plain visibility, so every later idea must beat the simple baseline, not a straw man.</p></div>
-  <div class="card"><h3>Held-out by world</h3><p class="small">In the alignment experiment, hyper-parameters were tuned on one world and tested on two others. the robot and shadows experiments have no held-out split. Scores are not picked after seeing test results, and post-hoc changes are labelled.</p></div>
-  <div class="card"><h3>Statistics</h3><p class="small">Paired bootstrap over cases. A "win" needs an interval that excludes zero, and the effect size has to matter too.</p></div>
-  <div class="card"><h3>Negative results published</h3><p class="small">A success criterion that is not met is still a result. The robot benchmark is reported as inconclusive, with its design flaws listed.</p></div>
-  <div class="card"><h3>Circularity check</h3><p class="small">Each experiment states which parts of the "truth" are built in, and reports the fair-test numbers separately.</p></div>
-  <div class="card"><h3>Public information only</h3><p class="small">Everything here is built from public pages, public papers and public example files. The starting points are open problems that World Labs describes on its own pages; the ideas are offered as complementary, and nothing evaluates or compares any company's products.</p></div>
+  <div class="card"><h3>Known answers first</h3><p class="small">Each piece of machinery is tested where the answer is known: the picture is unchanged under scale about the camera, the adjoint gradient matches finite differences, the resolution matrix satisfies its identities, and the design card has the expected rank. These are in <code>tests/test_studies.py</code>.</p></div>
+  <div class="card"><h3>Simulated, and said so</h3><p class="small">The second view, the pushes and the room impulse responses are simulated from the export. The waveform study uses the same solver to record and to invert, an inverse crime softened with noise. No result is claimed for a real room.</p></div>
+  <div class="card"><h3>Exact where it fits</h3><p class="small">The resolution matrix is computed exactly on a window rather than approximated by its diagonal, so the cost of the approximation can be measured.</p></div>
+  <div class="card"><h3>The simple baseline</h3><p class="small">Exact resolution is compared with the camera count, the pixels painted and the color weight. The scale scan is run at zero baseline, where it must be flat.</p></div>
+  <div class="card"><h3>Prior work credited</h3><p class="small">The <a href="studies.html#prior">studies page</a> lists the closest existing work for each part and says what, if anything, is added.</p></div>
+  <div class="card"><h3>Public information only</h3><p class="small">Everything here is built from public pages, public papers and public example files. World Labs is cited as a public source; nothing evaluates or compares any company's products.</p></div>
 </div>
 
 <h2 id="claims">What the results do and do not show</h2>
-<p class="narrow">Each claim and how far it goes. All numbers and wording were also checked independently against the raw data.</p>
 <div class="card tablewrap"><table>
-<thead><tr><th>Claim</th><th>Status</th><th>Basis and limit</th></tr></thead>
+<thead><tr><th>Claim</th><th>Result</th><th>Basis and limit</th></tr></thead>
 <tbody>
-<tr><td>The illumination score beats an in-frame test.</td><td>Supported (12 of 12 cases)</td><td>Synthetic truth with a stand-in generator.</td></tr>
-<tr><td>The illumination score beats plain visibility.</td><td>Not supported in practice</td><td>Difference about 0.003 AUROC; consistent with existing visibility and Fisher methods.</td></tr>
-<tr><td>Trust maps keep a simulated robot safer than "unknown = obstacle".</td><td>Untested (inconclusive)</td><td>Underpowered benchmark; the amended run is exploratory.</td></tr>
-<tr><td>Optimal transport widens the alignment basin.</td><td>Success criterion not met; the first negative result is not robust</td><td>At matched compute the comparison is inconclusive (post-hoc rerun). Eight evaluation cases from two worlds, coarse transport inputs, small tuning grid.</td></tr>
-<tr><td>A cast shadow makes depth locally identifiable.</td><td>Supported in idealised simulation only</td><td>Inverse crime; no real shadows; weakens on textured floors and when the light is mislocated.</td></tr>
-<tr><td>Ensembles of real Marble worlds reveal uncertainty inside the filled-in regions.</td><td>Not run</td><td>Needs credits and World Labs' agreement.</td></tr>
+<tr><td>Covisibility is not resolution.</td><td>17–22% of splats seen by three or more of seven cameras are unresolved; the camera count ranks resolution at 0.41–0.64.</td><td>Five worlds, one 20° window each, splat colors only.</td></tr>
+<tr><td>The color-weight diagonal misses cross-talk.</td><td>It ranks resolution well (0.93–0.97), but 30% of well-weighted splats lose resolution to neighbours with one camera, 9% with seven.</td><td>Rustic kitchen window for the cross-talk numbers.</td></tr>
+<tr><td>A measured baseline ties the scale.</td><td>A 40 cm baseline fixes the scale to 0.8–2.6% when the room differs from the export.</td><td>The difference between room and export is a perturbation model chosen here.</td></tr>
+<tr><td>One check photograph tests a scale anchor.</td><td>It flags a bias above 2.4–5.3% at a 40 cm baseline.</td><td>The flag rule (twice the largest check error) is a choice made here.</td></tr>
+<tr><td>Waveform inversion needs the scale to a few percent.</td><td>A hidden object is found at a 2% scale error and lost at 5%.</td><td>2D acoustic, rustic kitchen floor plan only, toy contrast, inverse crime.</td></tr>
+<tr><td>Only some pushes determine mass, friction and gravity.</td><td>Of five designs, only pushing and releasing in both directions determines all three.</td><td>Rigid-body model on the rustic kitchen floor; no real push.</td></tr>
 </tbody></table></div>
-
-<h2>Pipeline</h2>
-<ol class="flow6" id="flow" aria-label="Pipeline stages, in order"></ol>
-<div class="tiers" id="tiers"></div>
-<div class="card tablewrap"><table>
-  <thead><tr><th>Stage</th><th>What happens</th><th>Code</th></tr></thead>
-  <tbody>
-    <tr><td>Truth world</td><td>A public example splat world (a file published for download) plays the "real room".</td><td><code>wmt.synth.load_truth</code></td></tr>
-    <tr><td>Prompt photo</td><td>Rendered from the truth at the origin, four yaw angles, 65° field of view.</td><td><code>wmt.raster</code></td></tr>
-    <tr><td>Stand-in generator</td><td>A metric depth network lifts pixels to splats; a room-box prior invents the rest.</td><td><code>wmt.synth.generate</code></td></tr>
-    <tr><td>Confidence</td><td>Per-splat illumination (Gauss–Newton Hessian diagonal) from the prompt camera, plus position Fisher information.</td><td><code>wmt.raster.render</code></td></tr>
-    <tr><td>Alignment</td><td>Trimmed similarity ICP on seen splats only, to bring the generated world into the truth frame.</td><td><code>wmt.align</code></td></tr>
-    <tr><td>Grading</td><td>Error of every splat against the truth surface; AUROC, sparsification, calibration.</td><td><code>wmt.benchmark</code>, <code>wmt.stats</code></td></tr>
-  </tbody></table></div>
 
 <h2 id="glossary">Glossary</h2>
 <div class="card tablewrap"><table>
   <thead><tr><th>Term</th><th>Plain meaning</th></tr></thead>
   <tbody>
-    <tr><td>Gaussian splat</td><td>A soft, semi-transparent, coloured blob. A splat world can contain hundreds of thousands to millions of them.</td></tr>
-    <tr><td>Illumination</td><td>How strongly the photo constrains a splat; the diagonal of JᵀJ, as in seismic imaging.</td></tr>
-    <tr><td>AUROC</td><td>Chance that the score ranks a randomly chosen wrong splat as less trustworthy than a good one. 0.5 is a coin flip.</td></tr>
-    <tr><td>Fisher information</td><td>How much the data change if a parameter moves; its inverse bounds how well the parameter can be estimated.</td></tr>
-    <tr><td>Null direction</td><td>A change to the model that leaves the data unchanged. Near-and-small versus far-and-large is one.</td></tr>
-    <tr><td>Convergence basin</td><td>How wrong the starting guess can be before the optimiser stops finding the right answer.</td></tr>
-    <tr><td>Stand-in generator</td><td>Our own simple world generator used as a controlled test bed. It is not Marble.</td></tr>
+    <tr><td>Gaussian splat</td><td>A soft, semi-transparent, coloured blob. A Marble export holds hundreds of thousands of them.</td></tr>
+    <tr><td>Color weight Hᵢᵢ</td><td>How strongly the pictures depend on one splat's color: the diagonal of WᵀW.</td></tr>
+    <tr><td>Resolution Rᵢᵢ</td><td>How much of a change in one splat's color the inversion recovers, from R = (H + εI)⁻¹H. Below 0.5 counts as unresolved.</td></tr>
+    <tr><td>Covisibility</td><td>The fraction of target pixels seen in at least one input frame, as Atlas defines it.</td></tr>
+    <tr><td>Projective gauge</td><td>Scaling a scene about the camera leaves the picture unchanged, so the picture alone cannot fix scale.</td></tr>
+    <tr><td>Well tie, check shot</td><td>In seismic work, a measured depth that fixes the velocity model, and an independent measurement that tests it. Here: a scale anchor, and one extra photograph.</td></tr>
+    <tr><td>Inverse crime</td><td>Recording and inverting with the same model, which makes an inversion look better than it would on real data.</td></tr>
   </tbody></table></div>
 
 <h2>Reproduce</h2>
-<pre><code>python3 -m venv venv &amp;&amp; venv/bin/pip install -e ".[dev,depth]"
-venv/bin/python scripts/fetch_data.py                    # public example exports, SHA-256 verified
+<pre><code>python3 -m venv venv &amp;&amp; venv/bin/pip install -e ".[dev]"
 venv/bin/python -m pytest -q
-venv/bin/python experiments/wp0_baseline/reproduce.py    # ~5 min on CPU
-venv/bin/python scripts/build_site_data.py               # regenerate this site's data from results/
-venv/bin/python scripts/make_figures.py                  # regenerate the synthetic-room figures (~1 min)</code></pre>
-<p class="small muted">No GPU needed. The site is plain static files in <code>site/</code>; open <code>site/index.html</code> directly or serve the folder.</p>
+export PYTHONPATH=src:experiments/attribute_poc
+venv/bin/python experiments/attribute_poc/run.py               # examples
+venv/bin/python experiments/studies_poc/scale_scan.py          # scale study, about 15 minutes
+venv/bin/python experiments/studies_poc/imaging_resolution.py  # resolution study
+PYTHONPATH=$PYTHONPATH:experiments/studies_poc venv/bin/python experiments/studies_poc/covisibility.py
+venv/bin/python experiments/studies_poc/anchor_check.py
+venv/bin/python experiments/studies_poc/crosstalk_room.py      # push study
+venv/bin/python experiments/studies_poc/fwi_room.py            # waveform study
+venv/bin/python experiments/studies_poc/build_data.py          # this site's study data</code></pre>
+<p class="small muted">No GPU needed. The exports are in <code>data/marble_examples/</code> with checksums. The site is plain static files in <code>site/</code>.</p>
 
 <h2>Limits and permissions</h2>
-<div class="callout warn"><strong>Not Marble</strong>All numbers use a stand-in generator. Testing real Marble output (the planned ensemble study) needs paid API credits and, first, written confirmation from World Labs that this research use is acceptable under their terms.</div>
-<div class="callout warn"><strong>Third-party assets</strong>World Labs’ public Marble example exports are in the repository under <code>data/marble_examples/</code>, unmodified and with checksums, at the owner’s request. No licence is stated for them; check World Labs’ terms before reusing them. <code>scripts/fetch_data.py</code> downloads the same files from World Labs. This site shows only renders derived from them, alongside this project’s own plots and schematics. No Spark files are redistributed.</div>
+<div class="callout warn"><strong>Simulated recordings</strong>Five worlds, one export and one camera position each. The numbers describe these files, not generated worlds in general, and the recordings are simulated from the exports.</div>
+<div class="callout warn"><strong>Third-party assets</strong>World Labs’ public Marble example exports are in the repository under <code>data/marble_examples/</code>, unmodified and with checksums, at the owner’s request. No licence is stated for them; check World Labs’ terms before reusing them. <code>scripts/fetch_data.py</code> downloads the same files from World Labs. This site shows renders derived from them, alongside this project’s own plots and schematics. No Spark files are redistributed.</div>
+<div class="callout"><strong>Earlier experiments</strong>Four earlier experiments (illumination, robots, alignment, shadows) used a stand-in generator and written specifications. They were withdrawn from the site because they did not show the geophysics idea they were named for; their write-ups stay in the repository's <code>results/</code> and <code>prereg/</code> folders.</div>
 <footer><p><a href="index.html">← Overview</a></p></footer>
 </main>
-<script>V.nav("method.html");
-(function () {
-  const E = V.el, U = Icons.util;
-  const STAGES = [
-    ["world", "Truth world", "a public example world"],
-    ["photo", "Prompt photo", "rendered from the truth"],
-    ["generator", "Stand-in generator", "depth network plus room-box prior"],
-    ["trustmap", "Trust map", "per-splat confidence"],
-    ["align", "Alignment", "seen splats only"],
-    ["grade", "Grading", "error against the truth"]
-  ];
-  const flow = document.getElementById("flow");
-  STAGES.forEach(([ic, title, cap], i) => {
-    const li = E("li", {}, E("div", { class: "fi" }, Icons[ic]()), E("b", {}, title), E("span", { class: "fc" }, cap));
-    if (i < STAGES.length - 1) li.append(E("svg", { viewBox: "0 0 12 12", class: "farr", "aria-hidden": "true" }, U.arrow(1, 6, 11, 6, "s-ink2 mid", "f-ink2", 4)));
-    flow.append(li);
-  });
-  const tiers = document.getElementById("tiers");
-  tiers.append(E("strong", {}, "Trust tiers:"));
-  [["f-o1", "imagined (filled in by a prior)"], ["f-o3", "seen, depth from a prior"], ["f-o5", "seen with parallax"]].forEach(([c, t]) =>
-    tiers.append(E("span", { class: "tt" }, E("svg", { viewBox: "0 0 18 18", "aria-hidden": "true" }, U.rect(1, 1, 16, 16, c, 3)), t)));
-})();
-</script>
+<script>V.nav("method.html");</script>
 </body>
 </html>

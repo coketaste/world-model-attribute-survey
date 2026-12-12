@@ -1,4 +1,4 @@
-/* Shared helpers: DOM builder, tooltip, nav, chart cards, table views, bar / dot / forest charts.
+/* Shared helpers: DOM builder, tooltip, nav, chart cards, table views, bar charts.
    Classic script (no modules) so pages also work from file://. Untrusted strings only ever go through textContent. */
 (function () {
   const SVG_TAGS = new Set(["svg", "g", "path", "line", "rect", "circle", "ellipse", "text", "tspan", "polygon", "polyline", "defs", "pattern", "title", "clipPath", "marker", "linearGradient", "radialGradient", "stop", "use", "mask"]);
@@ -105,7 +105,7 @@
   const GEOPHYSICS = [["geophysics.html", "Methods & primer"], ["salt.html", "3D salt model"]];
   const BACKGROUND = [["compare.html", "Comparison"], ["ideas.html", "Working notes"], ["geophysics.html", "Primer"], ["literature.html", "Literature"], ["method.html", "Method"]];
   const ORDER = ["index.html", "studies.html", "experiments.html", "resolution.html", "survey.html", "discrepancy.html", "splats.html", "chances.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "literature.html", "method.html"];
-  const TITLES = { "index.html": "Overview", "studies.html": "Studies", "experiments.html": "Examples", "resolution.html": "Resolution", "survey.html": "Survey", "discrepancy.html": "Discrepancy", "splats.html": "Splats", "chances.html": "The map", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "illumination.html": "Illumination", "robots.html": "Robots", "shadows.html": "Shadows", "alignment.html": "Alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
+  const TITLES = { "index.html": "Overview", "studies.html": "Studies", "experiments.html": "Examples", "resolution.html": "Resolution", "survey.html": "Survey", "discrepancy.html": "Discrepancy", "splats.html": "Splats", "chances.html": "The map", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "literature.html": "What already exists", "method.html": "Method and limits" };
 
   function nav(current) {
     const mount = document.getElementById("nav");
@@ -146,7 +146,7 @@
     let foot = main.querySelector("footer");
     if (!foot) { foot = el("footer", {}); main.append(foot); }
     foot.append(el("p", { class: "disclaimer" },
-      "Independent research project, not affiliated with or endorsed by World Labs or any other company named. Built only from public information; the views are the author's own. World Labs, Marble, Atlas, RTFM and Spark are names of their owners. Code: MIT. Text and original figures: CC BY 4.0, except third-party material. See ",
+      "Personal research by an AMD employee (World Labs joined AMD in 2026); not an official World Labs or AMD publication, and not endorsed by any company named. Built only from public information; the views are the author's own. World Labs, Marble, Atlas, RTFM and Spark are names of their owners. Code: MIT. Text and original figures: CC BY 4.0, except third-party material. See ",
       el("a", { href: REPO + "/blob/main/NOTICE.md", rel: "noopener" }, "NOTICE"), ". Questions or concerns: ", el("a", { href: REPO + "/issues", rel: "noopener" }, "open an issue"), "."));
   }
 
@@ -219,50 +219,6 @@
     c.body.replaceChildren(svg);
   }
 
-  /* ---------- dot plot: categories x series, hover row shows every series ---------- */
-  function dotPlot(c, { rows, series, domain, labelW = 190, rowH = 30, tickFmt = (t) => t, valueFmt = (v) => fmt.n(v, 3) }) {
-    const W = 760, padR = 24, x0 = labelW, plotW = W - labelW - padR, H = rows.length * rowH + 34, sx = scale(domain[0], domain[1], 0, plotW);
-    const svg = el("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": c.root.querySelector("h3").textContent });
-    const g = el("g", { class: "grid" });
-    niceTicks(domain[0], domain[1], 5).forEach((t) => { g.append(el("line", { x1: x0 + sx(t), x2: x0 + sx(t), y1: 0, y2: H - 28 })); svg.append(el("text", { x: x0 + sx(t), y: H - 12, "text-anchor": "middle" }, tickFmt(t))); });
-    svg.prepend(g);
-    rows.forEach((r, i) => {
-      const y = i * rowH, cy = y + rowH / 2;
-      svg.append(el("text", { x: x0 - 10, y: cy + 4, "text-anchor": "end", class: "ink2" }, r.label));
-      const vals = series.map((s) => r.values[s.key]);
-      svg.append(el("line", { x1: x0 + sx(Math.min(...vals)), x2: x0 + sx(Math.max(...vals)), y1: cy, y2: cy, stroke: "var(--axis)", "stroke-width": 2 }));
-      series.slice().reverse().forEach((s) => svg.append(el("circle", { class: "mark", cx: x0 + sx(r.values[s.key]), cy, r: 5, fill: s.color, stroke: "var(--surface)", "stroke-width": 2 })));
-      const hit = el("rect", { class: "hit", x: 0, y, width: W, height: rowH });
-      attachTip(hit, () => ({ title: r.label, rows: series.map((s) => ({ value: valueFmt(r.values[s.key]), label: s.label, color: s.color })) }));
-      svg.append(hit);
-    });
-    c.body.replaceChildren(svg);
-  }
-
-  /* ---------- forest: mean + 95% CI per comparison, zero reference line ---------- */
-  function forest(c, { items, domain, color = "var(--s1)", labelW = 230, rowH = 44, d = 3, unit = "" }) {
-    const W = 760, padR = 190, x0 = labelW, plotW = W - labelW - padR, H = items.length * rowH + 34, sx = scale(domain[0], domain[1], 0, plotW);
-    const svg = el("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": c.root.querySelector("h3").textContent });
-    const g = el("g", { class: "grid" });
-    niceTicks(domain[0], domain[1], 5).forEach((t) => { g.append(el("line", { x1: x0 + sx(t), x2: x0 + sx(t), y1: 0, y2: H - 28 })); svg.append(el("text", { x: x0 + sx(t), y: H - 12, "text-anchor": "middle" }, fmt.n(t, 3) + unit)); });
-    svg.prepend(g);
-    svg.append(el("line", { class: "axis", x1: x0 + sx(0), x2: x0 + sx(0), y1: 0, y2: H - 28, stroke: "var(--ink2)" }));
-    items.forEach((it, i) => {
-      const y = i * rowH, cy = y + rowH / 2;
-      svg.append(el("text", { x: x0 - 10, y: cy + 4, "text-anchor": "end", class: "ink2" }, it.label),
-        el("line", { x1: x0 + sx(it.lo), x2: x0 + sx(it.hi), y1: cy, y2: cy, stroke: it.color || color, "stroke-width": 2, "stroke-linecap": "round" }),
-        el("circle", { class: "mark", cx: x0 + sx(it.mean), cy, r: 5, fill: it.color || color, stroke: "var(--surface)", "stroke-width": 2 }),
-        el("text", { x: x0 + plotW + 14, y: cy + 4, class: "strong" }, fmt.signed(it.mean, d) + unit), el("text", { x: x0 + plotW + 14, y: cy + 18 }, `[${fmt.signed(it.lo, d)}, ${fmt.signed(it.hi, d)}]`));
-      const hit = el("rect", { class: "hit", x: 0, y, width: W, height: rowH });
-      attachTip(hit, () => ({ title: it.label, rows: [{ value: fmt.ci(it.mean, it.lo, it.hi, d) + unit, label: "mean and 95% CI" }].concat(it.extra || []) }));
-      svg.append(hit);
-    });
-    c.body.replaceChildren(svg);
-  }
-
-
-  /* Segmented control: the group has a name; buttons keep their own names.
-     A wrapping <label> would label (and activate) only the first button. */
   function seg(label, options, get, set, onChange) {
     const g = el("div", { class: "seg", role: "group", "aria-label": label });
     options.forEach(([k, t]) => {
@@ -297,5 +253,5 @@
     return el("figure", { class: "fig-svg" }, svg, caption ? el("figcaption", {}, caption) : null);
   }
 
-  window.V = { el, scale, fmt, tip, attachTip, nav, badge, card, addTable, hbars, dotPlot, forest, seg, slider, refUrl , diagram, figure};
+  window.V = { el, scale, fmt, tip, attachTip, nav, badge, card, addTable, hbars, seg, slider, refUrl , diagram, figure};
 })();

@@ -1,4 +1,4 @@
-"""Study 3: mass, friction and gravity angle of a box pushed on an exported floor.
+"""Push study: mass, friction and gravity angle of a box pushed on an exported floor.
 
 The export supplies the floor plane and the free run ahead of the box. It does
 not supply mass, friction, or the direction of gravity: its y axis is the

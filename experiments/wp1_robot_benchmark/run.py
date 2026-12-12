@@ -1,5 +1,4 @@
 """WP1 / RQ1 runner. Implements prereg/RQ1.md exactly. Run: OMP_NUM_THREADS=4 python experiments/wp1_robot_benchmark/run.py"""
-import glob
 import json
 import os
 import pickle

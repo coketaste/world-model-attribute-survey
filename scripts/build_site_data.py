@@ -25,47 +25,6 @@ def num(x, nd=5):
     return round(float(x), nd)
 
 
-def wp0():
-    d = load("wp0_reproduce.json")
-    return dict(
-        pooled=d["pooled_auroc"], recorded=d["recorded"], bootstrap=d["bootstrap"],
-        cases=[dict(world=c["world"], yaw=c["yaw"], ours=c["auroc_ours"], visibility=c["auroc_visibility"],
-                    frustum=c["auroc_frustum"]) for c in d["per_case"]])
-
-
-def wp1():
-    out = {}
-    for key, fname in (("preregistered", "wp1_results_run1_as_preregistered.json"), ("amended", "wp1_results_amended.json")):
-        d = load(fname)
-        if d is None:
-            continue
-        agg = d["aggregate"]
-        out[key] = dict(policies=agg["per_policy_mean"], vs_uo=agg["vs_unknown_obstacle"],
-                        n_goals=agg["n_goals_total"], gate_passed=agg["gate_passed"])
-    return out
-
-
-def wp3():
-    a, s, st = load("wp3_stageA.json"), load("wp3_summary.json"), load("wp3_stress.json")
-    cells = a["cells"]
-    axes = {k: sorted({c[k] for c in cells}) for k in ("phi", "elev", "R", "floor_albedo", "depth")}
-    rows = []
-    for c in cells:
-        rows.append([axes["phi"].index(c["phi"]), axes["elev"].index(c["elev"]), axes["R"].index(c["R"]),
-                     axes["floor_albedo"].index(c["floor_albedo"]), axes["depth"].index(c["depth"])]
-                    + [num(c[k]["std_logd_unit"], 4) for k in ("known", "albedo", "light", "both")]
-                    + [num(c["A_known"]["std_logd_unit"], 4)])
-    ref = a["reference"]
-    spectrum = dict(no_shadow=[float(x) for x in ref["A_dil0.0_known"]["eig"]], with_shadow=[float(x) for x in ref["B_dil0.0_known"]["eig"]])
-    return dict(
-        spectrum=spectrum, axes=axes, cells=rows, cell_fields=["phi", "elev", "R", "albedo", "depth", "known", "albedo_unknown",
-                                            "light_unknown", "both_unknown", "no_shadow"],
-        S1=s["S1"], S2=s["S2"], S3=s["S3"], S4=s["S4"], gate=s["gate"],
-        regimes=s["regimes"], noise=s["noise"], by_depth=s["by_depth"],
-        stress=dict(texture=st["T1"], footprint=st["shadow_footprint"], light_error=st["T2"],
-                    ref_std=st["fisher_std_known_ref"]))
-
-
 def wp2():
     d = load("wp2_analysis.json")
     if d is None:
@@ -113,7 +72,7 @@ LIT = lit()
 (OUT.parent / "lit.js").write_text("window.WMT_LIT = " + json.dumps(LIT, separators=(",", ":")) + ";\n")
 print(f"wrote lit.js: imaging rows {len(LIT['imaging'])}, physical rows {len(LIT['physical'])}")
 
-data = dict(wp0=wp0(), wp1=wp1(), wp3=wp3(), wp2=wp2())
+data = dict(wp2=wp2())
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text("window.WMT = " + json.dumps(data, separators=(",", ":"), default=str) + ";\n")
 print(f"wrote {OUT} ({OUT.stat().st_size / 1024:.0f} KB); wp2 {'present' if data['wp2'] else 'pending'}")

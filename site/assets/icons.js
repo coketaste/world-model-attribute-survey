@@ -68,24 +68,13 @@
       const pts = []; for (let x = 3; x <= 29; x += 1) pts.push(`${x},${r1(Math.sqrt(110 + 3.4 * (x - 16) * (x - 16)) - 4)}`);
       return root(l, pl(pts.join(" "), "s-s1 mid round nofill"), arrow(32, 24, 43, 24, "s-ink2 mid round", "f-ink2", 4), circ(53, 16, 2.8, "f-s2"), arc(53, 16, 7, 200, 340, "s-s2 thin round nofill"));
     },
-    /* --- step and pipeline icons --- */
-    openproblems: (l) => root(l, rect(16, 4, 32, 40, "s-ink2 mid nofill", 3), line(22, 12, 42, 12, "s-grid mid round"), line(22, 18, 38, 18, "s-grid mid round"), circ(32, 31, 8, "f-wash"), E("text", { x: 32, y: 37, "text-anchor": "middle", class: "t-big", style: "font-size:17px" }, "?")),
-    seismic: (l) => root(l, line(2, 8, 62, 8, "s-axis mid"), poly("10,3 6,8 14,8", "f-ink"), circ(50, 8, 2.3, "f-ink2"), circ(56, 8, 2.3, "f-ink2"), path("M3 24Q16 20 32 24T61 24", "s-grid mid nofill"), path("M3 36Q16 32 32 36T61 36", "s-grid mid nofill"), pl("10,9 30,24 50,9", "s-s1 mid round nofill"), pl("10,9 36,36 56,9", "s-s2 mid round nofill dash")),
-    flask: (l) => root(l, poly("21,31 43,31 51,42 13,42", "f-o3"), poly("26,5 38,5 38,17 51,42 13,42 26,17", "s-ink2 mid round nofill"), circ(28, 36, 2, "f-o1"), circ(36, 38, 1.8, "f-o1")),
-    verify: (l) => root(l, circ(27, 21, 13, "s-ink2 mid nofill"), line(37, 31, 52, 44, "s-ink2 thick round"), path("M20.5 21.5L25.5 27L34.5 15", "s-s3 thick round nofill")),
     world: (l) => root(l, poly("32,5 53,16 32,27 11,16", "f-o1"), poly("11,16 32,27 32,45 11,34", "f-o3"), poly("53,16 32,27 32,45 53,34", "f-o5")),
     photo: (l) => root(l, rect(7, 12, 50, 31, "s-ink2 mid nofill", 4), rect(22, 6, 14, 6, "s-ink2 mid nofill", 2), circ(32, 27.5, 9.5, "s-ink2 mid nofill"), circ(32, 27.5, 4, "f-o3")),
-    generator: (l) => {
-      const dots = []; [47, 53, 59].forEach((x, i) => [17, 24, 31].forEach((y, j) => dots.push(circ(x, y, 2.1, (i + j) % 3 === 0 ? "f-o5" : "f-o3"))));
-      return root(l, rect(2, 18, 11, 11, "f-o1", 2), arrow(14, 24, 19.5, 24, "s-ink2 mid round", "f-ink2", 3.5), rect(20, 9, 17, 30, "s-ink2 mid nofill", 4), circ(28.5, 17, 2.4, "f-s3"), circ(28.5, 24, 2.4, "f-s3"), circ(28.5, 31, 2.4, "f-s3"), arrow(38, 24, 43.5, 24, "s-ink2 mid round", "f-ink2", 3.5), dots);
-    },
     grade: (l) => {
       const t = []; for (let x = 14; x <= 50; x += 6) t.push(line(x, 14, x, x % 12 === 2 ? 22 : 19, "s-ink2 thin"));
       return root(l, rect(6, 14, 52, 22, "s-ink2 mid nofill", 3), t, path("M21 29L28 34L42 25", "s-s3 thick round nofill"));
     },
-    clock: (l) => root(l, circ(32, 24, 17, "s-ink2 mid nofill"), line(32, 24, 32, 13, "s-ink2 mid round"), line(32, 24, 40, 29, "s-ink2 mid round"), circ(32, 24, 1.8, "f-ink")),
   };
-  Icons.names = Object.keys(Icons);
   Icons.util = { arrow, line, path, poly, pl, circ, rect, arc, root, r1 };
   window.Icons = Icons;
 

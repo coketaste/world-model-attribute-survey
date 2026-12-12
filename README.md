@@ -4,32 +4,36 @@ world-model-attribute-survey asks which observation determines which physical at
 
 A camera constrains visible surfaces. A contact experiment constrains shape, mass, and friction. A recorded wave constrains wave speed and reflectivity. Those are three surveys. They are not one equation, and a photograph is not a shot record. The site states that split, tries the ideas that survive it where the right answer is known, and checks each idea against verified prior work.
 
-The readable site is [`site/index.html`](site/index.html). Which methods can transfer, and which World Labs challenges they meet, is [`site/chances.html`](site/chances.html). The comparison of world models, spatial intelligence, physical AI, seismic imaging, and full-waveform inversion is [`site/compare.html`](site/compare.html). The installable Python package is `wmt`; that import name is the library, not a second project name.
+The readable site is published at <https://coketaste.github.io/world-model-attribute-survey/> (source in [`site/`](site/)). Start with the overview ([`index.html`](site/index.html)), then the studies ([`studies.html`](site/studies.html)) and the examples ([`experiments.html`](site/experiments.html)). The installable Python package is `wmt`; that import name is the library, not a second project name.
 
 This project starts from open problems that World Labs describes on its own public pages (for example, as its taxonomy post puts it, that "AI-generated geometry can look correct while containing self-intersections or wrong scale that produce nonsensical physics", or that "object shape, weight, and friction may be uncertain") and asks whether geophysical practice could complement that work. It uses public information and small stand-in experiments only; it does not evaluate or compare any company's products. Much of the relevant prior work comes from the vision and robotics communities, which the literature page credits. The ideas are hypotheses to examine, and comments or corrections from World Labs or anyone else are welcome.
 
-Not affiliated with World Labs. Nothing here tests Marble or Atlas (see *Limits and provenance*). Marble's public API is on a published shutdown schedule.
-
-**Status:** the planned proof-of-concept experiments are done and reviewed. See [`site/index.html`](site/index.html) for the readable version, [`results/`](results/) for write-ups, and [`prereg/`](prereg/) for the specifications written before each run.
+The author works at AMD, which World Labs joined in 2026; this is personal research, not an official World Labs or AMD publication (see [`NOTICE.md`](NOTICE.md)). The studies measure World Labs' public Marble example exports; they do not evaluate Marble, Atlas or any other product. Marble's public API is on a published shutdown schedule.
 
 ## What was found
 
-| Experiment | Question | Result |
-|---|---|---|
-| Illumination (`results/WP0.md`) | Which parts of a rebuilt 3D world does the photo constrain? | A seismic-style illumination score is practically equal to plain visibility and clearly beats an in-frame test. |
-| Robots (`results/WP1.md`, `WP1-sensitivity.md`) | Does a trust map keep a simulated robot safer? | Inconclusive: underpowered; no policy beat "unknown = obstacle". |
-| Alignment (`results/WP2.md`, `WP2-sensitivity.md`) | Does an optimal-transport misfit line up generated and real geometry better than ICP? | Success criterion not met. The first run's clear negative was largely a compute artefact; at matched compute the comparison is inconclusive. |
-| Shadows (`results/WP3.md`) | Can a cast shadow resolve the depth–size ambiguity? | Yes in an idealised simulation, if the shadow is in view; weak on textured floors. |
+The studies take three problems World Labs has stated publicly and measure them the way geophysics does. The recordings are simulated from five public Marble exports, so the numbers show that the methods work on real generated geometry. They are not results about real rooms.
 
-Almost every idea has verified prior work in vision, graphics or robotics ([`docs/literature/`](docs/literature/)). The contribution sought is an attribute survey: what each observation can and cannot determine, tested against known truth, with calibration and honest negatives. "Trust map" in the robot and illumination experiments is the name of that earlier score. It is not the name of this project.
+| Problem | Geophysics habit | Result |
+|---|---|---|
+| How tightly the inputs constrain the world | Resolution analysis | Of the splats that three or more of seven cameras see, 17–22% are still unresolved; the camera count ranks resolution poorly (rank correlation 0.41–0.64). |
+| Whether the scale is good enough for physics | Velocity scan and well tie | A 40 cm baseline fixes the scale to 0.8–2.6%. A waveform inversion finds a hidden object at a 2% scale error and loses it at 5%. One check photograph flags a scale-anchor bias above 2.4–5.3%. |
+| Which data reveal physical properties | Survey design | Of five push designs, only pushing and releasing in both directions determines mass, friction and the direction of gravity. |
+
+The four examples (resolution, survey, discrepancy, splats) are checks with known answers on the same exports. Almost every idea has verified prior work in vision, graphics or robotics ([`docs/literature/`](docs/literature/)); the studies page says what each part adds.
+
+### Earlier experiments
+
+Four earlier experiments (illumination, robots, alignment, shadows) ran on a stand-in generator with written specifications ([`prereg/`](prereg/)) and are kept in [`results/`](results/) as a record. They were withdrawn from the site because they did not show the geophysics idea they were named for. "Trust map" in those write-ups is the name of an earlier score, not of this project.
 
 ## Repository layout
 
 ```
-site/          static notes. Read index.html, then chances.html, then experiments.html. The other pages are background.
+site/          static notes. Read index.html, then studies.html, then experiments.html. The other pages are background.
                assets/ holds the shared JS/CSS, SVG figure toolkit and rendered figures (assets/figs/)
 src/wmt/       library for world-model-attribute-survey: SPZ reader, tile rasterizer (illumination, Fisher), ICP, stand-in generator, benchmark, per-experiment code
-experiments/   one folder per experiment: runners and analysis scripts
+experiments/   runners: studies_poc/ (studies), attribute_poc/ (examples), wp*/ (earlier experiments)
+data/          the five public Marble example exports, committed at the owner's request (see NOTICE.md)
 prereg/        hypotheses and success criteria written before each run, with dated amendments
 results/       write-ups (WP*.md), raw JSON, plots, recorded hashes; see results/README.md
 docs/literature/  verified literature maps (also rendered on the site's Literature page)
@@ -41,11 +45,10 @@ tests/         pytest suite
 
 ```
 python3 -m venv venv && venv/bin/pip install -e ".[dev,depth]"   # depth = torch + transformers (CPU)
-venv/bin/python scripts/fetch_data.py                            # public example exports, SHA-256 verified
 venv/bin/python -m pytest -q
 ```
 
-No GPU is needed. Data and intermediate outputs (`data/`, `out/`) are git-ignored.
+No GPU is needed. The Marble exports are already in `data/marble_examples/`; `scripts/fetch_data.py` downloads them again and checks their SHA-256. Intermediate outputs (`out/`) are git-ignored.
 
 ## Interactive SEG/EAGE salt demonstration
 
@@ -55,7 +58,21 @@ The original archive was unavailable, so this preview recovers only the unchange
 
 Validation: `node scripts/test_salt.mjs`, `venv/bin/python -m pytest tests/test_salt_assets.py -q`, and browser interaction tests in `scripts/test_salt_browser.cjs` (Playwright; instructions in that file). The viewer presents model geometry and schematic measurement positions, not a seismic simulation or uncertainty result.
 
-## Reproducing the experiments
+## Reproducing the studies and examples
+
+```
+export PYTHONPATH=src:experiments/attribute_poc
+python3 experiments/attribute_poc/run.py                # examples; writes results/attribute_poc.json
+python3 experiments/studies_poc/scale_scan.py           # scale study, about 15 minutes
+python3 experiments/studies_poc/imaging_resolution.py   # resolution study
+PYTHONPATH=$PYTHONPATH:experiments/studies_poc python3 experiments/studies_poc/covisibility.py  # covisibility check
+python3 experiments/studies_poc/anchor_check.py         # anchor check (reads the scale study's results)
+python3 experiments/studies_poc/crosstalk_room.py       # push study
+python3 experiments/studies_poc/fwi_room.py             # waveform study
+python3 experiments/studies_poc/build_data.py           # site/assets/studies/data.js
+```
+
+## Reproducing the earlier experiments
 
 ```
 venv/bin/python experiments/wp0_baseline/reproduce.py                  # ~5 min; also caches the 12 cases in out/cases/ that the others use
@@ -93,12 +110,10 @@ Use **GitHub Actions** to publish the existing `site/` directory with
    If the files were already pushed before enabling Pages, select **Run workflow**
    on `main` to deploy manually.
 
-After the GitHub repository is renamed, the published home page is
+The published home page is
 <https://coketaste.github.io/world-model-attribute-survey/> and the salt demo is
 <https://coketaste.github.io/world-model-attribute-survey/salt.html>. Do not add `/site/`
 to these URLs. Relative links and assets support the repository URL prefix.
-Until that rename, the live site remains
-<https://coketaste.github.io/world-model-trust/>.
 Subsequent pushes that change `site/` or the workflow deploy automatically.
 
 ### Figures
@@ -112,9 +127,9 @@ Figures are generated by this project, including salt visualisations derived fro
 
 ## Limits and provenance
 
-- All experiments use a **stand-in generator** (a public depth network plus a room-box rule), not Marble. Any use of Marble itself would need paid API credits and, first, a careful reading of World Labs' terms and their agreement.
-- World Labs and Spark data files are **not** redistributed, and no images derived from World Labs content are included; `scripts/fetch_data.py` downloads public example files on demand from their public locations (check World Labs' terms before reusing them). See [`NOTICE.md`](NOTICE.md) for attributions and third-party licences.
-- Samples are small (12 cases from 3 worlds) and intervals are indicative. Hypotheses and success criteria were written down before each run, but not committed beforehand, so the record is self-attested. Post-hoc changes are labelled exploratory.
+- The studies and examples use five public Marble example exports, one export and one camera position each. The numbers describe these files, not generated worlds in general. Their second views, pushes and room impulse responses are simulated from the exports; no real measurement was taken. No paid API was used.
+- The five exports are committed unmodified in `data/marble_examples/`, and `site/assets/marble-demo/` and `site/assets/studies/` hold figures derived from them. They are World Labs content with no stated licence and are not covered by this project's licences; check World Labs' terms before reuse. See [`NOTICE.md`](NOTICE.md) for attributions and third-party licences.
+- The earlier experiments used a stand-in generator (a public depth network plus a room-box rule) on 12 cases from 3 worlds. Their specifications were written before each run but not committed beforehand, so that record is self-attested; post-hoc changes are labelled exploratory.
 
 ## Licences
 

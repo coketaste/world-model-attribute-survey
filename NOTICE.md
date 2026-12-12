@@ -4,7 +4,7 @@ world-model-attribute-survey is an independent research project. Copyright (c) 2
 
 ## Independence and sources
 
-This project is not affiliated with, sponsored by, or endorsed by World Labs Technologies, Inc. or any other company or project named here. It is built only from public information: public web pages and documentation, public example files, and published papers. The views expressed are the author's own.
+The author works at AMD, which World Labs joined in 2026. This is the author's personal research, not an official publication of World Labs or AMD, and it is not sponsored or endorsed by World Labs, AMD or any other company or project named here. It is built only from public information: public web pages and documentation, public example files, and published papers. The views expressed are the author's own.
 
 "World Labs", "Marble", "Atlas", "RTFM" and "Spark" and other product names are trademarks or names of their respective owners and are used only to refer to those products and publications. No logos are used. Short quotations from public pages are attributed and used for commentary and research; they remain the property of their owners.
 
@@ -17,7 +17,7 @@ The project starts from open problems that World Labs describes on its own publi
 ## What is not included
 
 - No Spark source files are included.
-- `site/assets/marble-demo/` holds small derived figures for the resolution, survey, and discrepancy pages. The repository owner asked for them so the research note can show the measurement. The scenes are World Labs' public Marble examples. This project is not affiliated with World Labs, and the figures are not a product evaluation.
+- `site/assets/marble-demo/` and `site/assets/studies/` hold small derived figures for the example and studies pages. The repository owner asked for them so the research note can show the measurement. The scenes are World Labs' public Marble examples. The figures are not a product evaluation.
 - No model weights are included.
 - Other figures are inline SVG drawn in `site/assets/*.js`, plots from this project's own results, renders of a procedurally generated synthetic room, and the SEG/EAGE-derived salt visualisations credited below. The site's icons are drawn for this project; no logos are used.
 

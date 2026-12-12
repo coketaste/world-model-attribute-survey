@@ -5,7 +5,7 @@ from scipy.spatial import cKDTree
 
 from .align import apply, icp_similarity, init_from_camera
 from .raster import intrinsics, render, yaw_camera
-from .synth import (H, HFOV_TRUE, LAMBDA, REF_W, TAU_REL, W, depth_with_tta, generate, load_truth,
+from .synth import (H, LAMBDA, REF_W, TAU_REL, W, depth_with_tta, generate, load_truth,
                     render_photo)
 
 
