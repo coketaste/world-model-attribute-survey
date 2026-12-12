@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which measurement can determine which attribute? · world-model-attribute-survey</title>
-<meta name="description" content="A research note on which measurements determine geometry, mass, and friction for world models, using resolution analysis, survey design, and model discrepancy.">
+<meta name="description" content="A research note on what the inputs of a world model determine and what the prior fills in, measured with resolution analysis, velocity scans, well ties, survey design and full-waveform inversion on World Labs’ public Marble exports.">
 <meta name="twitter:card" content="summary">
 <meta property="og:title" content="Which measurement can determine which attribute?">
 <meta property="og:description" content="A research note on geometry, mass, and friction: what a picture leaves free, and which experiment determines which physical attribute.">
@@ -20,25 +20,24 @@
 <noscript><div class="callout warn"><strong>JavaScript is off</strong>The charts, filters and demos on these pages need JavaScript. The text, tables and links still work, but some sections will be empty.</div></noscript>
 <section class="hero">
   <p class="eyebrow">A research note</p>
-  <h1>Which measurement can determine which attribute?</h1>
+  <h1>What the inputs determine, and what the prior fills in</h1>
   <p class="workname">world-model-attribute-survey</p>
-  <p class="lede">World models are asked to support spatial AI and physical AI together: where surfaces are, and how an object moves when it is pushed. A photograph and a contact experiment do not determine the same things. Seismic imaging and full-waveform inversion are careful about this, because a survey is chosen for the parameter it can see. These notes bring that care to generated worlds. They do not invert a wave equation on a picture, because a picture is not a recording of a wave.</p>
-  <p class="narrow">The proposal is four <a href="studies.html">studies</a>, in the order a velocity model is built: tie the kinematic model, report what the cameras actually illuminated, separate mass from friction, and invert a wave only when a wave was recorded. The <a href="experiments.html">examples</a> are the checks underneath those studies. The <a href="chances.html">map</a> says what does not transfer.</p>
+  <p class="lede">World Labs’ Atlas report places reconstruction and generation on one spectrum: they “differ in how tightly these inputs constrain the outputs.” Geophysics has quantified that question for decades, because a seismic survey is designed for the parameters it can determine and a velocity model is tied before anything is imaged on it. This note applies those tools, resolution analysis, velocity scans, well ties, survey design and full-waveform inversion, to three problems World Labs has stated, on its five public Marble exports.</p>
+</section>
+
+<section id="path">
+  <h2>Three results</h2>
+  <p class="narrow">Each card quotes the problem as World Labs stated it, then gives what a proof of concept measured. The recordings are simulated from the exports, so the cards show that the methods work on real generated geometry, not results about real rooms.</p>
+  <div class="grid g3">
+    <a class="card link" href="studies.html#views"><span class="tag part">Resolution analysis</span><h3>1. Coverage is not resolution</h3><p class="small muted">“they differ in how tightly these inputs constrain the outputs.” (Atlas)</p><p class="small">Of the splats that three or more of seven cameras see, 17–22% are still unresolved. The number of cameras ranks resolution poorly (rank correlation 0.41–0.64). The exact resolution matrix says which splats trade off with their neighbours.</p></a>
+    <a class="card link" href="studies.html#scale"><span class="tag part">Velocity scan and well tie</span><h3>2. Scale good enough for physics</h3><p class="small muted">“self-intersections or wrong scale that produce nonsensical physics.” (Taxonomy)</p><p class="small">A 40 cm baseline fixes the scale to 0.8–2.6%. A waveform inversion finds a hidden object at a 2% scale error and loses it at 5%. One check photograph flags a scale-anchor bias above 2.4–5.3%.</p></a>
+    <a class="card link" href="studies.html#interaction"><span class="tag part">Survey design</span><h3>3. Which data reveal physics</h3><p class="small muted">“data with explicit geometry, material properties, and physical annotations is orders of magnitude scarcer” (Taxonomy)</p><p class="small">Of five push designs, only pushing and releasing in both directions determines mass, friction and the direction of gravity. Taking the export’s axis as gravity predicts a 1.35 m reverse stop where the truth is 0.85 m.</p></a>
+  </div>
+  <div class="callout"><strong>Where full-waveform inversion applies directly.</strong> A still picture has no source, receiver or clock, so the wave equation is not inverted on pictures here. Three inputs a multimodal world model can take do record waves: an object’s vibration in video, the soundtrack, and a robot’s force and touch sensors. <a href="studies.html#recordings">Where a wave is actually recorded</a>.</div>
+  <div class="callout"><strong>For a reviewer.</strong> The zero image change under scale is the projective gauge, and a parameter the renderer does not read has derivative zero by construction. Both are standard. FisherRF, Bayes’ Rays, Learn Your Scales, conformal calibration for splats and diffusion posterior sampling for FWI already exist; the studies page says what each part adds. Nothing here is offered as a new generator.</div>
 </section>
 
 <div id="compare-fig"></div>
-
-<section id="path">
-  <h2>Read this first</h2>
-  <p class="narrow">The studies are the proposal. Each has a proof of concept on public Marble exports, with the recording simulated from the export, so it shows feasibility rather than a result about a real room. The examples below them are checks with known answers. A reviewer can stop at the four cards.</p>
-  <div class="grid g2">
-    <a class="card link" href="studies.html#velocity"><span class="tag part">Proof of concept</span><h3>1. Tie the scale first</h3><p class="small">A scale scan picks the hidden scale on all five exports and is flat at zero baseline. When the room differs from the export, 40 cm of baseline gives 0.8–2.6% error, near the 2% that Study 4 needs.</p></a>
-    <a class="card link" href="studies.html#imaging"><span class="tag part">Proof of concept</span><h3>2. What the cameras resolved</h3><p class="small">The exact resolution matrix on a kitchen window. With one camera, 30% of well-weighted splats lose more than 0.2 of their resolution to cross-talk. With seven, 9%. Seven cameras help in all five worlds.</p></a>
-    <a class="card link" href="studies.html#crosstalk"><span class="tag part">Proof of concept</span><h3>3. Mass, friction, gravity</h3><p class="small">The kitchen floor is 2.5° off the export’s vertical. Of five push designs tested, only pushing and releasing in both directions determines all three parameters.</p></a>
-    <a class="card link" href="studies.html#fwi"><span class="tag part">Simulated recording</span><h3>4. Wave inversion</h3><p class="small">On the tied kitchen floor plan, an adjoint inversion places a hidden object to within 2 cm. A 2% scale error still finds it; at 5% the largest update lands 3.5 m away.</p></a>
-  </div>
-  <div class="callout"><strong>For a reviewer.</strong> The zero image change is the projective gauge, checked numerically. A parameter the picture renderer does not read has derivative zero by construction. Those two facts are correct, and they are already standard. They are not offered as a new generator. Full-waveform inversion is proposed only where a wave is recorded, after the scale has been tied.</div>
-</section>
 
 <section id="bridge">
   <h2>The checks, if you want the numbers</h2>
@@ -50,7 +49,7 @@
       <tr><td>Which second measurement cuts a trade the first one leaves open?</td><td>Survey design, with the null curve written down first.</td><td><a href="survey.html">Survey</a></td></tr>
       <tr><td>Can the picture stay fixed while the contact gap changes?</td><td>The projective gauge: scale about the camera is invisible.</td><td><a href="discrepancy.html">Discrepancy</a></td></tr>
       <tr><td>Does color sensitivity determine a physical amplitude?</td><td>Only a parameter the renderer reads can have a photometric derivative.</td><td><a href="splats.html">Splats</a></td></tr>
-      <tr><td>A sensor records a real wave.</td><td>Then seismic imaging and full-waveform inversion apply directly.</td><td><a href="studies.html#fwi">Study 4</a></td></tr>
+      <tr><td>A sensor records a real wave.</td><td>Then seismic imaging and full-waveform inversion apply directly.</td><td><a href="studies.html#recordings">Where a wave is recorded</a></td></tr>
     </tbody>
   </table></div>
 </section>

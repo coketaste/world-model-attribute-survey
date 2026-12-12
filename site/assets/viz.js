@@ -100,12 +100,12 @@
   }
   applyTheme();
 
-  const PAGES = [["index.html", "Note"], ["studies.html", "Studies"], ["experiments.html", "Examples"], ["chances.html", "Map"], ["compare.html", "Background"]];
+  const PAGES = [["index.html", "Overview"], ["studies.html", "Studies"], ["experiments.html", "Examples"], ["chances.html", "Map"], ["compare.html", "Background"]];
   const EXPERIMENTS = [["experiments.html", "All"], ["resolution.html", "Resolution"], ["survey.html", "Survey"], ["discrepancy.html", "Discrepancy"], ["splats.html", "Splats"]];
   const GEOPHYSICS = [["geophysics.html", "Methods & primer"], ["salt.html", "3D salt model"]];
   const BACKGROUND = [["compare.html", "Comparison"], ["ideas.html", "Working notes"], ["geophysics.html", "Primer"], ["literature.html", "Literature"], ["method.html", "Method"]];
   const ORDER = ["index.html", "studies.html", "experiments.html", "resolution.html", "survey.html", "discrepancy.html", "splats.html", "chances.html", "compare.html", "ideas.html", "geophysics.html", "salt.html", "literature.html", "method.html"];
-  const TITLES = { "index.html": "The note", "studies.html": "Studies", "experiments.html": "Examples", "resolution.html": "Resolution", "survey.html": "Survey", "discrepancy.html": "Discrepancy", "splats.html": "Splats", "chances.html": "The map", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "illumination.html": "Illumination", "robots.html": "Robots", "shadows.html": "Shadows", "alignment.html": "Alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
+  const TITLES = { "index.html": "Overview", "studies.html": "Studies", "experiments.html": "Examples", "resolution.html": "Resolution", "survey.html": "Survey", "discrepancy.html": "Discrepancy", "splats.html": "Splats", "chances.html": "The map", "compare.html": "How the systems differ", "ideas.html": "Working notes", "geophysics.html": "Geophysics primer", "salt.html": "Explore the 3D salt model", "illumination.html": "Illumination", "robots.html": "Robots", "shadows.html": "Shadows", "alignment.html": "Alignment", "literature.html": "What already exists", "method.html": "Method and limits" };
 
   function nav(current) {
     const mount = document.getElementById("nav");
@@ -125,7 +125,7 @@
       ...PAGES.map(([h, l]) => el("a", { class: "link", href: h, "aria-current": h === current ? "page" : ((h === "experiments.html" && inExp) || (h === "compare.html" && inBg) ? "true" : null) }, l)), el("span", { class: "spacer" }), btn));
     if (inExp) mount.append(el("nav", { class: "subnav", "aria-label": "Examples" }, el("div", { class: "wrap" }, ...EXPERIMENTS.map(([h, l]) => el("a", { href: h, "aria-current": h === here || h === current ? "page" : null }, l)))));
     if (current === "studies.html") {
-      const jumps = [["#velocity", "1 Kinematics"], ["#imaging", "2 Resolution"], ["#crosstalk", "3 Cross-talk"], ["#fwi", "4 Wave inversion"]];
+      const jumps = [["#views", "1 What the views determine"], ["#scale", "2 Scale for physics"], ["#interaction", "3 Physical properties"], ["#prior", "Prior work"]];
       mount.append(el("nav", { class: "subnav", "aria-label": "Studies" }, el("div", { class: "wrap" }, ...jumps.map(([h, l]) => el("a", { href: h }, l)))));
     }
     if (inGeo) mount.append(el("nav", { class: "subnav", "aria-label": "Geophysics" }, el("div", { class: "wrap" }, ...GEOPHYSICS.map(([h, l]) => el("a", { href: h, "aria-current": h === current ? "page" : null }, l)))));

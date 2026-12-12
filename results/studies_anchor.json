@@ -1,0 +1,264 @@
+{
+  "source": "results/studies_scale.json",
+  "rule": "bias b flagged on every stand-in when b > 2 * max_s e_s",
+  "biases": [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "object_lost_at_scale_error": 0.05,
+  "worlds": [
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "baselines": {
+        "0.05": {
+          "check_error_max": 0.022088727405960018,
+          "flagged_above": 0.044177454811920036,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.1": {
+          "check_error_max": 0.06714261125367701,
+          "flagged_above": 0.13428522250735403,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": false,
+            "0.2": true
+          }
+        },
+        "0.2": {
+          "check_error_max": 0.0337314976602196,
+          "flagged_above": 0.0674629953204392,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.4": {
+          "check_error_max": 0.022366365378074654,
+          "flagged_above": 0.04473273075614931,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        }
+      }
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "baselines": {
+        "0.05": {
+          "check_error_max": 0.13276953614709583,
+          "flagged_above": 0.26553907229419166,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": false,
+            "0.2": false
+          }
+        },
+        "0.1": {
+          "check_error_max": 0.015083374152991963,
+          "flagged_above": 0.030166748305983926,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.2": {
+          "check_error_max": 0.005693500160182247,
+          "flagged_above": 0.011387000320364493,
+          "flags": {
+            "0.01": false,
+            "0.02": true,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.4": {
+          "check_error_max": 0.01538346855221237,
+          "flagged_above": 0.03076693710442474,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        }
+      }
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "baselines": {
+        "0.05": {
+          "check_error_max": 0.14178684584289308,
+          "flagged_above": 0.28357369168578617,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": false,
+            "0.2": false
+          }
+        },
+        "0.1": {
+          "check_error_max": 0.028518686577015118,
+          "flagged_above": 0.057037373154030235,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.2": {
+          "check_error_max": 0.01304218036476082,
+          "flagged_above": 0.02608436072952164,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.4": {
+          "check_error_max": 0.015458883284738545,
+          "flagged_above": 0.03091776656947709,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        }
+      }
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "baselines": {
+        "0.05": {
+          "check_error_max": 0.05559586045022949,
+          "flagged_above": 0.11119172090045898,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": false,
+            "0.2": true
+          }
+        },
+        "0.1": {
+          "check_error_max": 0.03186374941389916,
+          "flagged_above": 0.06372749882779832,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.2": {
+          "check_error_max": 0.024839850117010787,
+          "flagged_above": 0.04967970023402157,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        },
+        "0.4": {
+          "check_error_max": 0.0122448699575399,
+          "flagged_above": 0.0244897399150798,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": true,
+            "0.1": true,
+            "0.2": true
+          }
+        }
+      }
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "baselines": {
+        "0.05": {
+          "check_error_max": 0.1787047278247668,
+          "flagged_above": 0.3574094556495336,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": false,
+            "0.2": false
+          }
+        },
+        "0.1": {
+          "check_error_max": 0.08611865315918107,
+          "flagged_above": 0.17223730631836215,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": false,
+            "0.2": true
+          }
+        },
+        "0.2": {
+          "check_error_max": 0.05341745558159458,
+          "flagged_above": 0.10683491116318916,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": false,
+            "0.2": true
+          }
+        },
+        "0.4": {
+          "check_error_max": 0.026723833901127342,
+          "flagged_above": 0.053447667802254684,
+          "flags": {
+            "0.01": false,
+            "0.02": false,
+            "0.05": false,
+            "0.1": true,
+            "0.2": true
+          }
+        }
+      }
+    }
+  ]
+}

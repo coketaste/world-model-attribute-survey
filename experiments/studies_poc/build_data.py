@@ -1,4 +1,4 @@
-"""Write site/assets/studies/data.js from the four results/studies_*.json files.
+"""Write site/assets/studies/data.js from the results/studies_*.json files.
 
     python3 experiments/studies_poc/build_data.py
 """
@@ -30,7 +30,8 @@ def main():
     fwi = load("studies_fwi.json")
     for survey in imaging["surveys"].values():
         survey.pop("scatter", None)
-    data = {"scale": scale, "imaging": imaging, "crosstalk": crosstalk, "fwi": fwi}
+    data = {"scale": scale, "imaging": imaging, "crosstalk": crosstalk, "fwi": fwi,
+            "covisibility": load("studies_covisibility.json"), "anchor": load("studies_anchor.json")}
     out = ROOT / "site" / "assets" / "studies" / "data.js"
     out.write_text("window.STUDIES = " + json.dumps(clean(data), separators=(",", ":")) + ";\n")
     print(f"wrote {out} ({out.stat().st_size / 1024:.0f} KB)")

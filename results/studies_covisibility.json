@@ -1,0 +1,366 @@
+{
+  "survey": "seven cameras",
+  "cameras": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      -0.3,
+      0.0,
+      0.0
+    ],
+    [
+      0.3,
+      0.0,
+      0.0
+    ],
+    [
+      -0.6,
+      0.0,
+      0.2
+    ],
+    [
+      0.6,
+      0.0,
+      0.2
+    ],
+    [
+      0.0,
+      -0.25,
+      0.0
+    ],
+    [
+      0.0,
+      0.25,
+      0.0
+    ]
+  ],
+  "window": {
+    "target": [
+      0.0,
+      0.0,
+      2.5
+    ],
+    "fov_deg": 20.0,
+    "pixels": [
+      64,
+      48
+    ]
+  },
+  "eps_rule": "0.01 x median color weight",
+  "unresolved_rule": "R_ii < 0.5",
+  "worlds": [
+    {
+      "world": "rustic_kitchen_with_natural_light",
+      "label": "Rustic kitchen",
+      "splats": 8654,
+      "seen_by_3_or_more": 5157,
+      "seen_by_3_or_more_but_unresolved": 0.21485359705254994,
+      "seen_by_3_or_more_loss_over_0.2": 0.26371921659879777,
+      "spearman_cameras_vs_r": 0.5384835830459541,
+      "spearman_pixels_vs_r": 0.7353208757625808,
+      "spearman_weight_vs_r": 0.9559083769556008,
+      "by_cameras": [
+        {
+          "cameras": 1,
+          "splats": 2358,
+          "unresolved_r_below_0.5": 0.6861747243426632,
+          "loss_over_0.2": 0.5279898218829516,
+          "median_r": 0.09772846215031875
+        },
+        {
+          "cameras": 2,
+          "splats": 1139,
+          "unresolved_r_below_0.5": 0.41439859525899914,
+          "loss_over_0.2": 0.45215100965759436,
+          "median_r": 0.6802146910239955
+        },
+        {
+          "cameras": 3,
+          "splats": 136,
+          "unresolved_r_below_0.5": 0.6617647058823529,
+          "loss_over_0.2": 0.6102941176470589,
+          "median_r": 0.1123207288310637
+        },
+        {
+          "cameras": 4,
+          "splats": 343,
+          "unresolved_r_below_0.5": 0.4518950437317784,
+          "loss_over_0.2": 0.4402332361516035,
+          "median_r": 0.6304498790745703
+        },
+        {
+          "cameras": 5,
+          "splats": 1190,
+          "unresolved_r_below_0.5": 0.27563025210084036,
+          "loss_over_0.2": 0.3319327731092437,
+          "median_r": 0.9217755534750645
+        },
+        {
+          "cameras": 6,
+          "splats": 1748,
+          "unresolved_r_below_0.5": 0.17448512585812356,
+          "loss_over_0.2": 0.2477116704805492,
+          "median_r": 0.9573992455533429
+        },
+        {
+          "cameras": 7,
+          "splats": 1740,
+          "unresolved_r_below_0.5": 0.13218390804597702,
+          "loss_over_0.2": 0.17126436781609194,
+          "median_r": 0.9838567598471584
+        }
+      ]
+    },
+    {
+      "world": "warm_traditional_kitchen_interior",
+      "label": "Warm kitchen",
+      "splats": 11630,
+      "seen_by_3_or_more": 5476,
+      "seen_by_3_or_more_but_unresolved": 0.17823228634039445,
+      "seen_by_3_or_more_loss_over_0.2": 0.22352081811541272,
+      "spearman_cameras_vs_r": 0.6364135361596533,
+      "spearman_pixels_vs_r": 0.8102660434537668,
+      "spearman_weight_vs_r": 0.929608604217015,
+      "by_cameras": [
+        {
+          "cameras": 1,
+          "splats": 4211,
+          "unresolved_r_below_0.5": 0.7632391355972453,
+          "loss_over_0.2": 0.6782236998337687,
+          "median_r": 0.08124516330441371
+        },
+        {
+          "cameras": 2,
+          "splats": 1943,
+          "unresolved_r_below_0.5": 0.4981986618630983,
+          "loss_over_0.2": 0.5784868759650026,
+          "median_r": 0.5041505072439622
+        },
+        {
+          "cameras": 3,
+          "splats": 133,
+          "unresolved_r_below_0.5": 0.6015037593984962,
+          "loss_over_0.2": 0.44360902255639095,
+          "median_r": 0.2605776888324794
+        },
+        {
+          "cameras": 4,
+          "splats": 631,
+          "unresolved_r_below_0.5": 0.358161648177496,
+          "loss_over_0.2": 0.4041204437400951,
+          "median_r": 0.7991623828546914
+        },
+        {
+          "cameras": 5,
+          "splats": 1613,
+          "unresolved_r_below_0.5": 0.22628642281463113,
+          "loss_over_0.2": 0.2833230006199628,
+          "median_r": 0.9387710524142204
+        },
+        {
+          "cameras": 6,
+          "splats": 1628,
+          "unresolved_r_below_0.5": 0.11302211302211303,
+          "loss_over_0.2": 0.17014742014742015,
+          "median_r": 0.9838136870920746
+        },
+        {
+          "cameras": 7,
+          "splats": 1471,
+          "unresolved_r_below_0.5": 0.08225696804894629,
+          "loss_over_0.2": 0.11964649898028552,
+          "median_r": 0.9940760140564938
+        }
+      ]
+    },
+    {
+      "world": "elegant_library_with_fireplace",
+      "label": "Library",
+      "splats": 7700,
+      "seen_by_3_or_more": 4207,
+      "seen_by_3_or_more_but_unresolved": 0.17185642975992393,
+      "seen_by_3_or_more_loss_over_0.2": 0.22581411932493464,
+      "spearman_cameras_vs_r": 0.576212292379809,
+      "spearman_pixels_vs_r": 0.7326764386607589,
+      "spearman_weight_vs_r": 0.9545300576604133,
+      "by_cameras": [
+        {
+          "cameras": 1,
+          "splats": 2434,
+          "unresolved_r_below_0.5": 0.6733771569433032,
+          "loss_over_0.2": 0.5538208709942481,
+          "median_r": 0.14583750406917662
+        },
+        {
+          "cameras": 2,
+          "splats": 1059,
+          "unresolved_r_below_0.5": 0.48536355051935787,
+          "loss_over_0.2": 0.48630783758262514,
+          "median_r": 0.5293106963972093
+        },
+        {
+          "cameras": 3,
+          "splats": 96,
+          "unresolved_r_below_0.5": 0.5625,
+          "loss_over_0.2": 0.5729166666666666,
+          "median_r": 0.37425863436050805
+        },
+        {
+          "cameras": 4,
+          "splats": 357,
+          "unresolved_r_below_0.5": 0.39215686274509803,
+          "loss_over_0.2": 0.42296918767507,
+          "median_r": 0.753440345675598
+        },
+        {
+          "cameras": 5,
+          "splats": 1029,
+          "unresolved_r_below_0.5": 0.2196307094266278,
+          "loss_over_0.2": 0.2789115646258503,
+          "median_r": 0.9340287778780043
+        },
+        {
+          "cameras": 6,
+          "splats": 1314,
+          "unresolved_r_below_0.5": 0.13926940639269406,
+          "loss_over_0.2": 0.2237442922374429,
+          "median_r": 0.969849240258889
+        },
+        {
+          "cameras": 7,
+          "splats": 1411,
+          "unresolved_r_below_0.5": 0.08504606661941885,
+          "loss_over_0.2": 0.11552090715804395,
+          "median_r": 0.9874430880317641
+        }
+      ]
+    },
+    {
+      "world": "modern_house_with_lush_landscaping",
+      "label": "Modern house",
+      "splats": 4699,
+      "seen_by_3_or_more": 2439,
+      "seen_by_3_or_more_but_unresolved": 0.1927019270192702,
+      "seen_by_3_or_more_loss_over_0.2": 0.1004510045100451,
+      "spearman_cameras_vs_r": 0.48142811361232757,
+      "spearman_pixels_vs_r": 0.7711024468937144,
+      "spearman_weight_vs_r": 0.9735371264760464,
+      "by_cameras": [
+        {
+          "cameras": 1,
+          "splats": 1500,
+          "unresolved_r_below_0.5": 0.5533333333333333,
+          "loss_over_0.2": 0.3406666666666667,
+          "median_r": 0.364521827003793
+        },
+        {
+          "cameras": 2,
+          "splats": 760,
+          "unresolved_r_below_0.5": 0.33421052631578946,
+          "loss_over_0.2": 0.23421052631578948,
+          "median_r": 0.895857144898607
+        },
+        {
+          "cameras": 3,
+          "splats": 78,
+          "unresolved_r_below_0.5": 0.5,
+          "loss_over_0.2": 0.3333333333333333,
+          "median_r": 0.5001877393728686
+        },
+        {
+          "cameras": 4,
+          "splats": 317,
+          "unresolved_r_below_0.5": 0.29337539432176657,
+          "loss_over_0.2": 0.1892744479495268,
+          "median_r": 0.948893850149971
+        },
+        {
+          "cameras": 5,
+          "splats": 775,
+          "unresolved_r_below_0.5": 0.21548387096774194,
+          "loss_over_0.2": 0.09935483870967741,
+          "median_r": 0.9746293236138928
+        },
+        {
+          "cameras": 6,
+          "splats": 961,
+          "unresolved_r_below_0.5": 0.15608740894901144,
+          "loss_over_0.2": 0.07492195629552549,
+          "median_r": 0.9912285014338527
+        },
+        {
+          "cameras": 7,
+          "splats": 308,
+          "unresolved_r_below_0.5": 0.06818181818181818,
+          "loss_over_0.2": 0.032467532467532464,
+          "median_r": 0.9957930779363231
+        }
+      ]
+    },
+    {
+      "world": "narrow_european_cobblestone_lane",
+      "label": "Cobblestone lane",
+      "splats": 4267,
+      "seen_by_3_or_more": 2425,
+      "seen_by_3_or_more_but_unresolved": 0.19216494845360824,
+      "seen_by_3_or_more_loss_over_0.2": 0.10391752577319588,
+      "spearman_cameras_vs_r": 0.40798111135287246,
+      "spearman_pixels_vs_r": 0.7127146389440087,
+      "spearman_weight_vs_r": 0.9710417841959043,
+      "by_cameras": [
+        {
+          "cameras": 1,
+          "splats": 1204,
+          "unresolved_r_below_0.5": 0.5099667774086378,
+          "loss_over_0.2": 0.2956810631229236,
+          "median_r": 0.4692082526763669
+        },
+        {
+          "cameras": 2,
+          "splats": 638,
+          "unresolved_r_below_0.5": 0.27899686520376177,
+          "loss_over_0.2": 0.13322884012539185,
+          "median_r": 0.9432887015148835
+        },
+        {
+          "cameras": 3,
+          "splats": 56,
+          "unresolved_r_below_0.5": 0.4107142857142857,
+          "loss_over_0.2": 0.26785714285714285,
+          "median_r": 0.6806326454117931
+        },
+        {
+          "cameras": 4,
+          "splats": 309,
+          "unresolved_r_below_0.5": 0.23624595469255663,
+          "loss_over_0.2": 0.14563106796116504,
+          "median_r": 0.9605059445995562
+        },
+        {
+          "cameras": 5,
+          "splats": 662,
+          "unresolved_r_below_0.5": 0.22356495468277945,
+          "loss_over_0.2": 0.13141993957703926,
+          "median_r": 0.9664888198177592
+        },
+        {
+          "cameras": 6,
+          "splats": 910,
+          "unresolved_r_below_0.5": 0.17032967032967034,
+          "loss_over_0.2": 0.08131868131868132,
+          "median_r": 0.9796920232946464
+        },
+        {
+          "cameras": 7,
+          "splats": 488,
+          "unresolved_r_below_0.5": 0.13729508196721313,
+          "loss_over_0.2": 0.06352459016393443,
+          "median_r": 0.9895454341554217
+        }
+      ]
+    }
+  ]
+}
